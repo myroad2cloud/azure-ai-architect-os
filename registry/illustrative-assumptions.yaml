@@ -1,9 +1,9 @@
 # ILLUSTRATIVE, MADE-UP VALUES FOR THE SYNTHETIC DEMO ONLY.
 # Not a rate card, benchmark, quotation or policy of any organisation.
-# Nothing may calculate with these values while status is "proposed".
+# Confirmed for the synthetic demo only, by delegation (APR-007). Not individually reviewed by the owner.
 id: ILL-001
-status: proposed
-confirmed_by_approval: null
+status: confirmed
+confirmed_by_approval: APR-007
 source: Invented by Claude Code on 2026-12-01 under APR-005. No external or historical data.
 confidence: none
 currency: USD
@@ -28,6 +28,7 @@ policy:
   minimum_gross_margin: "0.20"
   contingency_rate: "0.10"      # applied once, to delivery cost only; never also added to effort
   fx: None; all values are in USD.
+  time_and_materials_basis: Every committed day is assumed billable, for comparison only.
 
 # Per committed working day. cost = internal, bill = time-and-materials billing.
 day_rates:

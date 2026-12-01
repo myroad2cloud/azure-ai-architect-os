@@ -10,6 +10,7 @@ BASELINE = REPO_ROOT / ".secrets.baseline"
 EXCLUDE = (
     r"(^|[\\/])(\.venv|\.git|__pycache__|\.pytest_cache|\.ruff_cache)([\\/]|$)"
     r"|\.secrets\.baseline$|requirements\.lock$"
+    r"|(^|[\\/])engagements[\\/][^\\/]+[\\/]outputs[\\/]"  # generated, ignored by Git
 )
 
 

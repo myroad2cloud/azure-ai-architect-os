@@ -5,6 +5,7 @@ approval, artifact and validation result. Work, staffing and commercial records 
 added in release 0.2 together with the engines that use them.
 """
 
+from decimal import Decimal
 from enum import StrEnum
 from typing import Annotated, Literal
 
@@ -223,10 +224,44 @@ class Engagement(StrictModel):
         return self
 
 
+# Money and ratios are strings, so they reach Decimal without passing through float.
+Amount = Annotated[str, StringConstraints(pattern=r"^[0-9]{1,9}(\.[0-9]{1,2})?$")]
+Ratio = Annotated[str, StringConstraints(pattern=r"^[0-9](\.[0-9]{1,4})?$")]
+
+
+class RoleRate(StrictModel):
+    role: Text
+    cost: Amount
+    bill: Amount
+
+
+class CommercialInputs(StrictModel):
+    """Editable commercial parameters. Changing any of them creates a new canonical version."""
+
+    currency: Literal["USD"]
+    provisional: bool
+    source: Text
+    rates: tuple[RoleRate, ...] = Field(min_length=1)
+    contingency_rate: Ratio
+    target_gross_margin: Ratio
+    minimum_gross_margin: Ratio
+
+    @model_validator(mode="after")
+    def _consistency(self) -> "CommercialInputs":
+        roles = [r.role for r in self.rates]
+        if len(roles) != len(set(roles)):
+            raise ValueError("duplicate role rate")
+        if not Decimal(self.minimum_gross_margin) <= Decimal(self.target_gross_margin) < 1:
+            raise ValueError("margins must satisfy minimum <= target < 1")
+        if Decimal(self.contingency_rate) > 1:
+            raise ValueError("contingency rate cannot exceed 1")
+        return self
+
+
 class CanonicalVersion(StrictModel):
     """One immutable, self-consistent snapshot of an engagement."""
 
-    schema_version: Literal["0.1.0"]
+    schema_version: Literal["0.1.0", "0.2.0"]
     engagement: Engagement
     version: Annotated[int, Field(ge=1)]
     parent_sha256: Sha256 | None
@@ -237,9 +272,12 @@ class CanonicalVersion(StrictModel):
     clarifications: tuple[Clarification, ...] = ()
     assumptions: tuple[Assumption, ...] = ()
     risks: tuple[Risk, ...] = ()
+    commercial: CommercialInputs | None = None
 
     @model_validator(mode="after")
     def _integrity(self) -> "CanonicalVersion":
+        if self.commercial is not None and self.schema_version == "0.1.0":
+            raise ValueError("commercial inputs require schema version 0.2.0")
         if (self.version == 1) != (self.parent_sha256 is None):
             raise ValueError("version 1 has no parent; later versions require parent_sha256")
 

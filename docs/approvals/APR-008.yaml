@@ -1,0 +1,12 @@
+id: APR-008
+type: technical-authorization
+decision: approved
+approver: Project owner (the user of this Claude Code session)
+date: 2026-12-01
+evidence: >-
+  Chat reply "publish" to: commit, rerun the checks, push the code and wiki to the public repository and confirm the new
+  site is live, noting that this makes the made-up rates and demo figures public.
+scope: One commit, push to main, wiki update and website publication.
+conditions:
+  - No force push or history rewrite.
+  - Not a commercial, release or production-readiness approval.

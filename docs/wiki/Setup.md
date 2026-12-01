@@ -22,4 +22,20 @@ The install downloads packages from PyPI. The last command runs lint, tests, wor
 | A schema is reported out of date | Run `.venv\Scripts\python.exe -m engines.validation --export-schemas` and review the change |
 | The dependency audit cannot connect | Use `-Offline`; the run is then reported as incomplete |
 
+## Run the demo estimate
+
+```powershell
+.venv\Scripts\python.exe -m engines.pipeline estimate synthetic-demo
+```
+
+It takes several minutes and writes an internal workbook to `engagements/synthetic-demo/outputs/internal/`. To calculate and check it with Microsoft Excel:
+
+```powershell
+$o = 'engagements/synthetic-demo/outputs/internal'
+pwsh scripts/recalculate.ps1 $o/estimate-v0002.xlsx $o/estimate-v0002.calculated.xlsx
+.venv\Scripts\python.exe -m engines.pipeline verify synthetic-demo $o/estimate-v0002.calculated.xlsx
+```
+
+To change rates or margins, edit only the yellow cells on the Inputs sheet, save, run `engines.pipeline import synthetic-demo <file>`, then `estimate` again. An existing estimate is never overwritten.
+
 To uninstall, delete the folder.

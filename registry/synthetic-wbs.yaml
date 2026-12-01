@@ -1,0 +1,43 @@
+# SYNTHETIC work breakdown for the demo (APR-007). Quantities follow the invented RFP excerpt.
+# Not a complete delivery scope: see docs/limitations.md.
+engagement_id: synthetic-demo
+retained_roles:
+  # Committed from week 1 until the last week in which anyone is committed.
+  - {role: project-manager, count: 1}
+position_pool:
+  # Maximum candidate positions per role. Unused candidates stay unassigned.
+  project-manager: 1
+  azure-architect: 6
+  terraform-engineer: 8
+  infrastructure-engineer: 10
+  application-engineer: 16
+  database-engineer: 8
+  migration-engineer: 8
+tasks:
+  - {id: WBS-001, phase: discovery, tower: infrastructure, project_code: SYN-100, description: VM discovery and assessment,
+     role: infrastructure-engineer, benchmark: BM-001, quantity: 500, depends_on: [], max_people: 4,
+     deliverable: VM assessment, acceptance: Every in-scope VM has a disposition, weekly_limit_unit: null, cutover: false}
+  - {id: WBS-002, phase: discovery, tower: application, project_code: SYN-100, description: Application assessment,
+     role: application-engineer, benchmark: BM-003, quantity: 100, depends_on: [], max_people: 8,
+     deliverable: Application assessment, acceptance: Every application has a disposition, weekly_limit_unit: null, cutover: false}
+  - {id: WBS-003, phase: discovery, tower: database, project_code: SYN-100, description: Database assessment,
+     role: database-engineer, benchmark: BM-005, quantity: 50, depends_on: [], max_people: 4,
+     deliverable: Database assessment, acceptance: Every database has a target and method, weekly_limit_unit: null, cutover: false}
+  - {id: WBS-004, phase: design, tower: cloud-architecture, project_code: SYN-200, description: High and low level design,
+     role: azure-architect, benchmark: BM-008, quantity: 1, depends_on: [], max_people: 4,
+     deliverable: HLD and LLD, acceptance: Design reviewed and approved, weekly_limit_unit: null, cutover: false}
+  - {id: WBS-005, phase: landing-zone, tower: devops, project_code: SYN-200, description: Landing zone design and build,
+     role: terraform-engineer, benchmark: BM-007, quantity: 1, depends_on: [WBS-004], max_people: 6,
+     deliverable: Landing zone, acceptance: Readiness checks pass, weekly_limit_unit: null, cutover: false}
+  - {id: WBS-006, phase: migration, tower: migration, project_code: SYN-300, description: VM rehost migration,
+     role: migration-engineer, benchmark: BM-002, quantity: 500, depends_on: [WBS-001, WBS-005], max_people: 8,
+     deliverable: Migrated VMs, acceptance: Cutover evidence for each VM, weekly_limit_unit: vm, cutover: true}
+  - {id: WBS-007, phase: migration, tower: application, project_code: SYN-300, description: Application migration and validation,
+     role: application-engineer, benchmark: BM-004, quantity: 100, depends_on: [WBS-002, WBS-005], max_people: 12,
+     deliverable: Migrated applications, acceptance: Application tests signed off, weekly_limit_unit: application, cutover: true}
+  - {id: WBS-008, phase: migration, tower: database, project_code: SYN-300, description: Database migration,
+     role: database-engineer, benchmark: BM-006, quantity: 50, depends_on: [WBS-003, WBS-005], max_people: 6,
+     deliverable: Migrated databases, acceptance: Reconciliation passes, weekly_limit_unit: database, cutover: true}
+  - {id: WBS-009, phase: hypercare, tower: infrastructure, project_code: SYN-400, description: Hypercare and operational handover,
+     role: infrastructure-engineer, benchmark: BM-009, quantity: 1, depends_on: [WBS-006, WBS-007, WBS-008], max_people: 8,
+     deliverable: Handover pack, acceptance: Operations accept the handover, weekly_limit_unit: null, cutover: false}

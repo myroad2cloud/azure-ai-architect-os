@@ -20,3 +20,4 @@ MASTER_BUILD_PROMPT*.md
 # This is a convenience, not an access control. Real data must live outside this repository.
 engagements/*
 !engagements/synthetic-demo/
+engagements/*/outputs/

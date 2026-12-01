@@ -6,8 +6,8 @@ flowchart LR
   C --> V[Schema and evidence checks]
   V --> S[(Versioned record)]
   U -- approval of one exact version --> S
-  S --> E[Scheduling and costing: planned]
-  E --> G[Spreadsheets and documents: planned]
+  S --> E[Scheduling and costing]
+  E --> G[Excel workbook; documents planned]
   G --> Q[Release gates]
   Q --> U
 ```
@@ -26,7 +26,9 @@ flowchart LR
 | Record model | `engines/model` | Working |
 | Storage | `engines/storage` | Working |
 | Validation | `engines/validation` | Working |
-| Staffing rules | `engines/staffing` | Working, partial |
-| Scheduler, commercial and document engines | not created | Planned |
+| Staffing rules | `engines/staffing` | Working |
+| Estimation and scheduling | `engines/estimation`, `engines/scheduling` | Working, weekly model |
+| Commercial and Excel | `engines/commercial`, `engines/excel` | Working, partial |
+| Presentation and document engines | not created | Planned |
 
 Detail: [system architecture](https://github.com/myroad2cloud/azure-ai-architect-os/blob/main/specifications/02-system-architecture.md) and [data model](https://github.com/myroad2cloud/azure-ai-architect-os/blob/main/specifications/11-canonical-data-model.md).

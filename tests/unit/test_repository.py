@@ -29,15 +29,15 @@ def test_nine_commands_all_proposed():
     assert {r.status for r in routes} == {"proposed"}
 
 
-def test_illustrative_assumptions_are_unconfirmed():
+def test_illustrative_assumptions_name_their_confirmation():
     assumptions = load_registry(REPO_ROOT, "registry/illustrative-assumptions.yaml")
-    assert (assumptions.status, assumptions.confirmed_by_approval) == ("proposed", None)
+    assert (assumptions.status, assumptions.confirmed_by_approval) == ("confirmed", "APR-007")
 
 
 @pytest.mark.parametrize(
     ("mutate", "message"),
     [
-        (lambda d: d.update(status="confirmed"), "confirming approval"),
+        (lambda d: d.update(confirmed_by_approval=None), "confirming approval"),
         (lambda d: d["policy"].update(target_gross_margin="1"), "margins"),
         (lambda d: d["policy"].update(contingency_rate=0.1), "valid string"),
         (lambda d: d["calendar"].update(productivity_factor="0"), "productivity"),
@@ -77,4 +77,4 @@ def test_schemas_current():
 
 
 def test_synthetic_workspace_valid():
-    assert "version 1" in check_engagement(REPO_ROOT, "synthetic-demo")
+    assert "version 2" in check_engagement(REPO_ROOT, "synthetic-demo")

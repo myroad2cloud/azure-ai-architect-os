@@ -1,6 +1,6 @@
 # Azure AI Architect OS
 
-Local-first platform for Azure pre-sales, architecture and delivery work. AI interprets and proposes; deterministic code calculates, schedules and validates; humans approve. Release **0.1** is complete; **0.2** is in progress (staffing validator only).
+Local-first platform for Azure pre-sales, architecture and delivery work. AI interprets and proposes; deterministic code calculates, schedules and validates; humans approve. Release **0.1** is complete; the core of **0.2** (scheduling, costs, Excel) is built and awaits review.
 
 ## Mandatory rules
 
@@ -19,7 +19,7 @@ Local-first platform for Azure pre-sales, architecture and delivery work. AI int
 **Authority**
 - Get explicit approval before installers, global settings, hooks, MCP connections, external data transfer, remote Git, deployment, `terraform apply`, publication, release or destructive actions.
 - Never create or imply a human approval. AI review is not approval.
-- Never calculate with `registry/illustrative-assumptions.yaml` while its status is `proposed`.
+- Never calculate with `registry/illustrative-assumptions.yaml` unless its status is `confirmed`. Its values are made up.
 - Gate statuses: PASS, FAIL, BLOCKED, NOT RUN, NOT APPLICABLE (with reason). Unexecuted is never PASS.
 
 **Precedence:** platform security, approved requirements and staffing rules, engagement baseline, technical and commercial standards, workflow, specialist skill, style.
@@ -34,7 +34,10 @@ Commands are defined in `workflows/routing.yaml`. All are **proposed**; none is 
 |---|---|
 | Requirements and staffing decisions | `specifications/01-business-requirements.md` |
 | Architecture | `specifications/02-system-architecture.md` |
+| Estimation and scheduling | `specifications/05-estimation-engine.md` |
 | Staffing constraints | `specifications/06-staffing-hard-constraints.md` |
+| Commercial | `specifications/07-commercial-engine.md` |
+| Excel | `specifications/08-excel-engine.md` |
 | Security and approvals | `specifications/10-security-governance.md` |
 | Canonical data and state | `specifications/11-canonical-data-model.md` |
 | Tests | `specifications/13-acceptance-tests.md` |

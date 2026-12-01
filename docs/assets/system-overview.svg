@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1210" width="1200" height="1210" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Arial, sans-serif">
+<title id="t">Azure AI Architect OS: the problem it solves and how to use it</title>
+<desc id="d">Four problems in pre-sales estimating, the flow from inputs to a reconciled workbook, five steps to run it today, and what is not built yet.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b5f66"/></marker></defs>
+<rect width="1200" height="1210" fill="#f7f6f2"/>
+<text x="30" y="50" font-size="32" fill="#1c2230" text-anchor="start" font-weight="700">Azure AI Architect OS</text>
+<text x="30" y="78" font-size="17" fill="#4d566b" text-anchor="start">From a scope to a staffed, costed plan that can be checked</text>
+<rect x="880" y="28" width="290" height="44" rx="10" fill="#ffffff" stroke="#0b5f66"/>
+<text x="1025" y="55" font-size="14" fill="#0b5f66" text-anchor="middle" font-weight="700">Synthetic data only. In development.</text>
+<text x="30" y="128" font-size="21" fill="#0b5f66" text-anchor="start" font-weight="700">1. The problem it solves</text>
+<rect x="30" y="145" width="276" height="125" rx="10" fill="#fdf0ee" stroke="#e8b7b0"/>
+<text x="46" y="176" font-size="16" fill="#8a1c12" text-anchor="start" font-weight="700">Files drift apart</text>
+<text x="46" y="204" font-size="15" fill="#1c2230" text-anchor="start">A rate changes in one</text>
+<text x="46" y="226" font-size="15" fill="#1c2230" text-anchor="start">sheet while an old price</text>
+<text x="46" y="248" font-size="15" fill="#1c2230" text-anchor="start">stays on a slide.</text>
+<rect x="318" y="145" width="276" height="125" rx="10" fill="#fdf0ee" stroke="#e8b7b0"/>
+<text x="334" y="176" font-size="16" fill="#8a1c12" text-anchor="start" font-weight="700">Staffing that cannot exist</text>
+<text x="334" y="204" font-size="15" fill="#1c2230" text-anchor="start">Plans assume a third of a</text>
+<text x="334" y="226" font-size="15" fill="#1c2230" text-anchor="start">person, or someone who</text>
+<text x="334" y="248" font-size="15" fill="#1c2230" text-anchor="start">leaves and comes back.</text>
+<rect x="606" y="145" width="276" height="125" rx="10" fill="#fdf0ee" stroke="#e8b7b0"/>
+<text x="622" y="176" font-size="16" fill="#8a1c12" text-anchor="start" font-weight="700">Idle cost goes unseen</text>
+<text x="622" y="204" font-size="15" fill="#1c2230" text-anchor="start">Waiting time between tasks</text>
+<text x="622" y="226" font-size="15" fill="#1c2230" text-anchor="start">is paid for but missing</text>
+<text x="622" y="248" font-size="15" fill="#1c2230" text-anchor="start">from the estimate.</text>
+<rect x="894" y="145" width="276" height="125" rx="10" fill="#fdf0ee" stroke="#e8b7b0"/>
+<text x="910" y="176" font-size="16" fill="#8a1c12" text-anchor="start" font-weight="700">No clear trail</text>
+<text x="910" y="204" font-size="15" fill="#1c2230" text-anchor="start">Nobody can say which</text>
+<text x="910" y="226" font-size="15" fill="#1c2230" text-anchor="start">inputs and version</text>
+<text x="910" y="248" font-size="15" fill="#1c2230" text-anchor="start">produced a figure.</text>
+<text x="30" y="320" font-size="21" fill="#0b5f66" text-anchor="start" font-weight="700">2. How the system answers it</text>
+<rect x="30" y="340" width="204" height="100" rx="10" fill="#ffffff" stroke="#0b5f66"/>
+<text x="132" y="370" font-size="16" fill="#1c2230" text-anchor="middle" font-weight="700">Inputs</text>
+<text x="132" y="397" font-size="14" fill="#4d566b" text-anchor="middle">Work, rates,</text>
+<text x="132" y="418" font-size="14" fill="#4d566b" text-anchor="middle">calendar</text>
+<path d="M236 390H260" stroke="#0b5f66" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="262" y="340" width="204" height="100" rx="10" fill="#ffffff" stroke="#0b5f66"/>
+<text x="364" y="370" font-size="16" fill="#1c2230" text-anchor="middle" font-weight="700">Versioned record</text>
+<text x="364" y="397" font-size="14" fill="#4d566b" text-anchor="middle">Each change is a</text>
+<text x="364" y="418" font-size="14" fill="#4d566b" text-anchor="middle">new version</text>
+<path d="M468 390H492" stroke="#0b5f66" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="494" y="340" width="204" height="100" rx="10" fill="#ffffff" stroke="#0b5f66"/>
+<text x="596" y="370" font-size="16" fill="#1c2230" text-anchor="middle" font-weight="700">Scheduler</text>
+<text x="596" y="397" font-size="14" fill="#4d566b" text-anchor="middle">Whole people, one</text>
+<text x="596" y="418" font-size="14" fill="#4d566b" text-anchor="middle">continuous block</text>
+<path d="M700 390H724" stroke="#0b5f66" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="726" y="340" width="204" height="100" rx="10" fill="#ffffff" stroke="#0b5f66"/>
+<text x="828" y="370" font-size="16" fill="#1c2230" text-anchor="middle" font-weight="700">Cost and price</text>
+<text x="828" y="397" font-size="14" fill="#4d566b" text-anchor="middle">Idle time included,</text>
+<text x="828" y="418" font-size="14" fill="#4d566b" text-anchor="middle">exact decimals</text>
+<path d="M932 390H956" stroke="#0b5f66" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="958" y="340" width="204" height="100" rx="10" fill="#ffffff" stroke="#0b5f66"/>
+<text x="1060" y="370" font-size="16" fill="#1c2230" text-anchor="middle" font-weight="700">Excel workbook</text>
+<text x="1060" y="397" font-size="14" fill="#4d566b" text-anchor="middle">Live formulas that</text>
+<text x="1060" y="418" font-size="14" fill="#4d566b" text-anchor="middle">must reconcile</text>
+<path d="M1060 442V478H364V444" fill="none" stroke="#0b5f66" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<rect x="520" y="463" width="384" height="30" rx="10" fill="#f7f6f2" stroke="#f7f6f2"/>
+<text x="712" y="483" font-size="14" fill="#0b5f66" text-anchor="middle" font-weight="700">Edit rates in Excel, import, get a new version</text>
+<text x="30" y="540" font-size="21" fill="#0b5f66" text-anchor="start" font-weight="700">3. How to use it today</text>
+<text x="1170" y="540" font-size="14" fill="#4d566b" text-anchor="end">Windows, PowerShell, from the project folder</text>
+<rect x="30" y="558" width="1140" height="106" rx="10" fill="#ffffff" stroke="#d9d6cc"/>
+<circle cx="66" cy="590" r="17" fill="#0b5f66"/>
+<text x="66" y="596" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<text x="100" y="587" font-size="17" fill="#1c2230" text-anchor="start" font-weight="700">Set up once</text>
+<text x="100" y="610" font-size="14" fill="#4d566b" text-anchor="start">Create the environment from the locked file.</text>
+<text x="100" y="633" font-size="14" fill="#0b5f66" text-anchor="start" font-family="Consolas, monospace">uv venv .venv --python 3.13</text>
+<text x="100" y="655" font-size="14" fill="#0b5f66" text-anchor="start" font-family="Consolas, monospace">uv pip sync requirements.lock --require-hashes --python .venv\Scripts\python.exe</text>
+<rect x="30" y="674" width="1140" height="106" rx="10" fill="#ffffff" stroke="#d9d6cc"/>
+<circle cx="66" cy="706" r="17" fill="#0b5f66"/>
+<text x="66" y="712" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
+<text x="100" y="703" font-size="17" fill="#1c2230" text-anchor="start" font-weight="700">Describe the work</text>
+<text x="100" y="726" font-size="14" fill="#4d566b" text-anchor="start">Edit tasks and calendar. Rates are copied into the record once (already done for the demo).</text>
+<text x="100" y="749" font-size="14" fill="#0b5f66" text-anchor="start" font-family="Consolas, monospace">registry\synthetic-wbs.yaml   registry\illustrative-assumptions.yaml</text>
+<text x="100" y="771" font-size="14" fill="#0b5f66" text-anchor="start" font-family="Consolas, monospace">.venv\Scripts\python.exe -m engines.pipeline prepare &lt;new-engagement&gt;</text>
+<rect x="30" y="790" width="1140" height="84" rx="10" fill="#ffffff" stroke="#d9d6cc"/>
+<circle cx="66" cy="822" r="17" fill="#0b5f66"/>
+<text x="66" y="828" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">3</text>
+<text x="100" y="819" font-size="17" fill="#1c2230" text-anchor="start" font-weight="700">Estimate</text>
+<text x="100" y="842" font-size="14" fill="#4d566b" text-anchor="start">Schedules whole people, compares scenarios and writes the workbook. Takes several minutes.</text>
+<text x="100" y="865" font-size="14" fill="#0b5f66" text-anchor="start" font-family="Consolas, monospace">.venv\Scripts\python.exe -m engines.pipeline estimate synthetic-demo</text>
+<rect x="30" y="884" width="1140" height="84" rx="10" fill="#ffffff" stroke="#d9d6cc"/>
+<circle cx="66" cy="916" r="17" fill="#0b5f66"/>
+<text x="66" y="922" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
+<text x="100" y="913" font-size="17" fill="#1c2230" text-anchor="start" font-weight="700">Review</text>
+<text x="100" y="936" font-size="14" fill="#4d566b" text-anchor="start">Open the internal workbook. Check staffing, cost, margin and warnings.</text>
+<text x="100" y="959" font-size="14" fill="#0b5f66" text-anchor="start" font-family="Consolas, monospace">engagements\synthetic-demo\outputs\internal\estimate-v0002.xlsx</text>
+<rect x="30" y="978" width="1140" height="84" rx="10" fill="#ffffff" stroke="#d9d6cc"/>
+<circle cx="66" cy="1010" r="17" fill="#0b5f66"/>
+<text x="66" y="1016" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">5</text>
+<text x="100" y="1007" font-size="17" fill="#1c2230" text-anchor="start" font-weight="700">Change and repeat</text>
+<text x="100" y="1030" font-size="14" fill="#4d566b" text-anchor="start">Edit only the yellow cells, import, then estimate again.</text>
+<text x="100" y="1053" font-size="14" fill="#0b5f66" text-anchor="start" font-family="Consolas, monospace">.venv\Scripts\python.exe -m engines.pipeline import synthetic-demo &lt;edited.xlsx&gt;</text>
+<rect x="30" y="1082" width="1140" height="74" rx="10" fill="#ffffff" stroke="#4d566b" stroke-dasharray="7 5"/>
+<text x="50" y="1112" font-size="16" fill="#1c2230" text-anchor="start" font-weight="700">Not built yet</text>
+<text x="50" y="1138" font-size="15" fill="#4d566b" text-anchor="start">Chat commands, reading RFPs, approval workflow, presentations, Word and PDF documents, Azure consumption pricing.</text>
+<text x="30" y="1184" font-size="14" fill="#4d566b" text-anchor="start">People approve; the system does not. Results are made-up demonstrations, not quotations.</text>
+</svg>

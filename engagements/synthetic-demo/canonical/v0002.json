@@ -1,0 +1,284 @@
+{
+  "assumptions": [
+    {
+      "classification": "internal",
+      "commercial_impact": "No estimate or price may be committed on these quantities.",
+      "created_at": "2026-12-01T10:19:18Z",
+      "engagement_id": "synthetic-demo",
+      "evidence_ids": [
+        "EVD-001"
+      ],
+      "id": "ASM-001",
+      "owner": "unassigned (synthetic)",
+      "provisional": true,
+      "statement": "Quantities are illustrative and unvalidated by any inventory.",
+      "updated_at": "2026-12-01T10:19:18Z"
+    }
+  ],
+  "change_reason": "Add illustrative commercial inputs",
+  "clarifications": [
+    {
+      "answer": null,
+      "classification": "internal",
+      "created_at": "2026-12-01T10:19:18Z",
+      "engagement_id": "synthetic-demo",
+      "evidence_ids": [
+        "EVD-001"
+      ],
+      "id": "CLR-001",
+      "owner": "unassigned (synthetic)",
+      "question": "Which VMs, applications and databases are in scope, and what inventory is available?",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003"
+      ],
+      "state": "open",
+      "updated_at": "2026-12-01T10:19:18Z"
+    },
+    {
+      "answer": null,
+      "classification": "internal",
+      "created_at": "2026-12-01T10:19:18Z",
+      "engagement_id": "synthetic-demo",
+      "evidence_ids": [
+        "EVD-001"
+      ],
+      "id": "CLR-002",
+      "owner": "unassigned (synthetic)",
+      "question": "What is the mobilisation date and which change freezes apply?",
+      "requirement_ids": [
+        "REQ-005"
+      ],
+      "state": "open",
+      "updated_at": "2026-12-01T10:19:18Z"
+    }
+  ],
+  "commercial": {
+    "contingency_rate": "0.10",
+    "currency": "USD",
+    "minimum_gross_margin": "0.20",
+    "provisional": true,
+    "rates": [
+      {
+        "bill": "1800",
+        "cost": "1200",
+        "role": "delivery-director"
+      },
+      {
+        "bill": "1300",
+        "cost": "850",
+        "role": "project-manager"
+      },
+      {
+        "bill": "1700",
+        "cost": "1100",
+        "role": "enterprise-architect"
+      },
+      {
+        "bill": "1450",
+        "cost": "950",
+        "role": "azure-architect"
+      },
+      {
+        "bill": "1450",
+        "cost": "950",
+        "role": "network-architect"
+      },
+      {
+        "bill": "1500",
+        "cost": "1000",
+        "role": "security-architect"
+      },
+      {
+        "bill": "1450",
+        "cost": "950",
+        "role": "migration-architect"
+      },
+      {
+        "bill": "700",
+        "cost": "450",
+        "role": "finops-architect"
+      },
+      {
+        "bill": "550",
+        "cost": "350",
+        "role": "terraform-engineer"
+      },
+      {
+        "bill": "500",
+        "cost": "320",
+        "role": "infrastructure-engineer"
+      },
+      {
+        "bill": "475",
+        "cost": "300",
+        "role": "windows-engineer"
+      },
+      {
+        "bill": "475",
+        "cost": "300",
+        "role": "linux-engineer"
+      },
+      {
+        "bill": "575",
+        "cost": "360",
+        "role": "database-engineer"
+      },
+      {
+        "bill": "475",
+        "cost": "300",
+        "role": "migration-engineer"
+      },
+      {
+        "bill": "540",
+        "cost": "340",
+        "role": "application-engineer"
+      },
+      {
+        "bill": "430",
+        "cost": "270",
+        "role": "test-engineer"
+      },
+      {
+        "bill": "1200",
+        "cost": "800",
+        "role": "transition-manager"
+      },
+      {
+        "bill": "360",
+        "cost": "220",
+        "role": "technical-writer"
+      }
+    ],
+    "source": "ILL-001, confirmed by delegation in APR-007; made-up values",
+    "target_gross_margin": "0.30"
+  },
+  "created_at": "2026-12-01T11:21:59Z",
+  "engagement": {
+    "classification": "internal",
+    "customer_label": "Synthetic Hospitality Co (fictional)",
+    "data_origin": "synthetic",
+    "id": "synthetic-demo",
+    "title": "Synthetic hospitality migration"
+  },
+  "evidence": [
+    {
+      "accessed_at": "2026-12-01T10:19:18Z",
+      "engagement_id": "synthetic-demo",
+      "id": "EVD-001",
+      "kind": "input-file",
+      "locator": "inputs/rfp-excerpt.md",
+      "sha256": "f687cccd9422898881c6bb2daf1695dd060af27b00554e816a0b76cbeffb58eb",
+      "title": "Synthetic RFP excerpt"
+    }
+  ],
+  "parent_sha256": "96747dc112540e02bc32f20c2592aa7ed56242c1e1ea8c56720fdb2888f47640",
+  "requirements": [
+    {
+      "acceptance_criteria": [],
+      "classification": "internal",
+      "created_at": "2026-12-01T10:19:18Z",
+      "engagement_id": "synthetic-demo",
+      "evidence_ids": [
+        "EVD-001"
+      ],
+      "id": "REQ-001",
+      "location": "inputs/rfp-excerpt.md, item R1",
+      "mandatory": true,
+      "owner": "unassigned (synthetic)",
+      "proposed_response": null,
+      "status": "clarification-required",
+      "updated_at": "2026-12-01T10:19:18Z",
+      "verbatim": "The supplier must migrate 500 virtual machines to Microsoft Azure."
+    },
+    {
+      "acceptance_criteria": [],
+      "classification": "internal",
+      "created_at": "2026-12-01T10:19:18Z",
+      "engagement_id": "synthetic-demo",
+      "evidence_ids": [
+        "EVD-001"
+      ],
+      "id": "REQ-002",
+      "location": "inputs/rfp-excerpt.md, item R2",
+      "mandatory": true,
+      "owner": "unassigned (synthetic)",
+      "proposed_response": null,
+      "status": "clarification-required",
+      "updated_at": "2026-12-01T10:19:18Z",
+      "verbatim": "The supplier must assess and migrate 100 applications."
+    },
+    {
+      "acceptance_criteria": [],
+      "classification": "internal",
+      "created_at": "2026-12-01T10:19:18Z",
+      "engagement_id": "synthetic-demo",
+      "evidence_ids": [
+        "EVD-001"
+      ],
+      "id": "REQ-003",
+      "location": "inputs/rfp-excerpt.md, item R3",
+      "mandatory": true,
+      "owner": "unassigned (synthetic)",
+      "proposed_response": null,
+      "status": "clarification-required",
+      "updated_at": "2026-12-01T10:19:18Z",
+      "verbatim": "The supplier must migrate 50 databases."
+    },
+    {
+      "acceptance_criteria": [],
+      "classification": "internal",
+      "created_at": "2026-12-01T10:19:18Z",
+      "engagement_id": "synthetic-demo",
+      "evidence_ids": [
+        "EVD-001"
+      ],
+      "id": "REQ-004",
+      "location": "inputs/rfp-excerpt.md, item R4",
+      "mandatory": true,
+      "owner": "unassigned (synthetic)",
+      "proposed_response": null,
+      "status": "clarification-required",
+      "updated_at": "2026-12-01T10:19:18Z",
+      "verbatim": "The supplier must establish an Azure landing zone before any production migration."
+    },
+    {
+      "acceptance_criteria": [],
+      "classification": "internal",
+      "created_at": "2026-12-01T10:19:18Z",
+      "engagement_id": "synthetic-demo",
+      "evidence_ids": [
+        "EVD-001"
+      ],
+      "id": "REQ-005",
+      "location": "inputs/rfp-excerpt.md, item R5",
+      "mandatory": false,
+      "owner": "unassigned (synthetic)",
+      "proposed_response": null,
+      "status": "clarification-required",
+      "updated_at": "2026-12-01T10:19:18Z",
+      "verbatim": "The programme should complete within six months of mobilisation."
+    }
+  ],
+  "risks": [
+    {
+      "classification": "internal",
+      "created_at": "2026-12-01T10:19:18Z",
+      "description": "Six months may be infeasible once dependencies and concurrency limits are known.",
+      "engagement_id": "synthetic-demo",
+      "evidence_ids": [
+        "EVD-001"
+      ],
+      "id": "RSK-001",
+      "impact": "high",
+      "likelihood": "medium",
+      "mitigation": "Test feasibility with the scheduler before any commitment.",
+      "owner": "unassigned (synthetic)",
+      "state": "open",
+      "updated_at": "2026-12-01T10:19:18Z"
+    }
+  ],
+  "schema_version": "0.2.0",
+  "version": 2
+}

@@ -1,6 +1,10 @@
 # Azure AI Architect OS
 
-Release 0.1 foundation, with 0.2 in progress. **Not production ready. Synthetic data only.**
+Release 0.1 foundation and the core of 0.2. **Not production ready. Synthetic data only.**
+
+![The problem this solves and how to use it](docs/assets/system-overview.svg)
+
+Website: https://myroad2cloud.github.io/azure-ai-architect-os/
 
 ## What works
 
@@ -9,10 +13,20 @@ Release 0.1 foundation, with 0.2 in progress. **Not production ready. Synthetic 
 - Validated registries for repositories, sources, dependency versions and routing.
 - A synthetic engagement at `engagements/synthetic-demo/`.
 - A staffing validator for the hard constraints (`engines/staffing/`).
+- Weekly whole-person scheduling with an independent validator, costs, margins and scenarios.
+- An internal Excel workbook with live formulas, reconciliation and controlled import.
+
+## Run the demo
+
+```powershell
+.venv\Scripts\python.exe -m engines.pipeline estimate synthetic-demo
+```
+
+Takes several minutes. Recalculation and import: [specification 08](specifications/08-excel-engine.md).
 
 ## What does not exist yet
 
-No workflow commands, subagents, estimation, scheduler, commercials, Excel, PowerPoint or documents. See [docs/backlog.md](docs/backlog.md) and [docs/limitations.md](docs/limitations.md).
+No workflow commands, subagents, RFP processing, approval workflow, PowerPoint or documents. See [docs/backlog.md](docs/backlog.md) and [docs/limitations.md](docs/limitations.md).
 
 ## Set up (Windows, PowerShell 7)
 

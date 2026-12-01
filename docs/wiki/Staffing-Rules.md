@@ -9,7 +9,7 @@ These are hard constraints. They are never relaxed to lower an estimate.
 | One continuous block per position | Yes |
 | No split across two identifiers for the same role, skills and tower without an approved exception | Yes |
 | Holidays and leave change capacity, not continuity | Yes |
-| Skills, availability, named-person overlap, dependencies, change windows, minimum duration | Not yet |
+| Role qualification, availability, named-person overlap, dependencies, change windows, minimum duration | Yes, in the schedule validator |
 
 ## Examples
 

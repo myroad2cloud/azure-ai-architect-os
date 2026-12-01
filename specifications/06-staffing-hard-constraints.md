@@ -10,8 +10,8 @@ These override templates, skills and optimisation preferences. Source: private s
 | At most one continuous block | `INTERMITTENT` | Enforced |
 | No split across positions | `SPLIT_ACROSS_POSITIONS` | Enforced |
 | Weekends, holidays and leave change capacity, not continuity | none | Calculated |
-| Qualified, available, no overlap for a named person | none | **Not yet** |
-| Dependencies, change windows, minimum duration | none | **Not yet** |
+| Qualified, available, no overlap for a named person | `UNQUALIFIED`, `OUTSIDE_AVAILABILITY`, `PERSON_DOUBLE_BOOKED` | Enforced by the schedule validator; unknown data is reported |
+| Dependencies, change windows, minimum duration | `DEPENDENCY`, `CHANGE_FREEZE`, `BELOW_MINIMUM` | Enforced by the schedule validator |
 
 ## Split rule (exact test)
 
@@ -28,4 +28,8 @@ Consequences:
 
 A scheduled plan uses one slot per calendar day, so a block covers its weekends. Committed days are the working days inside the block, excluding public holidays and including approved leave. Paid hours = committed days x paid hours per day. Productive hours = available days x paid hours per day x productivity factor. Theoretical demand rounded up is a lower bound only.
 
-Whether public holidays are charged is a commercial policy; the values in `registry/illustrative-assumptions.yaml` are proposed, not confirmed.
+Whether public holidays are charged is a commercial policy; the demo values are made up (APR-007).
+
+## Observed cost of the split rule
+
+On the synthetic demo (2026-12-01), the best plan found with the rule had delivery cost USD 911,370 and peak headcount 33. The same inputs with the rule disabled gave USD 846,670 and peak 23. Neither cost is proven optimal (gaps about 10% and 2%), so the difference of about 7% is indicative. The rule makes all positions of a role share a week, which creates a peak. Changing it needs a new approval.

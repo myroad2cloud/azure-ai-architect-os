@@ -3,114 +3,151 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="A local-first, evidence-driven platform in development for Azure pre-sales, architecture and delivery planning.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="A local-first project that turns a scope into a staffed, costed plan that can be checked. In development, synthetic data only.">
   <title>Azure AI Architect OS</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header>
-    <p class="status">In development. Not production ready. Synthetic data only.</p>
-    <h1>Azure AI Architect OS</h1>
-    <p class="lead">A local-first platform for Azure pre-sales, architecture and delivery planning, where AI proposes,
-      code calculates and people approve.</p>
-    <nav aria-label="Page sections">
-      <a href="#purpose">Purpose</a>
+  <nav class="top" aria-label="Main">
+    <a class="brand" href="#main"><span class="mark" aria-hidden="true"></span>Azure AI Architect OS</a>
+    <div class="links">
+      <a href="#problem">Problem</a>
       <a href="#how">How it works</a>
-      <a href="#today">What works today</a>
-      <a href="#staffing">Staffing rules</a>
+      <a href="#demo">Demo result</a>
+      <a href="#use">Use it</a>
       <a href="#roadmap">Roadmap</a>
-      <a href="https://github.com/myroad2cloud/azure-ai-architect-os">Code</a>
       <a href="https://github.com/myroad2cloud/azure-ai-architect-os/wiki">Wiki</a>
-    </nav>
+      <a class="button small" href="https://github.com/myroad2cloud/azure-ai-architect-os">GitHub</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <p class="pill">In development. Not production ready. Synthetic data only.</p>
+    <h1>Plans staffed with <em>whole people</em>.<br>Figures that <em>reconcile</em>.</h1>
+    <p class="lead">A local-first project for Azure pre-sales and delivery planning. It turns a described scope into a
+      schedule, a cost and an Excel workbook, with every change saved as a new version.</p>
+    <p class="actions">
+      <a class="button" href="#use">How to use it</a>
+      <a class="button ghost" href="https://github.com/myroad2cloud/azure-ai-architect-os">View the code</a>
+    </p>
+    <figure class="window">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>synthetic-demo / staffing plan</span></div>
+      <div class="scroll"><img src="staffing.svg" width="1004" height="672"
+        alt="Staffing chart: 49 positions across seven roles over 26 weeks, each with one unbroken bar."></div>
+      <figcaption>Generated from the demo estimate. All quantities and rates are made up.</figcaption>
+    </figure>
   </header>
 
   <main id="main">
-    <section id="purpose">
-      <h2>What it is for</h2>
-      <p>Turning a request for proposal into an architecture, a plan, a staffing model and a price takes many linked
-        decisions. Small errors travel: a changed rate leaves an old slide behind, or a plan assumes a third of a
-        person who cannot be hired. The goal is one traceable record, from requirement to approval, that every output
-        is generated from.</p>
-      <ul class="cards">
-        <li><h3>Solution quality</h3><p>Requirements, decisions and evidence stay connected.</p></li>
-        <li><h3>Realistic estimates</h3><p>Whole people, continuous assignments and visible idle time.</p></li>
-        <li><h3>Feasible delivery</h3><p>Dependencies and calendars are checked before commitments.</p></li>
-        <li><h3>Less rework</h3><p>Changes are intended to mark dependent approvals and documents as stale.</p></li>
+    <ul class="stats" aria-label="Demo figures">
+      <li><strong>12,675</strong><span>hours of demo work</span></li>
+      <li><strong>49</strong><span>positions assigned</span></li>
+      <li><strong>26</strong><span>weeks</span></li>
+      <li><strong>0</strong><span>fractional or split assignments</span></li>
+    </ul>
+
+    <section id="problem">
+      <p class="kicker">The problem</p>
+      <h2>Estimates break quietly</h2>
+      <ul class="bento">
+        <li class="wide"><h3>Files drift apart</h3><p>A rate changes in one spreadsheet while an old price stays on a
+          slide. The goal is one versioned record that every output comes from.</p></li>
+        <li><h3>Staffing that cannot exist</h3><p>Plans assume a third of a person, or someone who leaves and returns.</p></li>
+        <li><h3>Idle cost goes unseen</h3><p>Waiting time is paid for but missing from the estimate.</p></li>
+        <li class="wide"><h3>No clear trail</h3><p>Nobody can say which inputs and which version produced a figure, or
+          whether an approval still applies after a change.</p></li>
       </ul>
-      <p>Intended users are cloud architects, pre-sales leads and delivery managers.</p>
+      <p>Built for cloud architects, pre-sales leads and delivery managers.</p>
     </section>
 
     <section id="how">
-      <h2>How it is designed to work</h2>
-      <ol class="flow">
-        <li><strong>AI proposes</strong><span>Interprets inputs and drafts architecture and work packages.</span></li>
-        <li><strong>Checks run</strong><span>Typed schemas reject invalid or unevidenced records.</span></li>
-        <li><strong>A person approves</strong><span>Approval is bound to one exact version of the content.</span></li>
-        <li><strong>Code calculates</strong><span>Planned: deterministic scheduling and costing.</span></li>
-        <li><strong>Outputs are generated</strong><span>Planned: spreadsheets, presentations and documents.</span></li>
-        <li><strong>Gates decide release</strong><span>A check that has not run is never counted as passed.</span></li>
+      <p class="kicker">How it works</p>
+      <h2>One path from scope to workbook</h2>
+      <ol class="pipeline">
+        <li><strong>Describe</strong><span>Tasks, quantities, rates and calendar.</span></li>
+        <li><strong>Record</strong><span>Typed checks, then an immutable version.</span></li>
+        <li><strong>Schedule</strong><span>A solver assigns whole people in continuous blocks.</span></li>
+        <li><strong>Check</strong><span>Separate code rechecks every row and dependency.</span></li>
+        <li><strong>Price</strong><span>Exact decimal cost, idle time and margin.</span></li>
+        <li><strong>Review</strong><span>An Excel workbook. Edited rates come back as a new version.</span></li>
       </ol>
+      <div class="split">
+        <div>
+          <h3>Staffing rules that are not relaxed</h3>
+          <ul class="ticks">
+            <li>Each position has its own identifier.</li>
+            <li>Assigned or not. No fractions.</li>
+            <li>One continuous block per position.</li>
+            <li>No second identifier to hide a gap.</li>
+            <li>Holidays reduce capacity, not continuity.</li>
+          </ul>
+        </div>
+        <div class="code" role="group" aria-label="Allocation examples">
+          <p><code>0 1 1 1 0</code><span class="tag done">accepted</span></p>
+          <p><code>1 1 0 1 1</code><span class="tag bad">interrupted</span></p>
+          <p><code>0.5 1 1 1</code><span class="tag bad">fractional</span></p>
+          <p><code>-1 1 1 1</code><span class="tag bad">invalid</span></p>
+        </div>
+      </div>
     </section>
 
-    <section id="today">
-      <h2>What works today</h2>
+    <section id="demo">
+      <p class="kicker">Demo result</p>
+      <h2>It also says when a plan will not fit</h2>
+      <p>The same synthetic programme under five conditions, with a fixed six-month deadline.</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th scope="col">Capability</th><th scope="col">Status</th></tr></thead>
+          <thead><tr><th scope="col">Scenario</th><th scope="col">Result</th><th scope="col">Cost with contingency (USD, made up)</th></tr></thead>
           <tbody>
-            <tr><td>Typed engagement records and JSON Schemas</td><td><span class="tag done">Working</span></td></tr>
-            <tr><td>Versioned storage with integrity checks</td><td><span class="tag done">Working</span></td></tr>
-            <tr><td>Reviewed registry of candidate tools and sources</td><td><span class="tag done">Working</span></td></tr>
-            <tr><td>Staffing rule checker, capacity and headcount</td><td><span class="tag done">Working</span></td></tr>
-            <tr><td>Scheduler, costs, margins and spreadsheet model</td><td><span class="tag">Planned</span></td></tr>
-            <tr><td>Requirement-to-estimate traceability and approvals workflow</td><td><span class="tag">Planned</span></td></tr>
-            <tr><td>Presentations and documents</td><td><span class="tag">Planned</span></td></tr>
-            <tr><td>Chat commands such as <code>/estimate</code> and <code>/architect</code></td><td><span class="tag">Planned</span></td></tr>
+            <tr><td>Baseline</td><td><span class="tag done">plan found</span></td><td>1,002,507</td></tr>
+            <tr><td>Cost rates up 5%</td><td><span class="tag done">repriced</span></td><td>1,052,632</td></tr>
+            <tr><td>Productivity 70% instead of 80%</td><td><span class="tag bad">does not fit</span></td><td>none</td></tr>
+            <tr><td>Migration starts four weeks later</td><td><span class="tag bad">does not fit</span></td><td>none</td></tr>
+            <tr><td>Scope up 10%</td><td><span class="tag bad">does not fit</span></td><td>none</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="note">The baseline is the best plan found within the time limit, about 10% above the solver's lower bound.
+        It is not proven optimal. The demo scope is deliberately incomplete.</p>
     </section>
 
-    <section id="staffing">
-      <h2>Staffing rules that cannot be relaxed</h2>
-      <ul>
-        <li>Each position has its own identifier. Three engineers are three rows.</li>
-        <li>A person is assigned (1) or not (0). There are no fractional people.</li>
-        <li>Each position has one continuous assignment block.</li>
-        <li>A block cannot be split across a second identifier to hide idle time.</li>
-        <li>Holidays and leave reduce capacity but do not break the block.</li>
-      </ul>
-      <div class="example">
-        <p><code>0 1 1 1 0</code> <span class="tag done">Accepted</span></p>
-        <p><code>1 1 0 1 1</code> <span class="tag bad">Rejected: interrupted</span></p>
-        <p><code>0.5 1 1</code> <span class="tag bad">Rejected: fractional</span></p>
-      </div>
+    <section id="use">
+      <p class="kicker">Use it</p>
+      <h2>Run the demo on Windows</h2>
+      <p>You need Git, Python 3.13, <a href="https://docs.astral.sh/uv/">uv</a> and PowerShell. Excel is needed only to
+        recalculate and open the workbook.</p>
+      <pre class="terminal"><code>git clone https://github.com/myroad2cloud/azure-ai-architect-os.git
+cd azure-ai-architect-os
+uv venv .venv --python 3.13
+uv pip sync requirements.lock --require-hashes --python .venv\Scripts\python.exe
+.venv\Scripts\python.exe -m engines.pipeline estimate synthetic-demo</code></pre>
+      <figure class="overview">
+        <a href="system-overview.svg"><img src="system-overview.svg" width="1200" height="1210" loading="lazy"
+          alt="Overview: the problem, the flow from inputs to workbook, five steps to use the system, and what is not built. The same steps are written above and in the wiki."></a>
+        <figcaption>Select the picture to open it full size.</figcaption>
+      </figure>
     </section>
 
     <section id="roadmap">
-      <h2>Roadmap</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Release</th><th scope="col">Scope</th><th scope="col">State</th></tr></thead>
-          <tbody>
-            <tr><td>0.1</td><td>Foundation, schemas, storage, registries</td><td>Complete, self-tested</td></tr>
-            <tr><td>0.2</td><td>Estimation, scheduling, staffing, commercials, spreadsheets</td><td>In progress</td></tr>
-            <tr><td>0.3</td><td>Requirements compliance, architecture, approvals</td><td>Not started</td></tr>
-            <tr><td>0.4</td><td>Presentations and documents</td><td>Not started</td></tr>
-            <tr><td>0.5</td><td>Security hardening, audit, installer</td><td>Not started</td></tr>
-            <tr><td>1.0</td><td>Controlled expansion</td><td>Not scoped</td></tr>
-          </tbody>
-        </table>
+      <p class="kicker">Roadmap</p>
+      <h2>What is built and what is not</h2>
+      <ol class="timeline">
+        <li class="done"><strong>0.1 Foundation</strong><span>Records, storage, registries. Self-tested.</span></li>
+        <li class="now"><strong>0.2 Estimation</strong><span>Scheduling, costs and Excel work for the demo. Parts of the scope remain.</span></li>
+        <li><strong>0.3 Traceability</strong><span>Requirements, architecture and approvals.</span></li>
+        <li><strong>0.4 Outputs</strong><span>Presentations and documents.</span></li>
+        <li><strong>0.5 Hardening</strong><span>Security, audit and installer.</span></li>
+        <li><strong>1.0 Expansion</strong><span>Not yet scoped.</span></li>
+      </ol>
+      <div class="notice">
+        <h3>Limits</h3>
+        <p>Do not use it with customer, employer or personal data: there is no enforced security boundary between
+          engagements. Chat commands, RFP reading and document generation are not built. Tests have been run by the
+          builder only.</p>
       </div>
-    </section>
-
-    <section id="limits">
-      <h2>Limits</h2>
-      <p>Do not use it with customer, employer or personal data. The current setup does not provide an enforced security
-        boundary between engagements. Tests have been run by the builder only, with no independent review.</p>
     </section>
   </main>
 

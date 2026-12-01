@@ -5,7 +5,7 @@ Each release needs approval before work starts.
 | Release | Scope | State |
 |---|---|---|
 | 0.1 | Foundation, schemas, storage, registries | Complete, self-tested |
-| 0.2 | Estimation, scheduling, staffing, commercials, spreadsheets | In progress: staffing rules done |
+| 0.2 | Estimation, scheduling, staffing, commercials, spreadsheets | Demo path works; parts of the scope remain |
 | 0.3 | Requirements compliance, architecture, traceability, approvals | Not started |
 | 0.4 | Brand and design, presentations, documents | Not started |
 | 0.5 | Security, dependency governance, audit, installer and rollback | Not started |

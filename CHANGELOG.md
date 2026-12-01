@@ -2,6 +2,10 @@
 
 ## 0.2.0 (in progress)
 
+- Work breakdown, weekly CP-SAT scheduler, independent validator, costs, margins and scenarios (APR-007).
+- Excel workbook, recalculation, reconciliation and controlled import; schema 0.2.0.
+- Overview graphic and redesigned website.
+
 - Added ortools, XlsxWriter and openpyxl (APR-005).
 - Staffing validator, block capacity, headcount and capacity lower bound.
 - Illustrative USD assumptions, proposed and unconfirmed.

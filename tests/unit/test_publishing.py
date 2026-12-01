@@ -14,13 +14,23 @@ PAGE = (SITE / "index.html").read_text(encoding="utf-8")
 
 
 def test_site_contains_only_publishable_files():
-    assert sorted(p.name for p in SITE.iterdir()) == ["index.html", "styles.css"]
+    names = sorted(p.name for p in SITE.iterdir())
+    assert names == ["index.html", "staffing.svg", "styles.css", "system-overview.svg"]
 
 
 def test_site_loads_nothing_external_and_runs_no_script():
     assert "<script" not in PAGE
-    assert re.findall(r'(?:src|<link[^>]*href)="(?!styles\.css)[^"]*"', PAGE) == []
+    assert re.findall(r'<link[^>]*href="(?!styles\.css)[^"]*"', PAGE) == []
+    sources = re.findall(r'\bsrc="([^"]*)"', PAGE)
+    assert sources and all((SITE / source).is_file() for source in sources)
     assert "url(" not in (SITE / "styles.css").read_text(encoding="utf-8")
+    for drawing in SITE.glob("*.svg"):
+        text = drawing.read_text(encoding="utf-8")
+        assert "<script" not in text and not re.search(r'href="(?!#)', text)
+
+
+def test_published_overview_matches_documentation_copy():
+    assert (SITE / "system-overview.svg").read_bytes() == (REPO_ROOT / "docs/assets/system-overview.svg").read_bytes()
 
 
 def test_site_anchors_resolve():

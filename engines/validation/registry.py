@@ -162,6 +162,7 @@ class Policy(_Model):
     minimum_gross_margin: Amount
     contingency_rate: Amount
     fx: Text
+    time_and_materials_basis: Text
 
     @model_validator(mode="after")
     def _margins(self) -> "Policy":

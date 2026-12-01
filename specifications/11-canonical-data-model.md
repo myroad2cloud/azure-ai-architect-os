@@ -1,10 +1,10 @@
 # 11 Canonical data model and state
 
-Definitive field rules: `engines/model/records.py`. Schema version `0.1.0`.
+Definitive field rules: `engines/model/records.py`. Schema versions `0.1.0` and `0.2.0` (adds optional commercial inputs, which require 0.2.0; 0.1.0 files remain valid).
 
 ## Implemented
 
-Engagement, evidence, requirement, clarification, assumption, risk, canonical version, manifest. Approval, artifact and validation result have schemas; nothing generates artifacts yet.
+Engagement, evidence, requirement, clarification, assumption, risk, canonical version, manifest. Approval, artifact and validation result have schemas; the estimate pipeline writes an artifact record for each workbook. Commercial inputs are canonical from schema 0.2.0.
 
 Rules: unknown fields and type coercion rejected; timestamps carry a time zone; IDs unique; one engagement per version; evidence and requirement references resolve; requirements need evidence; compliance claims need a response; input-file evidence is hashed and re-checked.
 

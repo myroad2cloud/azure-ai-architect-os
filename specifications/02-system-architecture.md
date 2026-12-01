@@ -12,7 +12,7 @@ flowchart LR
   Q --> U
 ```
 
-Implemented in 0.1: validation and canonical storage. The rest is design.
+Implemented: validation and canonical storage (0.1); scheduling, commercial and Excel engines for the demo (0.2). Approvals workflow, other generators and release gates are design.
 
 ## Decisions
 

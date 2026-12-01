@@ -1,0 +1,15 @@
+id: APR-007
+type: technical-authorization
+decision: approved
+approver: Project owner (the user of this Claude Code session)
+date: 2026-12-01
+evidence: >-
+  Chat reply "make your best judgme as expert team" to two open questions: removing an email address from wiki history,
+  and confirming or changing the made-up values for release 0.2.
+scope:
+  - Use illustrative values ILL-001 for the synthetic demo, with selection delegated to Claude Code.
+  - Continue the already approved release 0.2 (APR-005) using those values.
+conditions:
+  - The owner delegated the choice and did not review the values individually.
+  - Values are made up. They are not a rate card, benchmark, quotation or commercial approval.
+  - Not treated as authority for a force push, commit, push or publication.

@@ -10,6 +10,7 @@ from engines.model.records import (
     CanonicalVersion,
     Clarification,
     Classification,
+    CommercialInputs,
     Engagement,
     Evidence,
     GateStatus,
@@ -17,6 +18,7 @@ from engines.model.records import (
     Manifest,
     Requirement,
     Risk,
+    RoleRate,
     ValidationResult,
     VersionRef,
 )
@@ -31,6 +33,7 @@ __all__ = [
     "CanonicalVersion",
     "Clarification",
     "Classification",
+    "CommercialInputs",
     "Engagement",
     "Evidence",
     "GateStatus",
@@ -38,6 +41,7 @@ __all__ = [
     "Manifest",
     "Requirement",
     "Risk",
+    "RoleRate",
     "ValidationResult",
     "VersionRef",
 ]

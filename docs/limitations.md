@@ -1,10 +1,17 @@
-# Known limitations (release 0.1, and 0.2 in progress)
+# Known limitations (releases 0.1 and 0.2)
 
 - No sandbox or enforceable client separation. See [SECURITY.md](../SECURITY.md).
 - Command and read permission rules are not behaviour-tested.
 - The Playwright MCP is allowed in this project and is a route for network access (APR-003).
-- No workflows, subagents, estimation, scheduler, commercials, Excel or document generation.
-- The staffing validator does not check skills coverage, availability, named-person overlap, dependencies, change windows or minimum duration.
+- No workflows, subagents, RFP processing, approval workflow or document generation.
+- The demo work breakdown is incomplete: no separate network, security, test, FinOps, architecture oversight or transition tasks. Its totals are not a realistic estimate.
+- Scheduling is weekly. Plans are normally feasible but not proven optimal. Results can differ on a slower machine.
+- Objectives cover committed cost and peak only, not delivery risk, throughput or task switching. Leave is not scheduled. No named people, so availability across engagements is unverified.
+- Scenarios omit cost-optimised, accelerated, throughput and currency cases.
+- Excel: internal workbook only, no customer export; recalculation verified with desktop Excel on one machine; sheet protection is not a security control.
+- Azure consumption pricing, tower allocation, milestone billing, cash flow and revenue recognition are not built.
+- Calendar, benchmarks and work breakdown live in registry files, not in the canonical record; their hash is recorded to detect change.
+- The website staffing chart and demo figures are a fixed copy of one estimate run; they do not update themselves.
 - It checks the form of an exception's approval ID, not that the approval exists.
 - Repository audit was a static keyword scan of selected files. Not a code review; no transitive dependency scan; no third-party code run; Windows compatibility untested (so no compatibility matrix yet). Presentation and estimation terms were read only in part.
 - Registry statements are a snapshot dated 2026-12-01.
