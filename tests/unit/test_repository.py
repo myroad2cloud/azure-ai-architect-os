@@ -4,7 +4,7 @@ import pytest
 from pydantic import ValidationError
 
 from engines.validation.__main__ import REPO_ROOT, check_engagement, check_schemas
-from engines.validation.registry import REGISTRIES, Repository, load_registry, load_yaml
+from engines.validation.registry import REGISTRIES, Assumptions, Repository, load_registry, load_yaml
 
 
 @pytest.mark.parametrize("relative", sorted(REGISTRIES))
@@ -27,6 +27,29 @@ def test_nine_commands_all_proposed():
     routes = load_registry(REPO_ROOT, "workflows/routing.yaml").routes
     assert len(routes) == 9
     assert {r.status for r in routes} == {"proposed"}
+
+
+def test_illustrative_assumptions_are_unconfirmed():
+    assumptions = load_registry(REPO_ROOT, "registry/illustrative-assumptions.yaml")
+    assert (assumptions.status, assumptions.confirmed_by_approval) == ("proposed", None)
+
+
+@pytest.mark.parametrize(
+    ("mutate", "message"),
+    [
+        (lambda d: d.update(status="confirmed"), "confirming approval"),
+        (lambda d: d["policy"].update(target_gross_margin="1"), "margins"),
+        (lambda d: d["policy"].update(contingency_rate=0.1), "valid string"),
+        (lambda d: d["calendar"].update(productivity_factor="0"), "productivity"),
+        (lambda d: d["day_rates"].append(d["day_rates"][0]), "duplicate day rate"),
+        (lambda d: d["complexity"][0].update(demo_share="0.6"), "total 1"),
+    ],
+)
+def test_invalid_assumptions_rejected(mutate, message):
+    data = load_yaml(REPO_ROOT / "registry/illustrative-assumptions.yaml")
+    mutate(data)
+    with pytest.raises(ValidationError, match=message):
+        Assumptions.model_validate(data)
 
 
 def test_installed_without_approval_rejected():

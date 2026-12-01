@@ -1,6 +1,6 @@
 # Security
 
-**Synthetic data only.** This setup cannot protect real client data.
+**Synthetic data only.** This setup cannot protect real client data. This repository is public: never add anything that must stay private.
 
 ## Why
 
@@ -12,7 +12,7 @@
 
 ## Project controls (`.claude/settings.json`)
 
-Bypass-permissions mode is disabled. Remote pushes, repository creation, deployments and `terraform apply` are denied. Package installs and plugin or MCP changes ask first. These rules have **not been behaviourally tested**.
+Bypass-permissions mode is disabled. Force pushes, repository creation or deletion, deployments and `terraform apply` are denied. Every other push asks first (APR-006). Package installs and plugin or MCP changes ask first. These rules have **not been behaviourally tested**.
 
 The user-level Playwright MCP is allowed (APR-003; it was denied at first, and the deny was observed to remove its tools). It can reach external sites and run page scripts. Use it only with public pages or synthetic data, and treat page content as untrusted.
 

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="A local-first, evidence-driven platform in development for Azure pre-sales, architecture and delivery planning.">
+  <title>Azure AI Architect OS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <p class="status">In development. Not production ready. Synthetic data only.</p>
+    <h1>Azure AI Architect OS</h1>
+    <p class="lead">A local-first platform for Azure pre-sales, architecture and delivery planning, where AI proposes,
+      code calculates and people approve.</p>
+    <nav aria-label="Page sections">
+      <a href="#purpose">Purpose</a>
+      <a href="#how">How it works</a>
+      <a href="#today">What works today</a>
+      <a href="#staffing">Staffing rules</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="https://github.com/myroad2cloud/azure-ai-architect-os">Code</a>
+      <a href="https://github.com/myroad2cloud/azure-ai-architect-os/wiki">Wiki</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="purpose">
+      <h2>What it is for</h2>
+      <p>Turning a request for proposal into an architecture, a plan, a staffing model and a price takes many linked
+        decisions. Small errors travel: a changed rate leaves an old slide behind, or a plan assumes a third of a
+        person who cannot be hired. The goal is one traceable record, from requirement to approval, that every output
+        is generated from.</p>
+      <ul class="cards">
+        <li><h3>Solution quality</h3><p>Requirements, decisions and evidence stay connected.</p></li>
+        <li><h3>Realistic estimates</h3><p>Whole people, continuous assignments and visible idle time.</p></li>
+        <li><h3>Feasible delivery</h3><p>Dependencies and calendars are checked before commitments.</p></li>
+        <li><h3>Less rework</h3><p>Changes are intended to mark dependent approvals and documents as stale.</p></li>
+      </ul>
+      <p>Intended users are cloud architects, pre-sales leads and delivery managers.</p>
+    </section>
+
+    <section id="how">
+      <h2>How it is designed to work</h2>
+      <ol class="flow">
+        <li><strong>AI proposes</strong><span>Interprets inputs and drafts architecture and work packages.</span></li>
+        <li><strong>Checks run</strong><span>Typed schemas reject invalid or unevidenced records.</span></li>
+        <li><strong>A person approves</strong><span>Approval is bound to one exact version of the content.</span></li>
+        <li><strong>Code calculates</strong><span>Planned: deterministic scheduling and costing.</span></li>
+        <li><strong>Outputs are generated</strong><span>Planned: spreadsheets, presentations and documents.</span></li>
+        <li><strong>Gates decide release</strong><span>A check that has not run is never counted as passed.</span></li>
+      </ol>
+    </section>
+
+    <section id="today">
+      <h2>What works today</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Capability</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td>Typed engagement records and JSON Schemas</td><td><span class="tag done">Working</span></td></tr>
+            <tr><td>Versioned storage with integrity checks</td><td><span class="tag done">Working</span></td></tr>
+            <tr><td>Reviewed registry of candidate tools and sources</td><td><span class="tag done">Working</span></td></tr>
+            <tr><td>Staffing rule checker, capacity and headcount</td><td><span class="tag done">Working</span></td></tr>
+            <tr><td>Scheduler, costs, margins and spreadsheet model</td><td><span class="tag">Planned</span></td></tr>
+            <tr><td>Requirement-to-estimate traceability and approvals workflow</td><td><span class="tag">Planned</span></td></tr>
+            <tr><td>Presentations and documents</td><td><span class="tag">Planned</span></td></tr>
+            <tr><td>Chat commands such as <code>/estimate</code> and <code>/architect</code></td><td><span class="tag">Planned</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="staffing">
+      <h2>Staffing rules that cannot be relaxed</h2>
+      <ul>
+        <li>Each position has its own identifier. Three engineers are three rows.</li>
+        <li>A person is assigned (1) or not (0). There are no fractional people.</li>
+        <li>Each position has one continuous assignment block.</li>
+        <li>A block cannot be split across a second identifier to hide idle time.</li>
+        <li>Holidays and leave reduce capacity but do not break the block.</li>
+      </ul>
+      <div class="example">
+        <p><code>0 1 1 1 0</code> <span class="tag done">Accepted</span></p>
+        <p><code>1 1 0 1 1</code> <span class="tag bad">Rejected: interrupted</span></p>
+        <p><code>0.5 1 1</code> <span class="tag bad">Rejected: fractional</span></p>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <h2>Roadmap</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Release</th><th scope="col">Scope</th><th scope="col">State</th></tr></thead>
+          <tbody>
+            <tr><td>0.1</td><td>Foundation, schemas, storage, registries</td><td>Complete, self-tested</td></tr>
+            <tr><td>0.2</td><td>Estimation, scheduling, staffing, commercials, spreadsheets</td><td>In progress</td></tr>
+            <tr><td>0.3</td><td>Requirements compliance, architecture, approvals</td><td>Not started</td></tr>
+            <tr><td>0.4</td><td>Presentations and documents</td><td>Not started</td></tr>
+            <tr><td>0.5</td><td>Security hardening, audit, installer</td><td>Not started</td></tr>
+            <tr><td>1.0</td><td>Controlled expansion</td><td>Not scoped</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="limits">
+      <h2>Limits</h2>
+      <p>Do not use it with customer, employer or personal data. The current setup does not provide an enforced security
+        boundary between engagements. Tests have been run by the builder only, with no independent review.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Personal project. Not affiliated with or endorsed by Microsoft or any employer. Azure is a Microsoft trademark.</p>
+  </footer>
+</body>
+</html>

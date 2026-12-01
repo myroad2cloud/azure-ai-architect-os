@@ -1,6 +1,6 @@
 # 01 Business requirements
 
-Source: `MASTER_BUILD_PROMPT_V2.1.md` sections 1, 6 to 11 and 19.
+Source: the owner's private source brief, sections 1, 6 to 11 and 19.
 
 ## Goal
 

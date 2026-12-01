@@ -49,7 +49,7 @@ Architecture and data model: [specification 02](../../specifications/02-system-a
 - **Excel (0.2):** XlsxWriter writes; openpyxl imports allow-listed cells; installed Excel recalculates with LibreOffice as cross-check; XMATCH to be tested and emitted with the `_xlfn.` prefix.
 - **PowerPoint (0.4):** python-pptx native objects; render to PDF and images for inspection.
 
-## Gaps raised in the master prompt
+## Gaps raised in the source brief
 
 Continuity loophole and part-time costing (decided in APR-001); "delivery risk" and "throughput" undefined; command names may collide with third-party skills.
 

@@ -1,6 +1,7 @@
 """Schemas and loaders for the YAML registries and the routing definition."""
 
 from datetime import date
+from decimal import Decimal
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -121,6 +122,112 @@ class RoutingTable(_Model):
         return self
 
 
+# Amounts are quoted strings in YAML so they reach Decimal without passing through float.
+Amount = Annotated[str, StringConstraints(pattern=r"^[0-9]+(\.[0-9]+)?$")]
+
+
+class Freeze(_Model):
+    start: date
+    end: date
+    applies_to: Text
+
+
+class Calendar(_Model):
+    mobilisation_date: date
+    target_end_date: date
+    working_weekdays: tuple[Literal["mon", "tue", "wed", "thu", "fri", "sat", "sun"], ...] = Field(min_length=1)
+    paid_hours_per_day: Amount
+    productivity_factor: Amount
+    public_holidays: tuple[date, ...]
+    change_freezes: tuple[Freeze, ...]
+
+    @model_validator(mode="after")
+    def _ranges(self) -> "Calendar":
+        if self.target_end_date <= self.mobilisation_date:
+            raise ValueError("target end date must follow mobilisation")
+        if any(f.end < f.start for f in self.change_freezes):
+            raise ValueError("change freeze ends before it starts")
+        if not 0 < Decimal(self.productivity_factor) <= 1:
+            raise ValueError("productivity factor must be above 0 and at most 1")
+        return self
+
+
+class Policy(_Model):
+    minimum_assignment_working_days: int = Field(ge=1)
+    public_holidays: Text
+    approved_leave: Text
+    rounding: Text
+    reconciliation_tolerance: Amount
+    target_gross_margin: Amount
+    minimum_gross_margin: Amount
+    contingency_rate: Amount
+    fx: Text
+
+    @model_validator(mode="after")
+    def _margins(self) -> "Policy":
+        if not Decimal(self.minimum_gross_margin) <= Decimal(self.target_gross_margin) < 1:
+            raise ValueError("margins must satisfy minimum <= target < 1")
+        return self
+
+
+class DayRate(_Model):
+    role: Text
+    location: Literal["onshore", "offshore"]
+    cost: Amount
+    bill: Amount
+
+
+class Benchmark(_Model):
+    id: Annotated[str, StringConstraints(pattern=r"^BM-[0-9]{3}$")]
+    activity: Text
+    unit: Literal["vm", "application", "database", "package"]
+    hours: Amount
+    includes: Text
+    complexity_applies: bool
+
+
+class Complexity(_Model):
+    level: Literal["low", "medium", "high"]
+    factor: Amount
+    demo_share: Amount
+
+
+class Scenario(_Model):
+    id: Text
+    change: Text
+
+
+class Assumptions(_Model):
+    id: Text
+    status: Literal["proposed", "confirmed"]
+    confirmed_by_approval: Annotated[str, StringConstraints(pattern=r"^APR-[0-9]{3}$")] | None
+    source: Text
+    confidence: Literal["none", "low", "medium", "high"]
+    currency: Literal["USD"]
+    calendar: Calendar
+    policy: Policy
+    day_rates: tuple[DayRate, ...]
+    benchmarks: tuple[Benchmark, ...]
+    complexity: tuple[Complexity, ...]
+    weekly_concurrency_limits: dict[Literal["vm", "application", "database"], Annotated[int, Field(ge=1)]]
+    scenarios: tuple[Scenario, ...]
+    excluded: tuple[Text, ...]
+
+    @model_validator(mode="after")
+    def _consistency(self) -> "Assumptions":
+        if (self.status == "confirmed") != (self.confirmed_by_approval is not None):
+            raise ValueError("confirmed values, and only those, name the confirming approval")
+        for label, keys in (
+            ("day rate", [(r.role, r.location) for r in self.day_rates]),
+            ("benchmark", [b.id for b in self.benchmarks]),
+        ):
+            if len(keys) != len(set(keys)):
+                raise ValueError(f"duplicate {label}")
+        if sum(Decimal(c.demo_share) for c in self.complexity) != 1:
+            raise ValueError("complexity shares must total 1")
+        return self
+
+
 class _UniqueKeyLoader(yaml.SafeLoader):
     pass
 
@@ -148,6 +255,7 @@ REGISTRIES: dict[str, type[BaseModel]] = {
     "registry/presentation-sources.yaml": SourceRegistry,
     "registry/estimation-sources.yaml": SourceRegistry,
     "registry/approved-versions.yaml": VersionRegistry,
+    "registry/illustrative-assumptions.yaml": Assumptions,
     "workflows/routing.yaml": RoutingTable,
 }
 

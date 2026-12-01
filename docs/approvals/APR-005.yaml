@@ -1,0 +1,13 @@
+id: APR-005
+type: technical-authorization
+decision: approved
+approver: Project owner (the user of this Claude Code session)
+date: 2026-12-01
+evidence: 'Chat reply: "approve 0.2 with illustrative defaults. currency is usd."'
+scope:
+  - Implement release 0.2 and install ortools, XlsxWriter, openpyxl and their dependencies in the project environment.
+  - Illustrative, made-up values may be proposed. Currency is USD.
+conditions:
+  - Per the offer being accepted, proposed values must be confirmed before calculations are built on them.
+  - Illustrative values are never customer data, a rate card or a commercial approval.
+  - Does not authorise a git commit, release 0.3 or any release.

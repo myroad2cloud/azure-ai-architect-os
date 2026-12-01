@@ -1,6 +1,6 @@
 # Azure AI Architect OS
 
-Local-first platform for Azure pre-sales, architecture and delivery work. AI interprets and proposes; deterministic code calculates, schedules and validates; humans approve. Current release: **0.1** (foundation only).
+Local-first platform for Azure pre-sales, architecture and delivery work. AI interprets and proposes; deterministic code calculates, schedules and validates; humans approve. Release **0.1** is complete; **0.2** is in progress (staffing validator only).
 
 ## Mandatory rules
 
@@ -19,6 +19,7 @@ Local-first platform for Azure pre-sales, architecture and delivery work. AI int
 **Authority**
 - Get explicit approval before installers, global settings, hooks, MCP connections, external data transfer, remote Git, deployment, `terraform apply`, publication, release or destructive actions.
 - Never create or imply a human approval. AI review is not approval.
+- Never calculate with `registry/illustrative-assumptions.yaml` while its status is `proposed`.
 - Gate statuses: PASS, FAIL, BLOCKED, NOT RUN, NOT APPLICABLE (with reason). Unexecuted is never PASS.
 
 **Precedence:** platform security, approved requirements and staffing rules, engagement baseline, technical and commercial standards, workflow, specialist skill, style.
@@ -33,11 +34,12 @@ Commands are defined in `workflows/routing.yaml`. All are **proposed**; none is 
 |---|---|
 | Requirements and staffing decisions | `specifications/01-business-requirements.md` |
 | Architecture | `specifications/02-system-architecture.md` |
+| Staffing constraints | `specifications/06-staffing-hard-constraints.md` |
 | Security and approvals | `specifications/10-security-governance.md` |
 | Canonical data and state | `specifications/11-canonical-data-model.md` |
 | Tests | `specifications/13-acceptance-tests.md` |
 
-The full source brief is `MASTER_BUILD_PROMPT_V2.1.md`. Read a section when a specification does not yet cover it.
+The owner keeps the full source brief privately; it is not in this repository. If a local copy is present, read a section when a specification does not yet cover it. Never commit it.
 
 ## Working
 

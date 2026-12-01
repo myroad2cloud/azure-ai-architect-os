@@ -1,0 +1,80 @@
+# ILLUSTRATIVE, MADE-UP VALUES FOR THE SYNTHETIC DEMO ONLY.
+# Not a rate card, benchmark, quotation or policy of any organisation.
+# Nothing may calculate with these values while status is "proposed".
+id: ILL-001
+status: proposed
+confirmed_by_approval: null
+source: Invented by Claude Code on 2026-12-01 under APR-005. No external or historical data.
+confidence: none
+currency: USD
+
+calendar:
+  mobilisation_date: 2027-01-04
+  target_end_date: 2027-07-02
+  working_weekdays: [mon, tue, wed, thu, fri]
+  paid_hours_per_day: "8"
+  productivity_factor: "0.80"   # covers meetings and other non-task time; excludes leave and holidays
+  public_holidays: [2027-01-18, 2027-02-15, 2027-04-02, 2027-05-31]
+  change_freezes:
+    - {start: 2027-03-29, end: 2027-04-02, applies_to: production migration cutover}
+
+policy:
+  minimum_assignment_working_days: 10
+  public_holidays: Not charged separately; the day rate is assumed to absorb them. Zero capacity.
+  approved_leave: Charged as a committed day inside the block. Zero capacity.
+  rounding: ROUND_HALF_UP to 2 decimals on each line (day rate x days); totals add the rounded lines.
+  reconciliation_tolerance: "0.00"
+  target_gross_margin: "0.30"
+  minimum_gross_margin: "0.20"
+  contingency_rate: "0.10"      # applied once, to delivery cost only; never also added to effort
+  fx: None; all values are in USD.
+
+# Per committed working day. cost = internal, bill = time-and-materials billing.
+day_rates:
+  - {role: delivery-director,      location: onshore,  cost: "1200", bill: "1800"}
+  - {role: project-manager,        location: onshore,  cost: "850",  bill: "1300"}
+  - {role: enterprise-architect,   location: onshore,  cost: "1100", bill: "1700"}
+  - {role: azure-architect,        location: onshore,  cost: "950",  bill: "1450"}
+  - {role: network-architect,      location: onshore,  cost: "950",  bill: "1450"}
+  - {role: security-architect,     location: onshore,  cost: "1000", bill: "1500"}
+  - {role: migration-architect,    location: onshore,  cost: "950",  bill: "1450"}
+  - {role: finops-architect,       location: offshore, cost: "450",  bill: "700"}
+  - {role: terraform-engineer,     location: offshore, cost: "350",  bill: "550"}
+  - {role: infrastructure-engineer, location: offshore, cost: "320", bill: "500"}
+  - {role: windows-engineer,       location: offshore, cost: "300",  bill: "475"}
+  - {role: linux-engineer,         location: offshore, cost: "300",  bill: "475"}
+  - {role: database-engineer,      location: offshore, cost: "360",  bill: "575"}
+  - {role: migration-engineer,     location: offshore, cost: "300",  bill: "475"}
+  - {role: application-engineer,   location: offshore, cost: "340",  bill: "540"}
+  - {role: test-engineer,          location: offshore, cost: "270",  bill: "430"}
+  - {role: transition-manager,     location: onshore,  cost: "800",  bill: "1200"}
+  - {role: technical-writer,       location: offshore, cost: "220",  bill: "360"}
+
+# Productive hours per unit. "includes" prevents the same work being added twice.
+benchmarks:
+  - {id: BM-001, activity: VM discovery and assessment, unit: vm, hours: "1.0", includes: inventory validation and dependency review, complexity_applies: false}
+  - {id: BM-002, activity: VM rehost migration, unit: vm, hours: "6.0", includes: replication test cutover rollback preparation and evidence, complexity_applies: true}
+  - {id: BM-003, activity: Application assessment, unit: application, hours: "12", includes: workshop and disposition, complexity_applies: false}
+  - {id: BM-004, activity: Application migration and validation, unit: application, hours: "40", includes: configuration testing and cutover support, complexity_applies: true}
+  - {id: BM-005, activity: Database assessment, unit: database, hours: "8", includes: compatibility and sizing review, complexity_applies: false}
+  - {id: BM-006, activity: Database migration, unit: database, hours: "40", includes: rehearsal cutover reconciliation and rollback, complexity_applies: true}
+  - {id: BM-007, activity: Landing zone design and build, unit: package, hours: "800", includes: Terraform identity network policy monitoring and testing, complexity_applies: false}
+  - {id: BM-008, activity: High and low level design, unit: package, hours: "400", includes: workshops reviews and one revision, complexity_applies: false}
+  - {id: BM-009, activity: Hypercare and operational handover, unit: package, hours: "600", includes: runbooks knowledge transfer and closure, complexity_applies: false}
+
+complexity:
+  - {level: low,    factor: "0.8", demo_share: "0.50"}
+  - {level: medium, factor: "1.0", demo_share: "0.35"}
+  - {level: high,   factor: "1.5", demo_share: "0.15"}
+
+weekly_concurrency_limits: {vm: 40, application: 8, database: 4}
+
+scenarios:
+  - {id: rate-increase, change: cost day rates up 5 percent}
+  - {id: productivity-reduction, change: productivity factor 0.70}
+  - {id: delay, change: landing zone ready four weeks late}
+  - {id: scope-increase, change: VM application and database quantities up 10 percent}
+
+excluded:
+  - Azure consumption pricing (no current prices have been retrieved)
+  - Travel, licences, suppliers, taxes, escalation, discounts, cash flow and revenue recognition

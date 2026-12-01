@@ -1,0 +1,17 @@
+id: APR-006
+type: technical-authorization
+decision: approved
+approver: Project owner (the user of this Claude Code session)
+date: 2026-12-01
+evidence: >-
+  Chat reply "go ahaed and publish it" to the request to approve four listed steps for the public repository
+  https://github.com/myroad2cloud/azure-ai-architect-os.
+scope:
+  - Use the GitHub no-reply address for this project and rewrite the unpushed commits.
+  - Keep the master prompt local, remove it from commit history and update the documents that mention it.
+  - Change the project rule for git push from deny to ask.
+  - Commit, run all checks, and push to main only if they pass. Publish the website and, once it exists, the wiki.
+conditions:
+  - The repository is public by the owner's choice.
+  - Not a business approval or a production-readiness approval.
+  - Does not confirm the illustrative values.

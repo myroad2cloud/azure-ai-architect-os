@@ -2,7 +2,11 @@
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+.playwright-mcp/
 .tmp-*
+
+# Private source brief: kept locally, never published
+MASTER_BUILD_PROMPT*.md
 
 # Secrets and local settings
 .env
