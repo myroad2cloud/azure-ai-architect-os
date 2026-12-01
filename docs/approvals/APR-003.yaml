@@ -1,0 +1,10 @@
+id: APR-003
+type: technical-authorization
+decision: approved
+approver: Project owner (the user of this Claude Code session)
+date: 2026-12-01
+evidence: 'Chat request: "i want plywright back"'
+scope: Remove the project deny rule for the user-level Playwright MCP.
+conditions:
+  - Synthetic data only still applies (APR-001).
+  - Does not authorise a git commit or release 0.2.

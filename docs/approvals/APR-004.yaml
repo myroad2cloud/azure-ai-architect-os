@@ -1,0 +1,10 @@
+id: APR-004
+type: technical-authorization
+decision: approved
+approver: Project owner (the user of this Claude Code session)
+date: 2026-12-01
+evidence: 'Chat reply "commit" to the offer to commit the Playwright settings change and its records.'
+scope: One local git commit of the APR-003 changes and this record.
+conditions:
+  - No remote, push or release approval.
+  - Does not authorise release 0.2.

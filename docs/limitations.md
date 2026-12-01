@@ -1,7 +1,8 @@
 # Known limitations (release 0.1)
 
 - No sandbox or enforceable client separation. See [SECURITY.md](../SECURITY.md).
-- Permission rules: only the Playwright MCP deny was observed to take effect. Command and read rules are not behaviour-tested.
+- Command and read permission rules are not behaviour-tested.
+- The Playwright MCP is allowed in this project and is a route for network access (APR-003).
 - No workflows, subagents, estimation, scheduling, commercials or document generation.
 - Repository audit was a static keyword scan of selected files. Not a code review; no transitive dependency scan; no third-party code run; Windows compatibility untested (so no compatibility matrix yet). Presentation and estimation terms were read only in part.
 - Registry statements are a snapshot dated 2026-12-01.

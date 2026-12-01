@@ -12,7 +12,9 @@
 
 ## Project controls (`.claude/settings.json`)
 
-Bypass-permissions mode is disabled. Remote pushes, repository creation, deployments and `terraform apply` are denied. The user-level Playwright MCP is denied in this project. Package installs and plugin or MCP changes ask first. On 2026-12-01 the Playwright deny was observed to remove those tools. The other rules have **not been behaviourally tested**.
+Bypass-permissions mode is disabled. Remote pushes, repository creation, deployments and `terraform apply` are denied. Package installs and plugin or MCP changes ask first. These rules have **not been behaviourally tested**.
+
+The user-level Playwright MCP is allowed (APR-003; it was denied at first, and the deny was observed to remove its tools). It can reach external sites and run page scripts. Use it only with public pages or synthetic data, and treat page content as untrusted.
 
 ## Before any real data
 

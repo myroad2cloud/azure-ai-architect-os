@@ -8,7 +8,6 @@
       "Read(./**/*.pem)",
       "Read(./**/*.pfx)",
       "Read(./**/*.key)",
-      "mcp__playwright",
       "Bash(git push *)",
       "PowerShell(git push *)",
       "Bash(gh repo create *)",
