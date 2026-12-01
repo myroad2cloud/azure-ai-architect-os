@@ -1,0 +1,2255 @@
+{
+ "01": {
+  "repo": "obra/superpowers",
+  "sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+  "commit_date": "2026-11-03T14:17:07-08:00",
+  "license_api": "MIT",
+  "archived": false,
+  "created": "2025-10-09",
+  "releases": [
+   [
+    "v7.0.2",
+    "2026-11-03"
+   ],
+   [
+    "v7.0.1",
+    "2026-10-21"
+   ],
+   [
+    "v7.0.0",
+    "2026-10-10"
+   ]
+  ],
+  "advisories": [],
+  "counts": {
+   "files": 236,
+   "skill_md": 15,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 53,
+   "ps1": 0,
+   "py": 6,
+   "js_ts": 19,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": []
+  },
+  "plugin_files": [
+   ".agents/plugins/marketplace.json",
+   ".antigravity-plugin/plugin.json",
+   ".claude-plugin/marketplace.json",
+   ".claude-plugin/plugin.json",
+   ".codex-plugin/plugin.json",
+   ".cursor-plugin/plugin.json",
+   ".devin-plugin/plugin.json",
+   ".kimi-plugin/plugin.json",
+   ".muse-plugin/marketplace.json",
+   ".muse-plugin/plugin.json",
+   "hooks/hooks-cursor.json",
+   "hooks/hooks.json"
+  ],
+  "license_files": [
+   "LICENSE"
+  ],
+  "risk_hits": {
+   "telemetry": {
+    "n": 1,
+    "eg": [
+     "README.md"
+    ]
+   },
+   "browser_cookies": {
+    "n": 1,
+    "eg": [
+     "skills/systematic-debugging/SKILL.md"
+    ]
+   }
+  },
+  "hosts": [
+   "github.com",
+   "docs.github.com",
+   "agentskills.io"
+  ],
+  "scanned": "32 files"
+ },
+ "02": {
+  "repo": "garrytan/gstack",
+  "sha": "f514dba9917c9f8e4f771f41779bb1d0b8a24935",
+  "commit_date": "2026-12-01T08:40:56Z",
+  "license_api": "MIT",
+  "archived": false,
+  "created": "2026-03-11",
+  "releases": [
+   [
+    "v1.105.4.0",
+    "2026-11-30"
+   ],
+   [
+    "v1.105.3.0",
+    "2026-11-30"
+   ],
+   [
+    "v1.104.5.0",
+    "2026-11-29"
+   ]
+  ],
+  "advisories": [
+   {
+    "id": "GHSA-249x-w96r-pw6c",
+    "sev": "high",
+    "summary": "gstack programs take configuration and code from the repository they run in (.env and bunfig.toml preload)",
+    "published": "2026-10-20",
+    "vuln": [
+     [
+      "< 1.91.159.0",
+      "1.91.159.0"
+     ]
+    ]
+   }
+  ],
+  "counts": {
+   "files": 5352,
+   "skill_md": 76,
+   "agent_md": 0,
+   "commands": 1,
+   "sh": 73,
+   "ps1": 2,
+   "py": 2,
+   "js_ts": 3010,
+   "binaries": 0,
+   "symlinks": 1,
+   "submodules": 0,
+   "lockfiles": [
+    "bun.lock"
+   ]
+  },
+  "plugin_files": [
+   ".claude-plugin/marketplace.json",
+   "plugins/gstack/.claude-plugin/plugin.json",
+   "plugins/gstack/hooks/hooks.json"
+  ],
+  "license_files": [
+   "LICENSE",
+   "NOTICE.md",
+   "plugins/gstack/LICENSE"
+  ],
+  "risk_hits": {
+   "telemetry": {
+    "n": 62,
+    "eg": [
+     "README.md",
+     "setup",
+     "hosts/claude/hooks/timeline-stop-hook",
+     "hosts/claude/hooks/timeline-stop-hook.ts",
+     "SKILL.md",
+     "autoplan/SKILL.md"
+    ]
+   },
+   "global_config_write": {
+    "n": 5,
+    "eg": [
+     "setup",
+     "setup.ps1",
+     "hosts/claude/hooks/auq-error-fallback-hook.ts",
+     "hosts/claude/hooks/question-log-hook.ts",
+     "careful/SKILL.md"
+    ]
+   },
+   "auto_update": {
+    "n": 6,
+    "eg": [
+     "setup",
+     "capy/skill/gstack/scripts/install.sh",
+     "gstack-upgrade/SKILL.md",
+     "plan-tune/SKILL.md",
+     "ship/SKILL.md",
+     "capy/skill/gstack/SKILL.md"
+    ]
+   },
+   "browser_cookies": {
+    "n": 3,
+    "eg": [
+     "SKILL.md",
+     "review/SKILL.md",
+     "setup-browser-cookies/SKILL.md"
+    ]
+   },
+   "api_key_env": {
+    "n": 9,
+    "eg": [
+     "autoplan/SKILL.md",
+     "benchmark-models/SKILL.md",
+     "codex/SKILL.md",
+     "design-motion/SKILL.md",
+     "pair-agent/SKILL.md",
+     "setup-deploy/SKILL.md"
+    ]
+   },
+   "pipe_to_shell": {
+    "n": 2,
+    "eg": [
+     "careful/SKILL.md",
+     "gstack-upgrade/SKILL.md"
+    ]
+   }
+  },
+  "hosts": [
+   "github.com",
+   "bun.sh",
+   "dashboard.ngrok.com",
+   "news.ycombinator.com",
+   "api.supabase.com",
+   "nodejs.org",
+   "example-site.com",
+   "esm.sh",
+   "myapp.com",
+   "developers.openai.com",
+   "ngrok.com",
+   "cli.github.com"
+  ],
+  "scanned": "114 files"
+ },
+ "03": {
+  "repo": "JuliusBrussee/caveman",
+  "sha": "41d4d9afb04a62a4ced3285326998b44895493b1",
+  "commit_date": "2026-11-29T22:19:03-08:00",
+  "license_api": "Apache-2.0",
+  "archived": false,
+  "created": "2026-04-04",
+  "releases": [
+   [
+    "v5.1.0",
+    "2026-11-30"
+   ],
+   [
+    "cli-v5.1.0",
+    "2026-11-30"
+   ],
+   [
+    "bin-v5.1.0",
+    "2026-11-30"
+   ]
+  ],
+  "advisories": [],
+  "counts": {
+   "files": 1948,
+   "skill_md": 28,
+   "agent_md": 6,
+   "commands": 16,
+   "sh": 6,
+   "ps1": 5,
+   "py": 112,
+   "js_ts": 478,
+   "binaries": 2,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": [
+    "extension/package-lock.json",
+    "pnpm-lock.yaml"
+   ]
+  },
+  "plugin_files": [
+   ".claude-plugin/marketplace.json",
+   ".claude-plugin/plugin.json",
+   ".codex-plugin/plugin.json",
+   ".codex/hooks.json",
+   ".cursor-plugin/plugin.json",
+   "hooks/hooks-cursor.json",
+   "plugins/caveman/.codex-plugin/plugin.json"
+  ],
+  "license_files": [
+   "LICENSE",
+   "LICENSE-MIT",
+   "NOTICE",
+   "browse/LICENSE",
+   "browse/NOTICE",
+   "engine/LICENSE",
+   "engine/pixel/NOTICE",
+   "engine/trim2/LICENSE-go",
+   "extension/LICENSE",
+   "mcp/LICENSE",
+   "mcp/LICENSE.launcher",
+   "mcp/NOTICE",
+   "mem/LICENSE",
+   "mem/js/LICENSE",
+   "mem/py/LICENSE",
+   "packages/cli/LICENSE",
+   "packages/cli/NOTICE",
+   "packages/device-auth/LICENSE",
+   "packages/middleware/python/LICENSE",
+   "packages/middleware/python/NOTICE",
+   "packages/middleware/typescript/LICENSE",
+   "packages/middleware/typescript/NOTICE",
+   "packages/pi-extension/LICENSE",
+   "packages/pi-extension/NOTICE",
+   "packages/sdk/python/LICENSE",
+   "packages/sdk/python/NOTICE",
+   "packages/sdk/typescript/LICENSE",
+   "packages/sdk/typescript/NOTICE",
+   "packages/shared/binary-installer/LICENSE",
+   "packages/shared/contracts/LICENSE"
+  ],
+  "risk_hits": {
+   "pipe_to_shell": {
+    "n": 6,
+    "eg": [
+     "README.md",
+     "install.ps1",
+     "install.sh",
+     "installer/install.js",
+     "src/hooks/install.ps1",
+     "src/hooks/uninstall.ps1"
+    ]
+   },
+   "telemetry": {
+    "n": 5,
+    "eg": [
+     "README.md",
+     "SECURITY.md",
+     "packages/sdk/python/pyproject.toml",
+     "packages/sdk/typescript/package.json",
+     "skills/caveman-discover/SKILL.md"
+    ]
+   },
+   "browser_cookies": {
+    "n": 1,
+    "eg": [
+     "SECURITY.md"
+    ]
+   },
+   "api_key_env": {
+    "n": 3,
+    "eg": [
+     "SECURITY.md",
+     "skills/caveman-compress/SECURITY.md",
+     "skills/caveman-setup/SKILL.md"
+    ]
+   },
+   "global_config_write": {
+    "n": 3,
+    "eg": [
+     "src/hooks/README.md",
+     "src/hooks/caveman-statusline.sh",
+     "src/hooks/install.sh"
+    ]
+   }
+  },
+  "hosts": [
+   "github.com",
+   "raw.githubusercontent.com",
+   "nodejs.org",
+   "docs.caveman.so",
+   "bun.sh",
+   "caveman.so",
+   "getcaveman.dev",
+   "gateway.caveman.so",
+   "xvfgtprkhzlvegvmeefq.supabase.co",
+   "anthropic.com",
+   "docs.github.com",
+   "learn.chatgpt.com",
+   "docs.litellm.ai",
+   "app.caveman.so"
+  ],
+  "scanned": "121 files"
+ },
+ "04": {
+  "repo": "DietrichGebert/ponytail",
+  "sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+  "commit_date": "2026-11-22T03:31:58+01:00",
+  "license_api": "MIT",
+  "archived": false,
+  "created": "2026-06-12",
+  "releases": [
+   [
+    "v5.3.3",
+    "2026-10-29"
+   ],
+   [
+    "v5.3.2",
+    "2026-10-16"
+   ],
+   [
+    "v5.3.1",
+    "2026-10-16"
+   ]
+  ],
+  "advisories": [],
+  "counts": {
+   "files": 219,
+   "skill_md": 13,
+   "agent_md": 0,
+   "commands": 6,
+   "sh": 1,
+   "ps1": 1,
+   "py": 7,
+   "js_ts": 52,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": []
+  },
+  "plugin_files": [
+   ".agents/plugins/marketplace.json",
+   ".claude-plugin/marketplace.json",
+   ".claude-plugin/plugin.json",
+   ".codex-plugin/plugin.json",
+   ".devin-plugin/plugin.json",
+   ".github/plugin/marketplace.json",
+   ".github/plugin/plugin.json",
+   ".grok-plugin/marketplace.json",
+   ".kimi-plugin/plugin.json",
+   ".qoder-plugin/plugin.json",
+   "hooks/claude-codex-hooks.json",
+   "hooks/copilot-hooks.json",
+   "hooks/cursor-hooks.json",
+   "hooks/qoder-hooks.json",
+   "plugin.json",
+   "skills/plugin.json"
+  ],
+  "license_files": [
+   "LICENSE"
+  ],
+  "risk_hits": {
+   "browser_cookies": {
+    "n": 1,
+    "eg": [
+     ".claude-plugin/plugin.json"
+    ]
+   },
+   "auto_update": {
+    "n": 2,
+    "eg": [
+     "skills/ponytail-help/SKILL.md",
+     ".openclaw/skills/ponytail-help/SKILL.md"
+    ]
+   }
+  },
+  "hosts": [
+   "github.com",
+   "anthropic.com",
+   "platform.claude.com",
+   "docs.qoder.com"
+  ],
+  "scanned": "43 files"
+ },
+ "05": {
+  "repo": "openai/codex-plugin-cc",
+  "sha": "db52e28f4d9ded852ab3942cea316258ae4ef346",
+  "commit_date": "2026-07-07T17:17:00-07:00",
+  "license_api": "Apache-2.0",
+  "archived": false,
+  "created": "2026-03-30",
+  "releases": [
+   [
+    "v1.0.6",
+    "2026-07-08"
+   ],
+   [
+    "v1.0.5",
+    "2026-06-23"
+   ],
+   [
+    "v1.0.4",
+    "2026-04-18"
+   ]
+  ],
+  "advisories": [],
+  "counts": {
+   "files": 63,
+   "skill_md": 3,
+   "agent_md": 1,
+   "commands": 8,
+   "sh": 0,
+   "ps1": 0,
+   "py": 0,
+   "js_ts": 31,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": [
+    "package-lock.json"
+   ]
+  },
+  "plugin_files": [
+   ".claude-plugin/marketplace.json",
+   "plugins/codex/.claude-plugin/plugin.json",
+   "plugins/codex/hooks/hooks.json"
+  ],
+  "license_files": [
+   "LICENSE",
+   "NOTICE",
+   "plugins/codex/LICENSE",
+   "plugins/codex/NOTICE"
+  ],
+  "risk_hits": {},
+  "hosts": [],
+  "scanned": "12 files"
+ },
+ "06": {
+  "repo": "ayghri/i-have-adhd",
+  "sha": "e2b7b78789e132c286d11f104dcb2bb7038bd403",
+  "commit_date": "2026-11-30T16:31:12-06:00",
+  "license_api": "MIT",
+  "archived": false,
+  "created": "2026-05-13",
+  "releases": [
+   [
+    "v0.4.1",
+    "2026-10-19"
+   ]
+  ],
+  "advisories": [],
+  "counts": {
+   "files": 75,
+   "skill_md": 2,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 1,
+   "ps1": 1,
+   "py": 11,
+   "js_ts": 7,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": []
+  },
+  "plugin_files": [
+   ".agents/plugins/marketplace.json",
+   ".claude-plugin/marketplace.json",
+   ".claude-plugin/plugin.json",
+   ".codex-plugin/plugin.json",
+   ".devin-plugin/plugin.json",
+   "hooks/hooks.json",
+   "kimi.plugin.json",
+   "plugin.json"
+  ],
+  "license_files": [
+   "LICENSE"
+  ],
+  "risk_hits": {},
+  "hosts": [
+   "github.com",
+   "www.schemastore.org"
+  ],
+  "scanned": "15 files"
+ },
+ "07": {
+  "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+  "sha": "8dcc92c1970fa40d204dcdcce42bda9862371501",
+  "commit_date": "2026-11-30T14:04:37+07:00",
+  "license_api": "MIT",
+  "archived": false,
+  "created": "2025-11-30",
+  "releases": [
+   [
+    "v2.15.0",
+    "2026-08-13"
+   ],
+   [
+    "v2.14.2",
+    "2026-08-12"
+   ],
+   [
+    "v2.14.1",
+    "2026-08-06"
+   ]
+  ],
+  "advisories": [],
+  "counts": {
+   "files": 761,
+   "skill_md": 13,
+   "agent_md": 1,
+   "commands": 2,
+   "sh": 4,
+   "ps1": 0,
+   "py": 143,
+   "js_ts": 56,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": [
+    "cli/bun.lock",
+    "cli/package-lock.json",
+    "gallery/package-lock.json"
+   ]
+  },
+  "plugin_files": [
+   ".agents/plugins/marketplace.json",
+   ".claude-plugin/marketplace.json",
+   ".claude-plugin/plugin.json",
+   "stack/.mcp.json"
+  ],
+  "license_files": [
+   ".claude/skills/ui-styling/LICENSE.txt",
+   "LICENSE",
+   "cli/assets/skills/ui-styling/LICENSE.txt"
+  ],
+  "risk_hits": {
+   "api_key_env": {
+    "n": 3,
+    "eg": [
+     "README.md",
+     ".claude/skills/design/SKILL.md",
+     "cli/assets/skills/design/SKILL.md"
+    ]
+   }
+  },
+  "hosts": [
+   "uberllm.dev",
+   "api.muapi.ai",
+   "ui.shadcn.com",
+   "tailwindcss.com",
+   "json.schemastore.org",
+   "cdn.jsdelivr.net",
+   "aistudio.google.com",
+   "muapi.ai",
+   "api.uberllm.dev",
+   "radix-ui.com",
+   "tailwindui.com",
+   "headlessui.com",
+   "v0.dev",
+   "github.com"
+  ],
+  "scanned": "27 files"
+ },
+ "08": {
+  "repo": "Leonxlnx/taste-skill",
+  "sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+  "commit_date": "2026-11-27T00:58:09+01:00",
+  "license_api": "MIT",
+  "archived": false,
+  "created": "2026-02-19",
+  "releases": [
+   [
+    "v2.5.1",
+    "2026-11-07"
+   ],
+   [
+    "v2.5.0",
+    "2026-11-04"
+   ],
+   [
+    "v2.1.5",
+    "2026-10-24"
+   ]
+  ],
+  "advisories": [],
+  "counts": {
+   "files": 1665,
+   "skill_md": 1,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 1,
+   "ps1": 0,
+   "py": 0,
+   "js_ts": 156,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": []
+  },
+  "plugin_files": [
+   ".agents/plugins/marketplace.json",
+   ".claude-plugin/marketplace.json",
+   ".codex-plugin/plugin.json"
+  ],
+  "license_files": [
+   "LICENSE"
+  ],
+  "risk_hits": {},
+  "hosts": [
+   "github.com"
+  ],
+  "scanned": "7 files"
+ },
+ "09": {
+  "repo": "pbakaus/impeccable",
+  "sha": "d0a9235405a0e7878f6dc674679806d580fd5d8e",
+  "commit_date": "2026-12-01T04:03:58+01:00",
+  "license_api": "Apache-2.0",
+  "archived": false,
+  "created": "2025-11-16",
+  "releases": [
+   [
+    "skill-v4.12.1",
+    "2026-11-30"
+   ],
+   [
+    "engine-v0.1.33",
+    "2026-11-30"
+   ],
+   [
+    "cli-v4.12.1",
+    "2026-11-30"
+   ]
+  ],
+  "advisories": [],
+  "counts": {
+   "files": 5064,
+   "skill_md": 27,
+   "agent_md": 35,
+   "commands": 1,
+   "sh": 2,
+   "ps1": 0,
+   "py": 2,
+   "js_ts": 444,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": [
+    "Cargo.lock",
+    "bun.lock"
+   ]
+  },
+  "plugin_files": [
+   ".agents/hooks.json",
+   ".claude-plugin/marketplace.json",
+   ".claude-plugin/plugin.json",
+   ".codex/hooks.json",
+   ".cursor-plugin/marketplace.json",
+   ".cursor/hooks.json",
+   "cursor-plugin/.cursor-plugin/plugin.json",
+   "cursor-plugin/hooks/hooks.json",
+   "plugin/.claude-plugin/plugin.json",
+   "plugin/.grok-plugin/plugin.json",
+   "plugin/hooks/hooks.json"
+  ],
+  "license_files": [
+   "LICENSE",
+   "NOTICE.md",
+   "cursor-plugin/LICENSE"
+  ],
+  "risk_hits": {
+   "skip_permissions": {
+    "n": 1,
+    "eg": [
+     "README.md"
+    ]
+   },
+   "telemetry": {
+    "n": 1,
+    "eg": [
+     "README.md"
+    ]
+   }
+  },
+  "hosts": [
+   "impeccable.style",
+   "github.com",
+   "anthropic.com"
+  ],
+  "scanned": "49 files"
+ },
+ "10": {
+  "repo": "heygen-com/hyperframes",
+  "sha": "54cdf397dfc8193637815e9e8e959d30bdc572e3",
+  "commit_date": "2026-12-01T07:54:24Z",
+  "license_api": "Apache-2.0",
+  "archived": false,
+  "created": "2026-03-10",
+  "releases": [
+   [
+    "v0.10.4",
+    "2026-11-30"
+   ],
+   [
+    "v0.10.2",
+    "2026-11-30"
+   ],
+   [
+    "v0.10.1",
+    "2026-11-30"
+   ]
+  ],
+  "advisories": [],
+  "counts": {
+   "files": 11113,
+   "skill_md": 29,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 29,
+   "ps1": 3,
+   "py": 8,
+   "js_ts": 5680,
+   "binaries": 42,
+   "symlinks": 2,
+   "submodules": 0,
+   "lockfiles": [
+    "bun.lock"
+   ]
+  },
+  "plugin_files": [
+   ".claude-plugin/marketplace.json",
+   ".claude-plugin/plugin.json",
+   ".codex-plugin/plugin.json",
+   ".codex/hooks.json",
+   ".cursor-plugin/plugin.json",
+   "plugin.json"
+  ],
+  "license_files": [
+   "LICENSE",
+   "packages/share/src/sources/contract/LICENSE-Unicode.txt"
+  ],
+  "risk_hits": {
+   "auto_update": {
+    "n": 1,
+    "eg": [
+     "README.md"
+    ]
+   },
+   "telemetry": {
+    "n": 26,
+    "eg": [
+     "packages/core/package.json",
+     "packages/studio/src/hooks/appHotkeysDispatch.ts",
+     "packages/studio/src/hooks/canvasQuickSaves.test.tsx",
+     "packages/studio/src/hooks/gestureTransaction.test.ts",
+     "packages/studio/src/hooks/gestureTransaction.ts",
+     "packages/studio/src/hooks/gsapEditOutcome.test.ts"
+    ]
+   }
+  },
+  "hosts": [
+   "github.com",
+   "hyperframes.heygen.com",
+   "registry.npmjs.org",
+   "elsewhere.example",
+   "agent-plugins.org",
+   "cursor.com",
+   "cdn.jsdelivr.net",
+   "studio.test"
+  ],
+  "scanned": "260 files"
+ },
+ "11": {
+  "repo": "emilkowalski/skills",
+  "sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+  "commit_date": "2026-11-29T18:58:00+01:00",
+  "license_api": "MIT",
+  "archived": false,
+  "created": "2026-03-16",
+  "releases": [],
+  "advisories": [],
+  "counts": {
+   "files": 39,
+   "skill_md": 20,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 0,
+   "ps1": 0,
+   "py": 0,
+   "js_ts": 0,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": []
+  },
+  "plugin_files": [
+   ".claude-plugin/marketplace.json",
+   ".claude-plugin/plugin.json"
+  ],
+  "license_files": [
+   "LICENSE"
+  ],
+  "risk_hits": {},
+  "hosts": [
+   "github.com",
+   "emilkowal.ski",
+   "sonner.emilkowal.ski",
+   "base-ui.com",
+   "easing.dev",
+   "easings.co",
+   "aiforui.dev",
+   "cmdk.paco.me",
+   "input-otp.rodz.dev",
+   "motion.dev",
+   "number-flow.barvian.me",
+   "torph.lochie.me",
+   "cobe.vercel.app",
+   "shiki.style",
+   "recharts.org",
+   "dndkit.com",
+   "virtuoso.dev",
+   "zustand.docs.pmnd.rs"
+  ],
+  "scanned": "24 files"
+ },
+ "12": {
+  "repo": "greensock/gsap-skills",
+  "sha": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+  "commit_date": "2026-04-21T18:47:02-05:00",
+  "license_api": "MIT",
+  "archived": false,
+  "created": "2026-03-04",
+  "releases": [],
+  "advisories": [],
+  "counts": {
+   "files": 44,
+   "skill_md": 8,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 0,
+   "ps1": 0,
+   "py": 0,
+   "js_ts": 6,
+   "binaries": 0,
+   "symlinks": 2,
+   "submodules": 0,
+   "lockfiles": []
+  },
+  "plugin_files": [
+   ".claude-plugin/marketplace.json",
+   ".claude-plugin/plugin.json",
+   ".cursor-plugin/marketplace.json",
+   ".cursor-plugin/plugin.json"
+  ],
+  "license_files": [
+   "LICENSE"
+  ],
+  "risk_hits": {},
+  "hosts": [
+   "gsap.com",
+   "anthropic.com"
+  ],
+  "scanned": "14 files"
+ },
+ "13": {
+  "repo": "anthropics/skills",
+  "sha": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+  "commit_date": "2026-11-16T09:22:47-05:00",
+  "license_api": null,
+  "archived": false,
+  "created": "2025-09-22",
+  "releases": [],
+  "advisories": [],
+  "counts": {
+   "files": 448,
+   "skill_md": 20,
+   "agent_md": 3,
+   "commands": 0,
+   "sh": 2,
+   "ps1": 0,
+   "py": 73,
+   "js_ts": 4,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": []
+  },
+  "plugin_files": [
+   ".claude-plugin/marketplace.json"
+  ],
+  "license_files": [
+   "skills/academy-guide/LICENSE.txt",
+   "skills/algorithmic-art/LICENSE.txt",
+   "skills/brand-guidelines/LICENSE.txt",
+   "skills/canvas-design/LICENSE.txt",
+   "skills/claude-api/LICENSE.txt",
+   "skills/discernment-nudge/LICENSE.txt",
+   "skills/docx/LICENSE.txt",
+   "skills/frontend-design/LICENSE.txt",
+   "skills/internal-comms/LICENSE.txt",
+   "skills/mcp-builder/LICENSE.txt",
+   "skills/pdf/LICENSE.txt",
+   "skills/pptx/LICENSE.txt",
+   "skills/skill-creator/LICENSE.txt",
+   "skills/slack-gif-creator/LICENSE.txt",
+   "skills/theme-factory/LICENSE.txt",
+   "skills/web-artifacts-builder/LICENSE.txt",
+   "skills/webapp-testing/LICENSE.txt",
+   "skills/xlsx/LICENSE.txt"
+  ],
+  "risk_hits": {
+   "browser_cookies": {
+    "n": 1,
+    "eg": [
+     "skills/claude-api/SKILL.md"
+    ]
+   },
+   "api_key_env": {
+    "n": 1,
+    "eg": [
+     "skills/claude-api/SKILL.md"
+    ]
+   }
+  },
+  "hosts": [
+   "academy.claude.com",
+   "raw.githubusercontent.com",
+   "modelcontextprotocol.io",
+   "ts.sdk.modelcontextprotocol.io",
+   "cdnjs.cloudflare.com",
+   "aws.amazon.com",
+   "cloud.google.com",
+   "claude.ai",
+   "ui.shadcn.com"
+  ],
+  "scanned": "40 files"
+ },
+ "14": {
+  "repo": "Graphify-Labs/graphify",
+  "sha": "d249de367088771edfe9acbc9613583899cafc89",
+  "commit_date": "2026-11-30T16:49:57Z",
+  "license_api": "Apache-2.0",
+  "archived": false,
+  "created": "2026-04-03",
+  "releases": [
+   [
+    "v0.9.124",
+    "2026-11-30"
+   ],
+   [
+    "v0.9.123",
+    "2026-11-28"
+   ],
+   [
+    "v0.9.122",
+    "2026-11-28"
+   ]
+  ],
+  "advisories": [
+   {
+    "id": "GHSA-g6c9-j4vm-mwq4",
+    "sev": "high",
+    "summary": "Indexing a repository stats UNC paths chosen by the repository (bash `source` lines and a `.git` gitdir), coercing outbound SMB authentication on Windows",
+    "published": "2026-11-23",
+    "vuln": [
+     [
+      ">= 0.9.50, < 0.9.115",
+      "0.9.115"
+     ]
+    ]
+   },
+   {
+    "id": "GHSA-pcc4-rvhr-2pr8",
+    "sev": "high",
+    "summary": "Fortran extractor: incomplete cpp #include hardening allows arbitrary host-file read/exfiltration when indexing an untrusted repo",
+    "published": "2026-09-27",
+    "vuln": [
+     [
+      "< 0.9.70",
+      "0.9.70"
+     ]
+    ]
+   }
+  ],
+  "counts": {
+   "files": 1366,
+   "skill_md": 3,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 1,
+   "ps1": 2,
+   "py": 801,
+   "js_ts": 10,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": [
+    "uv.lock"
+   ]
+  },
+  "plugin_files": [
+   ".claude-plugin/marketplace.json",
+   ".claude-plugin/plugin.json",
+   ".codex-plugin/plugin.json",
+   "hooks/hooks.json"
+  ],
+  "license_files": [
+   "LICENSE",
+   "LICENSE-MIT",
+   "NOTICE"
+  ],
+  "risk_hits": {
+   "pipe_to_shell": {
+    "n": 1,
+    "eg": [
+     "README.md"
+    ]
+   },
+   "telemetry": {
+    "n": 1,
+    "eg": [
+     "README.md"
+    ]
+   },
+   "api_key_env": {
+    "n": 3,
+    "eg": [
+     "README.md",
+     "graphify/skill.md",
+     "skills/graphify/SKILL.md"
+    ]
+   },
+   "global_config_write": {
+    "n": 1,
+    "eg": [
+     "graphify/install.py"
+    ]
+   }
+  },
+  "hosts": [
+   "github.com",
+   "docs.graphify.com",
+   "app.graphify.com",
+   "graphify.com"
+  ],
+  "scanned": "14 files"
+ },
+ "15": {
+  "repo": "mvanhorn/last30days-skill",
+  "sha": "28fc8d4f40f8a9b53278e562075b78fe333ee417",
+  "commit_date": "2026-11-30T17:26:08Z",
+  "license_api": "MIT",
+  "archived": false,
+  "created": "2026-01-23",
+  "releases": [
+   [
+    "v4.8.1",
+    "2026-11-28"
+   ],
+   [
+    "v4.8.0",
+    "2026-11-27"
+   ],
+   [
+    "v4.7.0",
+    "2026-11-26"
+   ]
+  ],
+  "advisories": [],
+  "counts": {
+   "files": 883,
+   "skill_md": 1,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 6,
+   "ps1": 0,
+   "py": 601,
+   "js_ts": 12,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": [
+    "rust/Cargo.lock",
+    "uv.lock"
+   ]
+  },
+  "plugin_files": [
+   ".agents/plugins/marketplace.json",
+   ".claude-plugin/hooks.json",
+   ".claude-plugin/marketplace.json",
+   ".claude-plugin/plugin.json",
+   ".codex-plugin/plugin.json",
+   ".grok-plugin/marketplace.json",
+   ".grok-plugin/plugin.json"
+  ],
+  "license_files": [
+   "LICENSE"
+  ],
+  "risk_hits": {
+   "browser_cookies": {
+    "n": 3,
+    "eg": [
+     "README.md",
+     "SECURITY.md",
+     "skills/last30days/SKILL.md"
+    ]
+   },
+   "api_key_env": {
+    "n": 3,
+    "eg": [
+     "README.md",
+     "SECURITY.md",
+     "skills/last30days/SKILL.md"
+    ]
+   },
+   "auto_update": {
+    "n": 1,
+    "eg": [
+     "README.md"
+    ]
+   },
+   "telemetry": {
+    "n": 1,
+    "eg": [
+     "SECURITY.md"
+    ]
+   }
+  },
+  "hosts": [
+   "github.com"
+  ],
+  "scanned": "12 files"
+ },
+ "16": {
+  "repo": "vercel-labs/agent-browser",
+  "sha": "f70fe8d918b364ad735d5535c853893d15d32cdb",
+  "commit_date": "2026-11-30T14:53:44-03:00",
+  "license_api": "Apache-2.0",
+  "archived": false,
+  "created": "2026-01-11",
+  "releases": [
+   [
+    "v0.45.0",
+    "2026-11-25"
+   ],
+   [
+    "v0.44.0",
+    "2026-11-23"
+   ],
+   [
+    "v0.43.0",
+    "2026-11-12"
+   ]
+  ],
+  "advisories": [],
+  "counts": {
+   "files": 729,
+   "skill_md": 12,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 4,
+   "ps1": 0,
+   "py": 1,
+   "js_ts": 175,
+   "binaries": 0,
+   "symlinks": 1,
+   "submodules": 0,
+   "lockfiles": [
+    "benchmarks/pnpm-lock.yaml",
+    "cli/Cargo.lock",
+    "evals/bun.lock",
+    "pnpm-lock.yaml"
+   ]
+  },
+  "plugin_files": [
+   ".claude-plugin/marketplace.json"
+  ],
+  "license_files": [
+   "LICENSE",
+   "cli/src/native/a11y/LICENSE-axe-core-THIRD-PARTY.txt",
+   "cli/src/native/a11y/LICENSE-axe-core.txt",
+   "docs/src/components/landing/compat/assets/LICENSE-SVGL.txt"
+  ],
+  "risk_hits": {
+   "api_key_env": {
+    "n": 3,
+    "eg": [
+     "skill-data/agentcore/SKILL.md",
+     "skill-data/vercel-sandbox/SKILL.md",
+     "skill-data/vercel/SKILL.md"
+    ]
+   },
+   "telemetry": {
+    "n": 1,
+    "eg": [
+     "skill-data/derive-client/SKILL.md"
+    ]
+   }
+  },
+  "hosts": [
+   "github.com",
+   "agent-browser.dev",
+   "example.com",
+   "app.example.com",
+   "app.slack.com",
+   "anthropic.com",
+   "react.dev",
+   "us-east-1.console.aws.amazon.com",
+   "docs.example.com",
+   "developer.chrome.com",
+   "slack.com",
+   "my-app.vercel.app",
+   "flags-sdk.dev"
+  ],
+  "scanned": "34 files"
+ },
+ "17": {
+  "repo": "vercel-labs/skills",
+  "sha": "6de9f49a6025650df82d05dabae7a0a5c3f254ad",
+  "commit_date": "2026-12-01T17:02:03+09:00",
+  "license_api": "MIT",
+  "archived": false,
+  "created": "2026-01-14",
+  "releases": [
+   [
+    "v1.9.1",
+    "2026-11-27"
+   ],
+   [
+    "v1.9.0",
+    "2026-11-16"
+   ],
+   [
+    "v1.8.1",
+    "2026-11-10"
+   ]
+  ],
+  "advisories": [],
+  "counts": {
+   "files": 234,
+   "skill_md": 5,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 0,
+   "ps1": 0,
+   "py": 0,
+   "js_ts": 190,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": [
+    "pnpm-lock.yaml"
+   ]
+  },
+  "plugin_files": [],
+  "license_files": [
+   "LICENSE",
+   "src/commands/update/notice.ts"
+  ],
+  "risk_hits": {
+   "telemetry": {
+    "n": 1,
+    "eg": [
+     "README.md"
+    ]
+   }
+  },
+  "hosts": [
+   "github.com",
+   "skills.sh"
+  ],
+  "scanned": "9 files"
+ },
+ "18": {
+  "repo": "jarrodwatts/claude-hud",
+  "sha": "936d53758ecfffc904dd3d555bf7981e604fb3a9",
+  "commit_date": "2026-11-30T00:46:53Z",
+  "license_api": "MIT",
+  "archived": false,
+  "created": "2026-01-02",
+  "releases": [
+   [
+    "v0.15.0",
+    "2026-11-02"
+   ],
+   [
+    "v0.14.2",
+    "2026-11-01"
+   ],
+   [
+    "v0.14.1",
+    "2026-10-30"
+   ]
+  ],
+  "advisories": [
+   {
+    "id": "GHSA-25hg-g83m-4w35",
+    "sev": "high",
+    "summary": "Command execution via lazy fetch in a partial-clone repository during git line-diff collection",
+    "published": "2026-11-02",
+    "vuln": [
+     [
+      ">= 0.0.12, < 0.15.0",
+      "0.15.0"
+     ]
+    ]
+   },
+   {
+    "id": "GHSA-f7gq-pcm8-rxr4",
+    "sev": "high",
+    "summary": "Arbitrary command execution via a repository's git config bypasses the v0.11.1 filter/fsmonitor hardening",
+    "published": "2026-11-02",
+    "vuln": [
+     [
+      ">= 0.11.1, < 0.15.0",
+      "0.15.0"
+     ]
+    ]
+   },
+   {
+    "id": "GHSA-fq7j-8hxj-jfqh",
+    "sev": "high",
+    "summary": "Arbitrary command execution via a repository's git configuration",
+    "published": "2026-10-12",
+    "vuln": [
+     [
+      "< 0.11.1",
+      "0.11.1"
+     ]
+    ]
+   },
+   {
+    "id": "GHSA-q436-5523-5x82",
+    "sev": "medium",
+    "summary": "Terminal escape-sequence injection via unsanitized todo content",
+    "published": "2026-10-12",
+    "vuln": [
+     [
+      ">= 0.6.0, < 0.10.0",
+      "0.10.0"
+     ]
+    ]
+   }
+  ],
+  "counts": {
+   "files": 165,
+   "skill_md": 1,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 0,
+   "ps1": 0,
+   "py": 0,
+   "js_ts": 106,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": [
+    "package-lock.json"
+   ]
+  },
+  "plugin_files": [
+   ".claude-plugin/marketplace.json",
+   ".claude-plugin/plugin.json"
+  ],
+  "license_files": [
+   "LICENSE"
+  ],
+  "risk_hits": {
+   "auto_update": {
+    "n": 1,
+    "eg": [
+     "README.md"
+    ]
+   }
+  },
+  "hosts": [
+   "github.com",
+   "nodejs.org"
+  ],
+  "scanned": "8 files"
+ },
+ "19": {
+  "repo": "remotion-dev/remotion",
+  "sha": "1833a70ba05511987f29338e4a4b32e6b9a64e1d",
+  "commit_date": "2026-12-01T10:48:45+01:00",
+  "license_api": "NOASSERTION",
+  "archived": false,
+  "created": "2020-06-23",
+  "releases": [
+   [
+    "v4.0.548",
+    "2026-11-30"
+   ],
+   [
+    "v4.0.547",
+    "2026-11-24"
+   ],
+   [
+    "v4.0.546",
+    "2026-11-23"
+   ]
+  ],
+  "advisories": [],
+  "counts": {
+   "files": 14919,
+   "skill_md": 83,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 29,
+   "ps1": 2,
+   "py": 28,
+   "js_ts": 7335,
+   "binaries": 59,
+   "symlinks": 30,
+   "submodules": 0,
+   "lockfiles": [
+    "bun.lock"
+   ]
+  },
+  "plugin_files": [
+   "packages/agent-plugin/.codex-plugin/plugin.json",
+   "packages/agent-plugin/marketplace.json",
+   "packages/agent-plugin/plugin.json",
+   "packages/claude-code-plugin/.claude-plugin/marketplace.json",
+   "packages/claude-code-plugin/.claude-plugin/plugin.json",
+   "packages/kimi-code-plugin/.kimi-plugin/plugin.json"
+  ],
+  "license_files": [
+   "LICENSE.md",
+   "packages/agent-plugin/LICENSE",
+   "packages/animation-utils/LICENSE.md",
+   "packages/brand/src/HomepageAssets/LicenseQuestionsGraphic.tsx",
+   "packages/compositor-darwin-arm64/LICENSE.md",
+   "packages/compositor-darwin-x64/LICENSE.md",
+   "packages/compositor-linux-arm64-gnu/LICENSE.md",
+   "packages/compositor-linux-arm64-musl/LICENSE.md",
+   "packages/compositor-linux-x64-gnu/LICENSE.md",
+   "packages/compositor-linux-x64-musl/LICENSE.md",
+   "packages/compositor-win32-x64-msvc/LICENSE.md",
+   "packages/compositor/ffmpeg/build/LICENSE",
+   "packages/compositor/ffmpeg/wrapper/LICENSE",
+   "packages/core/LICENSE.md",
+   "packages/docs/docs/license.mdx",
+   "packages/docs/docs/options/license-key.mdx",
+   "packages/docs/docs/webcodecs/LicenseDisclaimer.tsx",
+   "packages/docs/static/img/license-questions-dark.mp4",
+   "packages/docs/static/img/license-questions-dark.webm",
+   "packages/docs/static/img/license-questions.mp4",
+   "packages/docs/static/img/license-questions.webm",
+   "packages/google-fonts/LICENSE.md",
+   "packages/it-tests/src/monorepo/licenses.test.ts",
+   "packages/jonnys-videos/src/roller-skis/blueprint/LICENSE-soundtrack.txt",
+   "packages/lambda-python/LICENSE",
+   "packages/media-utils/LICENSE.md",
+   "packages/media/LICENSE.md",
+   "packages/paths/LICENSE.md",
+   "packages/player/src/license-blacklist.tsx",
+   "packages/preload/LICENSE.md"
+  ],
+  "risk_hits": {
+   "telemetry": {
+    "n": 2,
+    "eg": [
+     "package.json",
+     "packages/docs/docs/license.mdx"
+    ]
+   },
+   "api_key_env": {
+    "n": 1,
+    "eg": [
+     ".agents/skills/release/SKILL.md"
+    ]
+   }
+  },
+  "hosts": [
+   "github.com",
+   "www.remotion.dev",
+   "remotion.dev",
+   "remotion.media",
+   "json.schemastore.org",
+   "2fe488b3b0f4deee223aef7464784c46.r2.cloudflarestorage.com",
+   "agent-plugins.org",
+   "convert.remotion.dev",
+   "www.remotion.pro",
+   "mohitya.dev",
+   "example.com",
+   "cal.com",
+   "cli.github.com",
+   "github.blog",
+   "bun.com",
+   "api-docs.npmjs.com",
+   "registry.npmjs.org",
+   "docs.npmjs.com"
+  ],
+  "scanned": "260 files"
+ },
+ "20": {
+  "repo": "coreyhaines31/marketingskills",
+  "sha": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+  "commit_date": "2026-11-26T09:50:38-08:00",
+  "license_api": "MIT",
+  "archived": false,
+  "created": "2026-01-15",
+  "releases": [
+   [
+    "v2.14.29",
+    "2026-11-26"
+   ],
+   [
+    "v2.14.28",
+    "2026-11-23"
+   ],
+   [
+    "v2.14.27",
+    "2026-11-23"
+   ]
+  ],
+  "advisories": [],
+  "counts": {
+   "files": 902,
+   "skill_md": 55,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 4,
+   "ps1": 0,
+   "py": 4,
+   "js_ts": 269,
+   "binaries": 0,
+   "symlinks": 1,
+   "submodules": 0,
+   "lockfiles": []
+  },
+  "plugin_files": [
+   ".agents/plugins/marketplace.json",
+   ".claude-plugin/marketplace.json",
+   ".claude-plugin/plugin.json",
+   ".codex-plugin/plugin.json"
+  ],
+  "license_files": [
+   "LICENSE"
+  ],
+  "risk_hits": {
+   "telemetry": {
+    "n": 5,
+    "eg": [
+     "skills/ab-testing/SKILL.md",
+     "skills/analytics/SKILL.md",
+     "skills/attribution/SKILL.md",
+     "skills/churn-prevention/SKILL.md",
+     "skills/marketing-plan/SKILL.md"
+    ]
+   },
+   "auto_update": {
+    "n": 1,
+    "eg": [
+     "skills/churn-prevention/SKILL.md"
+    ]
+   }
+  },
+  "hosts": [
+   "github.com",
+   "developers.google.com",
+   "platform.openai.com",
+   "yoursite.com",
+   "ai.google.dev",
+   "docs.bfl.ai",
+   "amplitude.com",
+   "schema.org",
+   "search.google.com",
+   "www.remotion.dev",
+   "corey.co",
+   "www.evanmiller.org",
+   "www.optimizely.com",
+   "www.amstat.org",
+   "www.facebook.com",
+   "llmstxt.org",
+   "cloud.google.com",
+   "support.gainsight.com"
+  ],
+  "scanned": "59 files"
+ },
+ "21": {
+  "repo": "blader/humanizer",
+  "sha": "a32f24407364c74c812b43c15926d638bee1e072",
+  "commit_date": "2026-11-19T10:53:14-08:00",
+  "license_api": "MIT",
+  "archived": false,
+  "created": "2026-01-18",
+  "releases": [
+   [
+    "v4.0.0",
+    "2026-11-10"
+   ],
+   [
+    "v3.1.0",
+    "2026-09-28"
+   ],
+   [
+    "v3.0.0",
+    "2026-09-06"
+   ]
+  ],
+  "advisories": [],
+  "counts": {
+   "files": 15,
+   "skill_md": 1,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 0,
+   "ps1": 0,
+   "py": 1,
+   "js_ts": 0,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": []
+  },
+  "plugin_files": [
+   ".claude-plugin/marketplace.json",
+   ".claude-plugin/plugin.json",
+   ".cursor-plugin/plugin.json"
+  ],
+  "license_files": [
+   "LICENSE"
+  ],
+  "risk_hits": {},
+  "hosts": [
+   "github.com",
+   "json.schemastore.org",
+   "en.wikipedia.org",
+   "arxiv.org"
+  ],
+  "scanned": "7 files"
+ },
+ "22": {
+  "repo": "charlie947/social-media-skills",
+  "sha": "10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b",
+  "commit_date": "2026-10-18T18:40:00+01:00",
+  "license_api": "MIT",
+  "archived": false,
+  "created": "2026-04-22",
+  "releases": [],
+  "advisories": [],
+  "counts": {
+   "files": 28,
+   "skill_md": 17,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 1,
+   "ps1": 0,
+   "py": 1,
+   "js_ts": 0,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": []
+  },
+  "plugin_files": [
+   ".claude-plugin/marketplace.json"
+  ],
+  "license_files": [
+   "LICENSE"
+  ],
+  "risk_hits": {
+   "api_key_env": {
+    "n": 2,
+    "eg": [
+     "README.md",
+     "skills/reels-scripting/SKILL.md"
+    ]
+   }
+  },
+  "hosts": [
+   "www.reddit.com",
+   "charliehills.substack.com",
+   "x.com"
+  ],
+  "scanned": "20 files"
+ },
+ "23": {
+  "repo": "JaimeJunr/claude-code-frontend-skills",
+  "sha": "aa068b5db205a6f28e0b5c74012afe0161c98c27",
+  "commit_date": "2026-11-25T00:16:54-03:00",
+  "license_api": "NOASSERTION",
+  "archived": false,
+  "created": "2026-09-26",
+  "releases": [],
+  "advisories": [],
+  "counts": {
+   "files": 2514,
+   "skill_md": 45,
+   "agent_md": 7,
+   "commands": 0,
+   "sh": 2,
+   "ps1": 0,
+   "py": 64,
+   "js_ts": 267,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": []
+  },
+  "plugin_files": [
+   ".claude-plugin/marketplace.json",
+   "plugins/design-handoff/.claude-plugin/plugin.json",
+   "plugins/design-mobile-apps/.claude-plugin/plugin.json",
+   "plugins/emil-design-eng/.claude-plugin/plugin.json",
+   "plugins/emil-native/.claude-plugin/plugin.json",
+   "plugins/frontend-design/.claude-plugin/plugin.json",
+   "plugins/frontend-stack/.claude-plugin/plugin.json",
+   "plugins/hallmark/.claude-plugin/plugin.json",
+   "plugins/hyperframes/.claude-plugin/plugin.json",
+   "plugins/impeccable/.claude-plugin/plugin.json",
+   "plugins/impeccable/hooks/hooks.json",
+   "plugins/taste-classics/.claude-plugin/plugin.json",
+   "plugins/taste-imagegen/.claude-plugin/plugin.json",
+   "plugins/taste/.claude-plugin/plugin.json",
+   "plugins/ui-ux-pro-max/.claude-plugin/plugin.json",
+   "plugins/ux-research/.claude-plugin/plugin.json"
+  ],
+  "license_files": [
+   "LICENSE",
+   "plugins/design-handoff/LICENSE",
+   "plugins/design-mobile-apps/LICENSE",
+   "plugins/emil-design-eng/LICENSE",
+   "plugins/emil-native/LICENSE",
+   "plugins/frontend-design/LICENSE.txt",
+   "plugins/frontend-design/skills/frontend-design/LICENSE.txt",
+   "plugins/hallmark/LICENSE",
+   "plugins/hallmark/skills/hallmark/LICENSE",
+   "plugins/hyperframes/LICENSE",
+   "plugins/impeccable/LICENSE",
+   "plugins/impeccable/NOTICE.md",
+   "plugins/taste-classics/LICENSE",
+   "plugins/taste-imagegen/LICENSE",
+   "plugins/taste/LICENSE",
+   "plugins/ui-ux-pro-max/.claude/skills/ui-styling/LICENSE.txt",
+   "plugins/ui-ux-pro-max/LICENSE",
+   "plugins/ux-research/LICENSE"
+  ],
+  "risk_hits": {
+   "telemetry": {
+    "n": 3,
+    "eg": [
+     "README.md",
+     "plugins/hyperframes/skills/hyperframes-cli/SKILL.md",
+     "plugins/taste-classics/skills/brutalist-skill/SKILL.md"
+    ]
+   },
+   "api_key_env": {
+    "n": 7,
+    "eg": [
+     "README.md",
+     ".claude-plugin/marketplace.json",
+     "plugins/design-mobile-apps/.claude-plugin/plugin.json",
+     "plugins/design-mobile-apps/skills/design-mobile-apps/SKILL.md",
+     "plugins/frontend-stack/skills/frontend-stack/SKILL.md",
+     "plugins/hallmark/skills/hallmark/SKILL.md"
+    ]
+   },
+   "global_config_write": {
+    "n": 1,
+    "eg": [
+     "README.md"
+    ]
+   },
+   "skip_permissions": {
+    "n": 1,
+    "eg": [
+     ".claude/skills/verify/SKILL.md"
+    ]
+   }
+  },
+  "hosts": [
+   "github.com",
+   "sleek.design",
+   "impeccable.style",
+   "www.usehallmark.com",
+   "hyperframes.heygen.com",
+   "easing.dev",
+   "easings.co",
+   "sonner.emilkowal.ski",
+   "uberllm.dev",
+   "api.muapi.ai",
+   "ui.shadcn.com",
+   "tailwindcss.com",
+   "anthropic.com",
+   "raw.githubusercontent.com",
+   "emilkowal.ski",
+   "base-ui.com",
+   "cmdk.paco.me",
+   "vaul.emilkowal.ski"
+  ],
+  "scanned": "83 files"
+ },
+ "24": {
+  "repo": "remotion-dev/skills",
+  "sha": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+  "commit_date": "2026-11-30T16:04:41+01:00",
+  "license_api": null,
+  "archived": false,
+  "created": "2026-01-19",
+  "releases": [],
+  "advisories": [],
+  "counts": {
+   "files": 271,
+   "skill_md": 14,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 0,
+   "ps1": 0,
+   "py": 0,
+   "js_ts": 17,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": []
+  },
+  "plugin_files": [],
+  "license_files": [],
+  "risk_hits": {
+   "telemetry": {
+    "n": 1,
+    "eg": [
+     "skills/remotion-render/SKILL.md"
+    ]
+   },
+   "api_key_env": {
+    "n": 1,
+    "eg": [
+     "skills/remotion-render/SKILL.md"
+    ]
+   }
+  },
+  "hosts": [
+   "www.remotion.dev",
+   "remotion.media",
+   "github.com",
+   "plsduol1ca-dsn.algolia.net",
+   "mediabunny.dev"
+  ],
+  "scanned": "16 files"
+ },
+ "25": {
+  "repo": "trailofbits/skills",
+  "sha": "149d7b21f4067765b82e67029730b42d228ef4b4",
+  "commit_date": "2026-11-12T12:48:47-05:00",
+  "license_api": "CC-BY-SA-4.0",
+  "archived": false,
+  "created": "2026-01-14",
+  "releases": [],
+  "advisories": [],
+  "counts": {
+   "files": 1660,
+   "skill_md": 106,
+   "agent_md": 33,
+   "commands": 8,
+   "sh": 69,
+   "ps1": 0,
+   "py": 207,
+   "js_ts": 30,
+   "binaries": 0,
+   "symlinks": 2,
+   "submodules": 0,
+   "lockfiles": []
+  },
+  "plugin_files": [
+   ".claude-plugin/marketplace.json",
+   "plugins/agentic-actions-auditor/.claude-plugin/plugin.json",
+   "plugins/audit-context-building/.claude-plugin/plugin.json",
+   "plugins/building-secure-contracts/.claude-plugin/plugin.json",
+   "plugins/burpsuite-project-parser/.claude-plugin/plugin.json",
+   "plugins/c-review/.claude-plugin/plugin.json",
+   "plugins/chrome-mcp-troubleshooting/.claude-plugin/plugin.json",
+   "plugins/code-improver/.claude-plugin/plugin.json",
+   "plugins/constant-time-analysis/.claude-plugin/plugin.json",
+   "plugins/culture-index/.claude-plugin/plugin.json",
+   "plugins/cvss-scoring/.claude-plugin/plugin.json",
+   "plugins/devcontainer-setup/.claude-plugin/plugin.json",
+   "plugins/differential-review/.claude-plugin/plugin.json",
+   "plugins/dimensional-analysis/.claude-plugin/plugin.json",
+   "plugins/dwarf-expert/.claude-plugin/plugin.json",
+   "plugins/entry-point-analyzer/.claude-plugin/plugin.json",
+   "plugins/firebase-apk-scanner/.claude-plugin/plugin.json",
+   "plugins/fp-check/.claude-plugin/plugin.json",
+   "plugins/fp-check/hooks/hooks.json",
+   "plugins/gh-cli/.claude-plugin/plugin.json",
+   "plugins/gh-cli/hooks/hooks.json",
+   "plugins/git-cleanup/.claude-plugin/plugin.json",
+   "plugins/github-triage/.claude-plugin/plugin.json",
+   "plugins/goal-prompt/.claude-plugin/plugin.json",
+   "plugins/insecure-defaults/.claude-plugin/plugin.json",
+   "plugins/let-fate-decide/.claude-plugin/plugin.json",
+   "plugins/modern-cpp/.claude-plugin/plugin.json",
+   "plugins/modern-python/.claude-plugin/plugin.json",
+   "plugins/modern-python/hooks/hooks.json",
+   "plugins/mutation-testing/.claude-plugin/plugin.json",
+   "plugins/open-sourcing/.claude-plugin/plugin.json",
+   "plugins/patching-bugs/.claude-plugin/plugin.json",
+   "plugins/post-patch-validation/.claude-plugin/plugin.json",
+   "plugins/property-based-testing/.claude-plugin/plugin.json",
+   "plugins/regression-hunt/.claude-plugin/plugin.json",
+   "plugins/review-walkthrough/.claude-plugin/plugin.json",
+   "plugins/rust-review/.claude-plugin/plugin.json",
+   "plugins/second-opinion/.claude-plugin/plugin.json",
+   "plugins/semgrep-rule-creator/.claude-plugin/plugin.json",
+   "plugins/semgrep-rule-variant-creator/.claude-plugin/plugin.json"
+  ],
+  "license_files": [
+   "LICENSE"
+  ],
+  "risk_hits": {
+   "api_key_env": {
+    "n": 3,
+    "eg": [
+     "plugins/agentic-actions-auditor/skills/agentic-actions-auditor/SKILL.md",
+     "plugins/building-secure-contracts/skills/solana-vulnerability-scanner/SKILL.md",
+     "plugins/devcontainer-setup/skills/devcontainer-setup/SKILL.md"
+    ]
+   },
+   "pipe_to_shell": {
+    "n": 2,
+    "eg": [
+     "plugins/culture-index/skills/interpreting-culture-index/SKILL.md",
+     "plugins/testing-handbook-skills/skills/libafl/SKILL.md"
+    ]
+   },
+   "browser_cookies": {
+    "n": 2,
+    "eg": [
+     "plugins/devcontainer-setup/skills/devcontainer-setup/SKILL.md",
+     "plugins/yara-authoring/skills/yara-rule-authoring/SKILL.md"
+    ]
+   },
+   "telemetry": {
+    "n": 1,
+    "eg": [
+     "plugins/static-analysis/skills/semgrep/SKILL.md"
+    ]
+   },
+   "auto_update": {
+    "n": 1,
+    "eg": [
+     "plugins/testing-handbook-skills/skills/wycheproof/SKILL.md"
+    ]
+   }
+  },
+  "hosts": [
+   "github.com",
+   "raw.githubusercontent.com",
+   "api.github.com",
+   "llvm.org",
+   "pypi.org",
+   "google.github.io",
+   "example.com",
+   "clang.llvm.org",
+   "www.youtube.com",
+   "apt.llvm.org",
+   "semgrep.dev",
+   "rust-fuzz.github.io",
+   "blog.trailofbits.com",
+   "gist.github.com",
+   "www.first.org",
+   "www.usenix.org",
+   "dev.to",
+   "docs.ton.org"
+  ],
+  "scanned": "180 files"
+ },
+ "26": {
+  "repo": "hashicorp/agent-skills",
+  "sha": "5e30fa5c867ba6777c37e4206babfd08049c396f",
+  "commit_date": "2026-11-03T20:26:36-05:00",
+  "license_api": "MPL-2.0",
+  "archived": false,
+  "created": "2025-11-08",
+  "releases": [
+   [
+    "v1.0.0",
+    "2026-08-04"
+   ]
+  ],
+  "advisories": [],
+  "counts": {
+   "files": 128,
+   "skill_md": 20,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 2,
+   "ps1": 0,
+   "py": 1,
+   "js_ts": 0,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": []
+  },
+  "plugin_files": [
+   ".agents/plugins/marketplace.json",
+   ".claude-plugin/marketplace.json",
+   "plugins/packer/.claude-plugin/plugin.json",
+   "plugins/packer/.codex-plugin/plugin.json",
+   "plugins/packer/plugin.json",
+   "plugins/terraform/.claude-plugin/plugin.json",
+   "plugins/terraform/.codex-plugin/plugin.json",
+   "plugins/terraform/plugin.json"
+  ],
+  "license_files": [
+   "LICENSE"
+  ],
+  "risk_hits": {
+   "api_key_env": {
+    "n": 7,
+    "eg": [
+     "plugins/packer/skills/azure-image-builder/SKILL.md",
+     "plugins/packer/skills/push-to-registry/SKILL.md",
+     "plugins/packer/skills/windows-builder/SKILL.md",
+     "plugins/terraform/skills/provider-configuration/SKILL.md",
+     "plugins/terraform/skills/provider-test-patterns/SKILL.md",
+     "plugins/terraform/skills/run-acceptance-tests/SKILL.md"
+    ]
+   }
+  },
+  "hosts": [
+   "developer.hashicorp.com",
+   "github.com",
+   "agent-plugins.org",
+   "azure.github.io",
+   "raw.githubusercontent.com",
+   "docs.aws.amazon.com",
+   "learn.microsoft.com",
+   "registry.terraform.io",
+   "community.chocolatey.org",
+   "xxx.yyy",
+   "www.terraform.io",
+   "danielmschmidt.de",
+   "example.com"
+  ],
+  "scanned": "32 files"
+ },
+ "27": {
+  "repo": "MicrosoftDocs/Agent-Skills",
+  "sha": "9b16b5c7c7716949c83fc4bbdc448e0ada7f93a3",
+  "commit_date": "2026-11-09T11:06:15+11:00",
+  "license_api": "CC-BY-4.0",
+  "archived": false,
+  "created": "2026-01-27",
+  "releases": [],
+  "advisories": [],
+  "counts": {
+   "files": 654,
+   "skill_md": 201,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 0,
+   "ps1": 0,
+   "py": 0,
+   "js_ts": 0,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": []
+  },
+  "plugin_files": [
+   ".agents/plugins/marketplace.json",
+   ".claude-plugin/marketplace.json",
+   ".claude-plugin/plugin.json",
+   ".codex-plugin/plugin.json",
+   ".github/plugin/marketplace.json",
+   "plugin.json"
+  ],
+  "license_files": [
+   "LICENSE",
+   "LICENSE-CODE"
+  ],
+  "risk_hits": {
+   "telemetry": {
+    "n": 38,
+    "eg": [
+     "skills/azure-api-management/SKILL.md",
+     "skills/azure-app-configuration/SKILL.md",
+     "skills/azure-app-service/SKILL.md",
+     "skills/azure-architecture/SKILL.md",
+     "skills/azure-backup/SKILL.md",
+     "skills/azure-batch/SKILL.md"
+    ]
+   },
+   "api_key_env": {
+    "n": 1,
+    "eg": [
+     "skills/azure-container-apps/SKILL.md"
+    ]
+   },
+   "auto_update": {
+    "n": 3,
+    "eg": [
+     "skills/azure-data-factory/SKILL.md",
+     "skills/azure-kubernetes-service/SKILL.md",
+     "skills/azure-site-recovery/SKILL.md"
+    ]
+   }
+  },
+  "hosts": [
+   "learn.microsoft.com",
+   "github.com",
+   "aka.ms",
+   "opensource.microsoft.com",
+   "msrc.microsoft.com"
+  ],
+  "scanned": "212 files"
+ },
+ "28": {
+  "repo": "VoltAgent/awesome-agent-skills",
+  "sha": "e299ea59dfc94372b4d779c1de4fe98424a27782",
+  "commit_date": "2026-11-29T15:06:42+03:00",
+  "license_api": "MIT",
+  "archived": false,
+  "created": "2025-10-28",
+  "releases": [],
+  "advisories": [],
+  "counts": {
+   "files": 4,
+   "skill_md": 0,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 0,
+   "ps1": 0,
+   "py": 0,
+   "js_ts": 0,
+   "binaries": 0,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": []
+  },
+  "plugin_files": [],
+  "license_files": [
+   "LICENSE"
+  ],
+  "risk_hits": {
+   "telemetry": {
+    "n": 1,
+    "eg": [
+     "README.md"
+    ]
+   },
+   "browser_cookies": {
+    "n": 1,
+    "eg": [
+     "README.md"
+    ]
+   }
+  },
+  "hosts": [],
+  "scanned": "2 files"
+ },
+ "29": {
+  "repo": "google/or-tools",
+  "sha": "b11de38f08fe25dbf7ecbecdaea900872b375e04",
+  "commit_date": "2026-11-30T15:33:37+01:00",
+  "license_api": "Apache-2.0",
+  "archived": false,
+  "created": "2015-02-21",
+  "releases": [
+   [
+    "v10.0-rc.1",
+    "2026-11-25"
+   ],
+   [
+    "v9.15",
+    "2026-02-15"
+   ],
+   [
+    "v9.14",
+    "2026-01-26"
+   ]
+  ],
+  "advisories": [],
+  "counts": {
+   "files": 5350,
+   "skill_md": 0,
+   "agent_md": 0,
+   "commands": 0,
+   "sh": 25,
+   "ps1": 0,
+   "py": 418,
+   "js_ts": 0,
+   "binaries": 17,
+   "symlinks": 0,
+   "submodules": 0,
+   "lockfiles": []
+  },
+  "plugin_files": [],
+  "license_files": [
+   "LICENSE",
+   "ortools/julia/ORTools.jl/LICENSE",
+   "ortools/julia/ORToolsBinaries.jl/LICENSE",
+   "ortools/julia/ORToolsGenerated.jl/LICENSE"
+  ],
+  "risk_hits": {},
+  "hosts": [],
+  "scanned": "5 files"
+ }
+}

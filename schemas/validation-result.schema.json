@@ -1,0 +1,63 @@
+{
+  "$defs": {
+    "GateStatus": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "BLOCKED",
+        "NOT RUN",
+        "NOT APPLICABLE"
+      ],
+      "title": "GateStatus",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "detail": {
+      "default": "",
+      "title": "Detail",
+      "type": "string"
+    },
+    "engagement_id": {
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$",
+      "title": "Engagement Id",
+      "type": "string"
+    },
+    "executed_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Executed At"
+    },
+    "gate": {
+      "minLength": 1,
+      "title": "Gate",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[A-Z]{2,5}-[0-9]{3,6}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/GateStatus"
+    }
+  },
+  "required": [
+    "id",
+    "engagement_id",
+    "gate",
+    "status"
+  ],
+  "title": "ValidationResult",
+  "type": "object"
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.pfx)",
+      "Read(./**/*.key)",
+      "mcp__playwright",
+      "Bash(git push *)",
+      "PowerShell(git push *)",
+      "Bash(gh repo create *)",
+      "PowerShell(gh repo create *)",
+      "Bash(gh repo delete *)",
+      "PowerShell(gh repo delete *)",
+      "Bash(terraform apply *)",
+      "PowerShell(terraform apply *)",
+      "Bash(terraform destroy *)",
+      "PowerShell(terraform destroy *)",
+      "Bash(az deployment *)",
+      "PowerShell(az deployment *)",
+      "Bash(azd up *)",
+      "PowerShell(azd up *)",
+      "Bash(azd deploy *)",
+      "PowerShell(azd deploy *)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "PowerShell(git commit *)",
+      "Bash(pip install *)",
+      "PowerShell(pip install *)",
+      "Bash(uv pip *)",
+      "PowerShell(uv pip *)",
+      "Bash(npm install *)",
+      "PowerShell(npm install *)",
+      "Bash(npx *)",
+      "PowerShell(npx *)",
+      "Bash(uvx *)",
+      "PowerShell(uvx *)",
+      "Bash(claude plugin *)",
+      "PowerShell(claude plugin *)",
+      "Bash(claude mcp *)",
+      "PowerShell(claude mcp *)"
+    ]
+  }
+}

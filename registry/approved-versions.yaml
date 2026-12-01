@@ -1,0 +1,17 @@
+# Direct dependencies only. requirements.lock holds the full hash-locked set.
+review_date: 2026-12-01
+python: "3.13"
+packages:
+  - {name: pydantic, version: "2.14.4", license: MIT, release: "0.1", status: approved}
+  - {name: jsonschema, version: "4.26.0", license: MIT, release: "0.1", status: approved}
+  - {name: PyYAML, version: "6.0.4", license: MIT, release: "0.1", status: approved}
+  - {name: pytest, version: "9.2.0", license: MIT, release: "0.1", status: approved}
+  - {name: ruff, version: "0.17.6", license: MIT, release: "0.1", status: approved}
+  - {name: pip-audit, version: "2.10.1", license: Apache-2.0, release: "0.1", status: approved}
+  - {name: detect-secrets, version: "1.5.0", license: Apache-2.0, release: "0.1", status: approved}
+  - {name: ortools, version: "9.15.6755", license: Apache-2.0, release: "0.2", status: planned}
+  - {name: XlsxWriter, version: "3.3.5", license: BSD-2-Clause, release: "0.2", status: planned}
+  - {name: openpyxl, version: "3.1.5", license: MIT, release: "0.2", status: planned}
+  - {name: python-pptx, version: "1.0.2", license: MIT, release: "0.4", status: planned}
+  - {name: python-docx, version: "1.2.0", license: MIT, release: "0.4", status: planned}
+  - {name: pypdf, version: "7.2.0", license: BSD-3-Clause, release: "0.4", status: planned}

@@ -1,0 +1,92 @@
+{
+  "$defs": {
+    "Classification": {
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted"
+      ],
+      "title": "Classification",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifact_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Artifact Sha256",
+      "type": "string"
+    },
+    "audience": {
+      "enum": [
+        "internal",
+        "customer"
+      ],
+      "title": "Audience",
+      "type": "string"
+    },
+    "canonical_version": {
+      "minimum": 1,
+      "title": "Canonical Version",
+      "type": "integer"
+    },
+    "classification": {
+      "$ref": "#/$defs/Classification"
+    },
+    "content_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Content Sha256",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "engagement_id": {
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$",
+      "title": "Engagement Id",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[A-Z]{2,5}-[0-9]{3,6}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "path": {
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_. -]*(/[A-Za-z0-9_][A-Za-z0-9_. -]*)*$",
+      "title": "Path",
+      "type": "string"
+    },
+    "tool_version": {
+      "minLength": 1,
+      "title": "Tool Version",
+      "type": "string"
+    },
+    "validation_ids": {
+      "default": [],
+      "items": {
+        "pattern": "^[A-Z]{2,5}-[0-9]{3,6}$",
+        "type": "string"
+      },
+      "title": "Validation Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "engagement_id",
+    "path",
+    "audience",
+    "canonical_version",
+    "content_sha256",
+    "artifact_sha256",
+    "tool_version",
+    "classification",
+    "created_at"
+  ],
+  "title": "Artifact",
+  "type": "object"
+}

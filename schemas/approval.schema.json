@@ -1,0 +1,100 @@
+{
+  "$defs": {
+    "ApprovalDecision": {
+      "enum": [
+        "approved",
+        "rejected"
+      ],
+      "title": "ApprovalDecision",
+      "type": "string"
+    },
+    "ApprovalType": {
+      "enum": [
+        "technical-authorization",
+        "requirements",
+        "architecture",
+        "delivery",
+        "security",
+        "commercial",
+        "legal",
+        "release"
+      ],
+      "title": "ApprovalType",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A recorded human decision. It is bound to one exact canonical content hash.",
+  "properties": {
+    "approval_type": {
+      "$ref": "#/$defs/ApprovalType"
+    },
+    "approver": {
+      "minLength": 1,
+      "title": "Approver",
+      "type": "string"
+    },
+    "canonical_version": {
+      "minimum": 1,
+      "title": "Canonical Version",
+      "type": "integer"
+    },
+    "conditions": {
+      "default": [],
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Conditions",
+      "type": "array"
+    },
+    "content_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Content Sha256",
+      "type": "string"
+    },
+    "decided_at": {
+      "format": "date-time",
+      "title": "Decided At",
+      "type": "string"
+    },
+    "decision": {
+      "$ref": "#/$defs/ApprovalDecision"
+    },
+    "engagement_id": {
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$",
+      "title": "Engagement Id",
+      "type": "string"
+    },
+    "evidence": {
+      "minLength": 1,
+      "title": "Evidence",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[A-Z]{2,5}-[0-9]{3,6}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "scope": {
+      "minLength": 1,
+      "title": "Scope",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "engagement_id",
+    "approval_type",
+    "decision",
+    "approver",
+    "scope",
+    "canonical_version",
+    "content_sha256",
+    "decided_at",
+    "evidence"
+  ],
+  "title": "Approval",
+  "type": "object"
+}

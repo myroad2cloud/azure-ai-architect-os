@@ -1,0 +1,39 @@
+S="$1"
+while read id repo; do
+ (
+  d="$S/repos/$id.git"
+  GIT_TERMINAL_PROMPT=0 timeout 240 git -c credential.helper= clone --quiet --bare --depth 1 --filter=blob:none "https://github.com/$repo.git" "$d" 2>"$S/evidence/$id.err" && echo "$id OK $repo $(git -C "$d" rev-parse HEAD) $(git -C "$d" log -1 --format=%cI) files=$(git -C "$d" ls-tree -r --name-only HEAD | wc -l)" || echo "$id FAIL $repo $(head -3 "$S/evidence/$id.err" | tr '\n' ' ')"
+ ) &
+ while [ "$(jobs -r | wc -l)" -ge 8 ]; do wait -n; done
+done <<'L'
+01 obra/superpowers
+02 garrytan/gstack
+03 JuliusBrussee/caveman
+04 DietrichGebert/ponytail
+05 openai/codex-plugin-cc
+06 ayghri/i-have-adhd
+07 nextlevelbuilder/ui-ux-pro-max-skill
+08 Leonxlnx/taste-skill
+09 pbakaus/impeccable
+10 heygen-com/hyperframes
+11 emilkowalski/skills
+12 greensock/gsap-skills
+13 anthropics/skills
+14 Graphify-Labs/graphify
+15 mvanhorn/last30days-skill
+16 vercel-labs/agent-browser
+17 vercel-labs/skills
+18 jarrodwatts/claude-hud
+19 remotion-dev/remotion
+20 coreyhaines31/marketingskills
+21 blader/humanizer
+22 charlie947/social-media-skills
+23 JaimeJunr/claude-code-frontend-skills
+24 remotion-dev/skills
+25 trailofbits/skills
+26 hashicorp/agent-skills
+27 MicrosoftDocs/Agent-Skills
+28 VoltAgent/awesome-agent-skills
+29 google/or-tools
+L
+wait

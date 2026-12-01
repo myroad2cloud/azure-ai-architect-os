@@ -1,0 +1,64 @@
+# Routing definition. Every command is PROPOSED: no skill is implemented in release 0.1.
+# manual_only maps to the skill setting disable-model-invocation when implemented.
+routes:
+  - command: /presales
+    scope: RFP to proposal and delivery handover
+    specialists: [orchestrator, research-analyst, solution-architect, delivery-estimator, quality-reviewer]
+    target_release: "0.3"
+    status: proposed
+    manual_only: true
+    approval_gates: [requirements, architecture, delivery, commercial, release]
+  - command: /architect
+    scope: Azure infrastructure and AI architecture
+    specialists: [solution-architect, quality-reviewer]
+    target_release: "0.3"
+    status: proposed
+    manual_only: false
+    approval_gates: [architecture]
+  - command: /estimate
+    scope: WBS, migration, staffing, schedule, commercial model
+    specialists: [delivery-estimator, commercial-finops, quality-reviewer]
+    target_release: "0.2"
+    status: proposed
+    manual_only: false
+    approval_gates: [delivery, commercial]
+  - command: /create-ppt
+    scope: Brand analysis, storyboard, presentation, redesign, audit
+    specialists: [document-design, quality-reviewer]
+    target_release: "0.4"
+    status: proposed
+    manual_only: false
+    approval_gates: [release]
+  - command: /create-doc
+    scope: HLD, LLD, SOW, assessment, runbook, Word and PDF
+    specialists: [document-design, quality-reviewer]
+    target_release: "0.4"
+    status: proposed
+    manual_only: false
+    approval_gates: [release]
+  - command: /build
+    scope: Terraform, DevOps, application engineering
+    specialists: [engineering, quality-reviewer]
+    target_release: "1.0"
+    status: proposed
+    manual_only: true
+    approval_gates: [technical-authorization]
+  - command: /research
+    scope: Evidence-based technical and competitive intelligence
+    specialists: [research-analyst]
+    target_release: "1.0"
+    status: proposed
+    manual_only: false
+  - command: /audit
+    scope: Architecture, security, code, staffing, financial and document checks
+    specialists: [quality-reviewer]
+    target_release: "0.5"
+    status: proposed
+    manual_only: false
+  - command: /content
+    scope: Executive communication, LinkedIn, infographics, videos
+    specialists: [document-design, research-analyst]
+    target_release: "1.0"
+    status: proposed
+    manual_only: true
+    approval_gates: [release]

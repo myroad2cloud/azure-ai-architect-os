@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.tmp-*
+
+# Secrets and local settings
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+.claude/settings.local.json
+
+# Engagement data: only the synthetic demo may be tracked.
+# This is a convenience, not an access control. Real data must live outside this repository.
+engagements/*
+!engagements/synthetic-demo/

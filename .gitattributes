@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Engagement files are hashed; Git must not convert their bytes.
+engagements/** -text
+*.ps1 text eol=crlf

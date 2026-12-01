@@ -1,0 +1,29 @@
+# Layout and methodology references only. Never authority over staffing constraints.
+access_date: 2026-12-01
+sources:
+  - name: Software Architecture Weekly, Resource and Cost Calculations
+    url: https://softwarearchitectureweekly.substack.com/p/resource-and-cost-calculations-for
+    access: read
+    observed: Article dated 2025-09-24 read. Template file not obtained; screenshots not read.
+    license: None stated for the template
+    reuse: inspiration-only
+    adopted:
+      - Separate estimation, multiplier, rate-card and resource tabs
+      - Optimistic and risk estimates per activity
+  - name: Smartsheet, Free Resource Planning Templates
+    url: https://www.smartsheet.com/resource-planning-templates
+    access: read
+    observed: Article updated 2025-09-16 read. Template downloads not tested; site terms not read.
+    license: None stated for the templates; page footer reserves all rights
+    reuse: inspiration-only
+    adopted:
+      - Capacity versus utilised hours with a heatmap
+      - People and non-people costs shown separately
+  - name: Monograph, Engineer Project Staffing Plan
+    url: https://monograph.com/templates/engineer-project-staffing-plan-template
+    access: partial
+    observed: Page text read. Download needs an email address and was not requested.
+    license: None stated for the template; site terms not read
+    reuse: inspiration-only
+    adopted:
+      - Weekly per-person grid view (binary allocation only; partial weekly hours are not adopted)

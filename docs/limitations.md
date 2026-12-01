@@ -1,0 +1,15 @@
+# Known limitations (release 0.1)
+
+- No sandbox or enforceable client separation. See [SECURITY.md](../SECURITY.md).
+- Permission rules: only the Playwright MCP deny was observed to take effect. Command and read rules are not behaviour-tested.
+- No workflows, subagents, estimation, scheduling, commercials or document generation.
+- Repository audit was a static keyword scan of selected files. Not a code review; no transitive dependency scan; no third-party code run; Windows compatibility untested (so no compatibility matrix yet). Presentation and estimation terms were read only in part.
+- Registry statements are a snapshot dated 2026-12-01.
+- Approval records are plain files. Nothing authenticates the approver or prevents editing.
+- Engagement versions are protected by hashes against accidental change, not against someone who can rewrite both file and manifest.
+- Loading checks the current version and its evidence files only; it does not walk the parent hash chain of older versions.
+- Storage assumes a local file system with hard-link support (NTFS here). Network and cloud-synced folders are untested.
+- The junction escape test runs on Windows only. Concurrent writers are handled by exclusive file creation but not load-tested.
+- Python is the Microsoft Store build; the virtual environment depends on it.
+- Claude Code CLI is behind the latest release; no upgrade was authorised.
+- Model token use and cost for this release are not measured.

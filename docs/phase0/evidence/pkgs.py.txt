@@ -1,0 +1,36 @@
+"""Query public PyPI/npm metadata and OSV for candidate dependencies. Sends only public package names/versions."""
+import json, urllib.request, importlib.metadata as md
+
+def call(url, data=None):
+    req = urllib.request.Request(url, data=json.dumps(data).encode() if data else None,
+                                 headers={"User-Agent": "static-audit-client", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+def osv(eco, name, ver):
+    v = call("https://api.osv.dev/v1/query", {"package": {"ecosystem": eco, "name": name}, "version": ver})
+    return [x["id"] for x in v.get("vulns", [])]
+
+print("pkg | installed | latest | released | requires_python | license | osv(installed) | osv(latest)")
+for n in ["pydantic", "jsonschema", "PyYAML", "ortools", "openpyxl", "XlsxWriter", "python-pptx", "python-docx", "pytest", "ruff",
+          "pip-audit", "detect-secrets", "formulas", "pywin32", "cyclonedx-bom", "pypdf", "pdfplumber", "lxml", "reportlab", "graphifyy"]:
+    try:
+        j = call(f"https://pypi.org/pypi/{n}/json"); i = j["info"]; latest = i["version"]
+        files = j["releases"].get(latest) or []
+        try: have = md.version(n)
+        except md.PackageNotFoundError: have = None
+        lic = i.get("license_expression") or (i.get("license") or "")[:30].replace("\n", " ") or next((c.split("::")[-1].strip() for c in i.get("classifiers", []) if c.startswith("License")), "?")
+        print(n, "|", have, "|", latest, "|", files[0]["upload_time"][:10] if files else "?", "|", i.get("requires_python"), "|", lic, "|",
+              osv("PyPI", n, have) if have else "-", "|", osv("PyPI", n, latest))
+        if n == "ortools":
+            print("   ortools cp313 win wheels:", [f["filename"] for f in files if "win" in f["filename"] and "cp313" in f["filename"]], "deps:", i.get("requires_dist", [])[:8])
+    except Exception as e:
+        print(n, "ERR", e)
+for n, have in [("@anthropic-ai/claude-code", "2.1.263"), ("@openai/codex", "0.169.0"), ("pptxgenjs", None), ("agent-browser", None), ("skills", None), ("@mermaid-js/mermaid-cli", None)]:
+    try:
+        j = call(f"https://registry.npmjs.org/{n.replace('/', '%2F')}")
+        latest = j["dist-tags"]["latest"]
+        print("npm", n, "| installed", have, "| latest", latest, j["time"][latest][:10], "|", j["versions"][latest].get("license"),
+              "| osv(installed)", osv("npm", n, have) if have else "-", "| osv(latest)", osv("npm", n, latest))
+    except Exception as e:
+        print("npm", n, "ERR", e)

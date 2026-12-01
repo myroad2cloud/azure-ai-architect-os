@@ -1,0 +1,17 @@
+id: APR-001
+type: technical-authorization
+decision: approved
+approver: Project owner (the user of this Claude Code session)
+date: 2026-12-01
+evidence: 'Chat reply to the Phase 0 decision package: "go ahaed . i give my yes"'
+scope:
+  A: Create the release 0.1 files in the project folder and run local git init.
+  B: Create a virtual environment and install the 0.1 packages and their dependencies from PyPI.
+  C: Save the Phase 0 package and its evidence under docs/.
+  D: Synthetic data only until isolation and data authorisation are in place.
+  E: >-
+    Reject non-overlapping staffing blocks for the same role, skills and tower unless an exception is approved,
+    and accept full-time costing for part-time specialist need.
+conditions:
+  - No global settings, third-party plugins, GitHub changes or cloud actions.
+  - Does not authorise a git commit, release 0.2 or any business approval of engagement content.

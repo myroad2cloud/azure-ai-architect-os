@@ -1,0 +1,10 @@
+id: APR-002
+type: technical-authorization
+decision: approved
+approver: Project owner (the user of this Claude Code session)
+date: 2026-12-01
+evidence: 'Chat reply "yes" to: "Should I also make the first local Git commit? There is no remote, and nothing will be pushed."'
+scope: One initial local git commit of release 0.1.
+conditions:
+  - No remote, push or release approval.
+  - Does not authorise release 0.2.

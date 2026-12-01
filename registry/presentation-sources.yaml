@@ -1,0 +1,64 @@
+# Inspiration only. No template is vendored or approved for reuse.
+# Terms are short summaries; read the linked terms before any reuse.
+access_date: 2026-12-01
+sources:
+  - name: Superdesign
+    url: https://superdesign.dev/
+    access: partial
+    observed: Only the page title loaded (AI product design agent).
+    license: Not verified
+    reuse: inspiration-only
+  - name: Slidesgo
+    url: https://slidesgo.com/
+    access: read
+    observed: PowerPoint and Google Slides library. Terms at https://slidesgo.com/terms-conditions
+    license: Attribution required without a subscription; no redistribution; AI/ML training prohibited
+    reuse: inspiration-only
+  - name: SlidesCarnival
+    url: https://www.slidescarnival.com/
+    access: partial
+    observed: Homepage states free for any use. Licence page not located.
+    license: Homepage claim not verified against terms
+    reuse: inspiration-only
+  - name: Canva presentation templates
+    url: https://www.canva.com/presentations/templates/
+    access: unavailable
+    observed: HTTP 403.
+    license: Not verified
+    reuse: inspiration-only
+  - name: Microsoft Create
+    url: https://create.microsoft.com/
+    access: partial
+    observed: Redirects to a Microsoft 365 sign-in gateway.
+    license: Template terms not read
+    reuse: inspiration-only
+  - name: HiSlide
+    url: https://hislide.io/
+    access: read
+    observed: Business layouts and infographics. Terms at https://hislide.io/license
+    license: Single-user commercial licence; no resale; AI/ML use prohibited
+    reuse: inspiration-only
+  - name: Design Shack
+    url: https://designshack.net/articles/inspiration/free-powerpoint-templates/
+    access: unavailable
+    observed: HTTP 403.
+    license: Not verified
+    reuse: inspiration-only
+  - name: SlideEgg
+    url: https://www.slideegg.com/
+    access: read
+    observed: Technical diagrams and charts. Terms at https://www.slideegg.com/terms-conditions
+    license: Free users must keep attribution; no editable redistribution; AI/ML training prohibited
+    reuse: inspiration-only
+  - name: SlideModel
+    url: https://slidemodel.com/
+    access: read
+    observed: Consulting frameworks. Terms at https://slidemodel.com/end-user-license-agreement/
+    license: Copyright credit required in presentations; no redistribution or resale
+    reuse: inspiration-only
+  - name: SlideBazaar
+    url: https://slidebazaar.com/
+    access: read
+    observed: Infographics and decks. Terms at https://slidebazaar.com/terms-and-conditions/
+    license: Online use requires credit; no redistribution or resale
+    reuse: inspiration-only
