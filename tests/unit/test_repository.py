@@ -3,6 +3,7 @@
 import pytest
 from pydantic import ValidationError
 
+from engines.estimation import WorkBreakdownSpec, build_work_breakdown
 from engines.validation.__main__ import REPO_ROOT, check_engagement, check_schemas
 from engines.validation.registry import REGISTRIES, Assumptions, Repository, load_registry, load_yaml
 
@@ -31,7 +32,7 @@ def test_nine_commands_all_proposed():
 
 def test_illustrative_assumptions_name_their_confirmation():
     assumptions = load_registry(REPO_ROOT, "registry/illustrative-assumptions.yaml")
-    assert (assumptions.status, assumptions.confirmed_by_approval) == ("confirmed", "APR-007")
+    assert (assumptions.status, assumptions.confirmed_by_approval) == ("confirmed", "APR-009")
 
 
 @pytest.mark.parametrize(
@@ -78,3 +79,12 @@ def test_schemas_current():
 
 def test_synthetic_workspace_valid():
     assert "version 2" in check_engagement(REPO_ROOT, "synthetic-demo")
+
+
+def test_demo_cutovers_wait_for_network_and_security_checks():
+    spec = WorkBreakdownSpec.model_validate(load_yaml(REPO_ROOT / "registry/synthetic-wbs.yaml"))
+    assumptions = load_registry(REPO_ROOT, "registry/illustrative-assumptions.yaml")
+    work = build_work_breakdown(spec, assumptions)
+    cutovers = [t.spec for t in work.tasks if t.spec.cutover]
+    assert cutovers and all({"WBS-011", "WBS-013"} <= set(t.depends_on) for t in cutovers)
+    assert {r.role for r in spec.retained_roles} == {"project-manager", "delivery-director", "azure-architect"}

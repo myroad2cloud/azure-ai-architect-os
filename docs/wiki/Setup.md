@@ -28,14 +28,15 @@ The install downloads packages from PyPI. The last command runs lint, tests, wor
 .venv\Scripts\python.exe -m engines.pipeline estimate synthetic-demo
 ```
 
-It takes several minutes and writes an internal workbook to `engagements/synthetic-demo/outputs/internal/`. To calculate and check it with Microsoft Excel:
+It takes about 30 minutes with all scenarios and writes an internal workbook to `engagements/synthetic-demo/outputs/internal/`. To calculate and check it with Microsoft Excel:
 
 ```powershell
 $o = 'engagements/synthetic-demo/outputs/internal'
-pwsh scripts/recalculate.ps1 $o/estimate-v0002.xlsx $o/estimate-v0002.calculated.xlsx
-.venv\Scripts\python.exe -m engines.pipeline verify synthetic-demo $o/estimate-v0002.calculated.xlsx
+$name = 'estimate-v0002-xxxxxxxx'   # use the file name printed by the estimate
+pwsh scripts/recalculate.ps1 $o/$name.xlsx $o/$name.calculated.xlsx
+.venv\Scripts\python.exe -m engines.pipeline verify synthetic-demo $o/$name.calculated.xlsx
 ```
 
-To change rates or margins, edit only the yellow cells on the Inputs sheet, save, run `engines.pipeline import synthetic-demo <file>`, then `estimate` again. An existing estimate is never overwritten.
+To change rates or margins, edit only the yellow cells on the Inputs sheet, save, run `engines.pipeline import synthetic-demo <file>`, then `estimate` again. An existing estimate is never overwritten; a changed version or input file gives a new file name.
 
 To uninstall, delete the folder.

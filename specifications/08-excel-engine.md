@@ -6,6 +6,8 @@ Code: `engines/excel/`, `scripts/recalculate.ps1`. XlsxWriter writes; openpyxl r
 
 ReadMe, Summary (with headcount chart), Inputs, WBS, Loading (0/1 per position and week, continuity formula, heatmap as Gantt), Weekly (and monthly), Pricing, Scenarios, Validation, Meta. No macros, hidden sheets or external links. Sheets are protected without a password: this prevents accidents, not tampering.
 
+Files are named `estimate-v<version>-<input hash>`, so changed input files never overwrite an estimate.
+
 Engine results are authoritative. Formulas have no cached values, so they must be calculated:
 
 ```powershell

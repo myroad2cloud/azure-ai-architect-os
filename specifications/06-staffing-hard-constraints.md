@@ -32,4 +32,4 @@ Whether public holidays are charged is a commercial policy; the demo values are 
 
 ## Observed cost of the split rule
 
-On the synthetic demo (2026-12-01), the best plan found with the rule had delivery cost USD 911,370 and peak headcount 33. The same inputs with the rule disabled gave USD 846,670 and peak 23. Neither cost is proven optimal (gaps about 10% and 2%), so the difference of about 7% is indicative. The rule makes all positions of a role share a week, which creates a peak. Changing it needs a new approval.
+On the earlier, smaller six-month demo scope (2026-12-01), the best plan found with the rule had delivery cost USD 911,370 and peak headcount 33. The same inputs with the rule disabled gave USD 846,670 and peak 23. Neither cost is proven optimal (gaps about 10% and 2%), so the difference of about 7% is indicative. The rule makes all positions of a role share a week, which creates a peak. Changing it needs a new approval.

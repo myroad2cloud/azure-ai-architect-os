@@ -16,6 +16,6 @@ The project owner approves; Claude Code implements. Status as of 2026-12-01.
 | B10 | P2 | Deck and documents with render checks | B09 | Visual quality | Open | Test 21, render evidence |
 | B11 | P3 | Isolation, installer, rollback, health check, SBOM | B10 | Platform support | Open | All mandatory gates |
 | B12 | P3 | Specifications 03, 04, 09, 12 | Their release | Drift | Open | Reviewed with release |
-| B13 | P1 | Complete the demo work breakdown (network, security, test, oversight, transition) | B07 | Optimistic totals | Open | Owner review |
-| B14 | P2 | Improve solver proof and daily mobilisation | B07 | Runtime | Open | Gap target agreed |
+| B13 | P1 | Complete the demo work breakdown (network, security, test, oversight, transition) | B07 | Optimistic totals | Added (APR-009); testing finishes with migration; order awaits review | Owner review |
+| B14 | P1 | Improve solver proof and daily mobilisation | B07 | Runtime | Partly done: symmetry breaking, longer default limit, warning. Bound still weak | Gap target agreed |
 | B15 | P1 | Owner decision on the cost of the split rule | B07 | Cost and peak | Open | Recorded decision |

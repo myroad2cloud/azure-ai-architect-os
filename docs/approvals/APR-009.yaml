@@ -1,0 +1,19 @@
+id: APR-009
+type: technical-authorization
+decision: approved
+approver: Project owner (the user of this Claude Code session)
+date: 2026-12-01
+evidence: >-
+  Chat reply "do step 1" to the proposal to complete the demo work list, followed by the answers "Confirm (Recommended)"
+  and "1 October 2027 (Recommended)" to two questions that showed the new made-up values and the end-date choice.
+scope:
+  - Add eight network, security, testing and handover work items to the synthetic demo, with the hours, roles and
+    parallelism limits shown (240, 160, 240, 120, 80, 800, 240 and 200 hours).
+  - Keep one delivery director and one Azure architect committed for the whole programme, alongside the project manager.
+  - Reuse the existing made-up day rates.
+  - If the fuller plan cannot finish by 2027-07-02, use 2027-10-01 as the end date and add a made-up holiday on 2027-09-06.
+conditions:
+  - Synthetic demo only. Values are made up; not a benchmark, rate card, quotation or commercial approval.
+  - Task order (dependencies) and wording were chosen by Claude Code and were not individually reviewed.
+  - Values confirmed earlier by delegation (APR-007) are unchanged.
+  - Not authority to commit, push or publish.

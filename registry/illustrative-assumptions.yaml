@@ -1,20 +1,21 @@
 # ILLUSTRATIVE, MADE-UP VALUES FOR THE SYNTHETIC DEMO ONLY.
 # Not a rate card, benchmark, quotation or policy of any organisation.
-# Confirmed for the synthetic demo only, by delegation (APR-007). Not individually reviewed by the owner.
+# Confirmed for the synthetic demo only. Original values: by delegation (APR-007), not individually reviewed.
+# BM-010 to BM-017: shown to and confirmed by the owner (APR-009).
 id: ILL-001
 status: confirmed
-confirmed_by_approval: APR-007
+confirmed_by_approval: APR-009
 source: Invented by Claude Code on 2026-12-01 under APR-005. No external or historical data.
 confidence: none
 currency: USD
 
 calendar:
   mobilisation_date: 2027-01-04
-  target_end_date: 2027-07-02
+  target_end_date: 2027-10-01   # APR-009: the fuller plan did not fit by 2027-07-02
   working_weekdays: [mon, tue, wed, thu, fri]
   paid_hours_per_day: "8"
   productivity_factor: "0.80"   # covers meetings and other non-task time; excludes leave and holidays
-  public_holidays: [2027-01-18, 2027-02-15, 2027-04-02, 2027-05-31]
+  public_holidays: [2027-01-18, 2027-02-15, 2027-04-02, 2027-05-31, 2027-09-06]
   change_freezes:
     - {start: 2027-03-29, end: 2027-04-02, applies_to: production migration cutover}
 
@@ -59,9 +60,17 @@ benchmarks:
   - {id: BM-004, activity: Application migration and validation, unit: application, hours: "40", includes: configuration testing and cutover support, complexity_applies: true}
   - {id: BM-005, activity: Database assessment, unit: database, hours: "8", includes: compatibility and sizing review, complexity_applies: false}
   - {id: BM-006, activity: Database migration, unit: database, hours: "40", includes: rehearsal cutover reconciliation and rollback, complexity_applies: true}
-  - {id: BM-007, activity: Landing zone design and build, unit: package, hours: "800", includes: Terraform identity network policy monitoring and testing, complexity_applies: false}
+  - {id: BM-007, activity: Landing zone design and build, unit: package, hours: "800", includes: Terraform identity platform network baseline policy monitoring and platform testing, complexity_applies: false}
   - {id: BM-008, activity: High and low level design, unit: package, hours: "400", includes: workshops reviews and one revision, complexity_applies: false}
   - {id: BM-009, activity: Hypercare and operational handover, unit: package, hours: "600", includes: runbooks knowledge transfer and closure, complexity_applies: false}
+  - {id: BM-010, activity: Hybrid network design, unit: package, hours: "240", includes: connectivity name resolution routing and firewall design, complexity_applies: false}
+  - {id: BM-011, activity: Network build and connectivity checks, unit: package, hours: "160", includes: hybrid links firewall rules and pre-cutover checks, complexity_applies: false}
+  - {id: BM-012, activity: Security architecture and threat model, unit: package, hours: "240", includes: threat model and control mapping, complexity_applies: false}
+  - {id: BM-013, activity: Security checks before cutover, unit: package, hours: "120", includes: control verification and findings follow-up, complexity_applies: false}
+  - {id: BM-014, activity: Test strategy and plan, unit: package, hours: "80", includes: scope environments entry and exit criteria, complexity_applies: false}
+  - {id: BM-015, activity: Integration performance and acceptance testing, unit: package, hours: "800", includes: programme level testing beyond the per item cutover tests, complexity_applies: false}
+  - {id: BM-016, activity: Operational readiness and service transition, unit: package, hours: "240", includes: support model and service acceptance excluding hypercare, complexity_applies: false}
+  - {id: BM-017, activity: As-built documentation, unit: package, hours: "200", includes: design records excluding runbooks, complexity_applies: false}
 
 complexity:
   - {level: low,    factor: "0.8", demo_share: "0.50"}

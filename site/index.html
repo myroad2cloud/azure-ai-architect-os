@@ -35,17 +35,17 @@
     </p>
     <figure class="window">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>synthetic-demo / staffing plan</span></div>
-      <div class="scroll"><img src="staffing.svg" width="1004" height="672"
-        alt="Staffing chart: 49 positions across seven roles over 26 weeks, each with one unbroken bar."></div>
+      <div class="scroll"><img src="staffing.svg" width="1030" height="750"
+        alt="Staffing chart: 51 positions across 13 roles over 39 weeks, each with one unbroken bar."></div>
       <figcaption>Generated from the demo estimate. All quantities and rates are made up.</figcaption>
     </figure>
   </header>
 
   <main id="main">
     <ul class="stats" aria-label="Demo figures">
-      <li><strong>12,675</strong><span>hours of demo work</span></li>
-      <li><strong>49</strong><span>positions assigned</span></li>
-      <li><strong>26</strong><span>weeks</span></li>
+      <li><strong>14,755</strong><span>hours of demo work</span></li>
+      <li><strong>51</strong><span>positions assigned</span></li>
+      <li><strong>39</strong><span>weeks</span></li>
       <li><strong>0</strong><span>fractional or split assignments</span></li>
     </ul>
 
@@ -97,21 +97,23 @@
     <section id="demo">
       <p class="kicker">Demo result</p>
       <h2>It also says when a plan will not fit</h2>
-      <p>The same synthetic programme under five conditions, with a fixed six-month deadline.</p>
+      <p>The same synthetic programme with a nine-month deadline. Six months did not fit, and neither does a late
+        landing zone: the cheapest plan found leaves no spare time.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th scope="col">Scenario</th><th scope="col">Result</th><th scope="col">Cost with contingency (USD, made up)</th></tr></thead>
           <tbody>
-            <tr><td>Baseline</td><td><span class="tag done">plan found</span></td><td>1,002,507</td></tr>
-            <tr><td>Cost rates up 5%</td><td><span class="tag done">repriced</span></td><td>1,052,632</td></tr>
-            <tr><td>Productivity 70% instead of 80%</td><td><span class="tag bad">does not fit</span></td><td>none</td></tr>
-            <tr><td>Migration starts four weeks later</td><td><span class="tag bad">does not fit</span></td><td>none</td></tr>
-            <tr><td>Scope up 10%</td><td><span class="tag bad">does not fit</span></td><td>none</td></tr>
+            <tr><td>Baseline</td><td><span class="tag done">plan found</span></td><td>1,585,298</td></tr>
+            <tr><td>Cost rates up 5%</td><td><span class="tag done">repriced</span></td><td>1,664,563</td></tr>
+            <tr><td>Productivity 70% instead of 80%</td><td><span class="tag done">plan found</span></td><td>1,716,968</td></tr>
+            <tr><td>Landing zone ready four weeks late</td><td><span class="tag bad">does not fit</span></td><td>none</td></tr>
+            <tr><td>Scope up 10%</td><td><span class="tag done">plan found</span></td><td>1,638,912</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">The baseline is the best plan found within the time limit, about 10% above the solver's lower bound.
-        It is not proven optimal. The demo scope is deliberately incomplete.</p>
+      <p class="note">These are the best plans found within the time limit, not proven cheapest: searching three
+        times longer found one 1.5% cheaper. Do not read the differences as the cost of a change. The scope and
+        all values are made up.</p>
     </section>
 
     <section id="use">

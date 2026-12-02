@@ -4,6 +4,9 @@
 
 - Work breakdown, weekly CP-SAT scheduler, independent validator, costs, margins and scenarios (APR-007).
 - Excel workbook, recalculation, reconciliation and controlled import; schema 0.2.0.
+- Network, security, testing and handover work and two oversight positions; end date 2027-10-01 (APR-009).
+- Estimate file names include a hash of the input files, so changed inputs give a new estimate.
+- Finish-after rule for tasks that run alongside others, symmetry breaking between candidate positions, 300-second default solver limit, and a warning when a restricted scenario is cheaper than the baseline.
 - Overview graphic and redesigned website.
 
 - Added ortools, XlsxWriter and openpyxl (APR-005).

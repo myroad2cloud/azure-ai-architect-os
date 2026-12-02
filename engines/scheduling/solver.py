@@ -24,7 +24,7 @@ def diagnose(problem: SchedulingProblem) -> list[str]:
     earliest_finish: dict[str, int] = {}
     pending = list(problem.tasks)
     while pending:
-        task = next(t for t in pending if all(d in earliest_finish for d in t.depends_on))
+        task = next(t for t in pending if all(d in earliest_finish for d in (*t.depends_on, *t.finish_after)))
         pending.remove(task)
         start = max([task.earliest_week, *(earliest_finish[d] + 1 for d in task.depends_on)])
         people = sum(p.position.role == task.role for p in problem.positions)
@@ -43,7 +43,7 @@ def diagnose(problem: SchedulingProblem) -> list[str]:
                 f"{task.id} cannot finish by week {last + 1}: {remaining / 10:.1f} hours remain even at full "
                 f"parallelism, starting no earlier than week {start + 1}"
             )
-        earliest_finish[task.id] = max(week - 1, start)
+        earliest_finish[task.id] = max(week - 1, start, *(earliest_finish[f] for f in task.finish_after))
     return blockers
 
 
@@ -74,8 +74,11 @@ def solve(problem: SchedulingProblem, settings: SolverSettings | None = None) ->
     for w in weeks[1:]:
         model.add_implication(active_week[w], active_week[w - 1])
 
+    entry = [model.new_int_var(0, len(problem.weeks), f"entry_{p}") for p in range(len(problem.positions))]
     for p, item in enumerate(problem.positions):
         starts = [model.new_bool_var(f"start_{p}_{w}") for w in weeks]
+        # First committed week; the horizon for an unused position, so unused candidates sort last.
+        model.add(entry[p] == sum(w * starts[w] for w in weeks) + len(problem.weeks) * used[p].negated())
         for w in weeks:
             previous = x[p][w - 1] if w else 0
             model.add(starts[w] >= x[p][w] - previous)
@@ -103,11 +106,12 @@ def solve(problem: SchedulingProblem, settings: SolverSettings | None = None) ->
         for p in members:
             for w in weeks:
                 model.add_bool_or([x[p][w], common[w].negated(), used[p].negated()])
-        # Symmetry: interchangeable candidates are used in order.
+        # Symmetry: interchangeable candidates are used in order, and in order of mobilisation.
         for first, second in pairwise(members):
             a, b = problem.positions[first], problem.positions[second]
             if (a.available_from, a.available_to, a.retained) == (b.available_from, b.available_to, b.retained):
                 model.add_implication(used[second], used[first])
+                model.add(entry[first] <= entry[second])
 
     y: dict[tuple[int, int, int], cp_model.IntVar] = {}
     started, closed = {}, {}
@@ -141,6 +145,22 @@ def solve(problem: SchedulingProblem, settings: SolverSettings | None = None) ->
         model.add(sum(v for (_, tk, _), v in y.items() if tk == k) == task.units)
 
     index = {t.id: k for k, t in enumerate(problem.tasks)}
+    # Finish-after: if the successor has no work after week w, neither may its named tasks.
+    later: dict[tuple[int, int], cp_model.IntVar] = {}
+
+    def worked_after(owner: int, w: int):
+        if (owner, w) not in later:
+            flag = model.new_bool_var(f"later_{owner}_{w}")
+            terms = [v for (_, tk, ww), v in y.items() if tk == owner and ww > w]
+            model.add(sum(terms) >= 1).only_enforce_if(flag)
+            model.add(sum(terms) == 0).only_enforce_if(flag.negated())
+            later[owner, w] = flag
+        return later[owner, w]
+
+    for k, task in enumerate(problem.tasks):
+        for other in task.finish_after:
+            for w in weeks[:-1]:
+                model.add_implication(worked_after(index[other], w), worked_after(k, w))
     for k, task in enumerate(problem.tasks):
         for needed in task.depends_on:
             model.add(started[k, 0] == 0)

@@ -204,3 +204,33 @@ def test_validator_rejects_missing_row_and_excess_parallelism():
     plan = manual(p, {pid: ((1,), {("T1", 0): 400}) for pid in ("AR-01", "AR-02")})
     assert "PARALLELISM_LIMIT" in codes(p, plan)
     assert codes(p, replace(plan, positions=plan.positions[:1])) == {"ROWS_MISMATCH"}
+
+
+def test_finish_after_keeps_task_running_until_the_named_task_ends():
+    long = task("T1", role="builder", units=800, max_people=1, earliest_week=2)
+    short = task("T2", role="tester", units=400, finish_after=("T1",))
+    p = problem([long, short], [position("BU-01", role="builder"), position("TE-01", role="tester")], count=5)
+    schedule = solved(p)
+    weeks_of = {t: {w for r in schedule.positions for (name, w) in r.work if name == t} for t in ("T1", "T2")}
+    assert max(weeks_of["T2"]) >= max(weeks_of["T1"]) == 3
+    early = manual(p, {"BU-01": ((0, 0, 1, 1, 0), {("T1", 2): 400, ("T1", 3): 400}),
+                       "TE-01": ((1, 0, 0, 0, 0), {("T2", 0): 400})})
+    assert "FINISHES_TOO_EARLY" in codes(p, early)
+
+
+def test_finish_after_must_name_another_known_task():
+    from pydantic import ValidationError
+
+    from engines.estimation import WorkBreakdownSpec
+
+    def spec(finish_after):
+        item = {"id": "WBS-001", "phase": "p", "tower": "t", "project_code": "X", "description": "d", "role": "r",
+                "benchmark": "BM-001", "quantity": 1, "depends_on": [], "max_people": 1, "deliverable": "d",
+                "acceptance": "a", "weekly_limit_unit": None, "cutover": False, "finish_after": finish_after}
+        return WorkBreakdownSpec.model_validate({"engagement_id": "e", "retained_roles": [],
+                                                 "position_pool": {"r": 1}, "tasks": [item]})
+
+    assert spec([]).tasks[0].finish_after == ()
+    for bad in (["WBS-999"], ["WBS-001"]):
+        with pytest.raises(ValidationError, match="finish_after"):
+            spec(bad)

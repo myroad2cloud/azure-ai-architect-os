@@ -29,6 +29,8 @@ class TaskSpec(_Model):
     acceptance: str
     weekly_limit_unit: Literal["vm", "application", "database"] | None
     cutover: bool
+    # Runs alongside the named tasks but may not finish before them (for example programme testing).
+    finish_after: tuple[str, ...] = ()
 
 
 class Retained(_Model):
@@ -52,6 +54,9 @@ class WorkBreakdownSpec(_Model):
         for task_id, needs in pending.items():
             if needs - set(ids):
                 raise ValueError(f"{task_id} depends on unknown tasks")
+        for task in self.tasks:
+            if set(task.finish_after) - set(ids) or task.id in task.finish_after:
+                raise ValueError(f"{task.id} has an invalid finish_after reference")
         while pending:
             ready = [k for k, needs in pending.items() if needs <= done]
             if not ready:

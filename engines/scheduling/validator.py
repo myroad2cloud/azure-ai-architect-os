@@ -103,6 +103,9 @@ def validate_schedule(
             mine, theirs = task_weeks[task.id], task_weeks[needed]
             if mine and (not theirs or min(mine) <= max(theirs)):
                 fail("DEPENDENCY", f"{task.id} starts before {needed} is complete")
+        for other in task.finish_after:
+            if task_weeks[task.id] and task_weeks[other] and max(task_weeks[task.id]) < max(task_weeks[other]):
+                fail("FINISHES_TOO_EARLY", f"{task.id} finishes before {other}")
     for (task_id, week), units in weekly.items():
         task = tasks[task_id]
         if task.weekly_limit_units is not None and units > task.weekly_limit_units:

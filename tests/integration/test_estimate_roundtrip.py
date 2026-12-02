@@ -57,14 +57,15 @@ def edit(source: Path, target: Path, sheet: str, cell: str, value) -> Path:
 
 
 def test_workbook_and_artifact_record(workspace):
-    _, store, result = workspace
+    _, _, result = workspace
     book = load_workbook(result["workbook"])
     assert book.sheetnames == ["ReadMe", "Summary", "Inputs", "WBS", "Loading", "Weekly", "Pricing", "Scenarios",
                                "Validation", "Meta"]
     assert book["Loading"]["D5"].value.startswith("=IF(COUNT(") and "_xlfn.XMATCH" in book["Loading"]["D5"].value
     assert book["Pricing"]["B2"].value.startswith("=SUM(")
     assert all(sheet.sheet_state == "visible" for sheet in book.worksheets)
-    artifact = json.loads(store.resolve("outputs/internal/estimate-v0002.artifact.json").read_text(encoding="utf-8"))
+    record = result["workbook"].with_suffix(".artifact.json")
+    artifact = json.loads(record.read_text(encoding="utf-8"))
     assert (artifact["audience"], artifact["canonical_version"]) == ("internal", 2)
 
 
@@ -153,3 +154,14 @@ def test_changed_assumptions_make_estimate_stale(workspace):
     path.write_text(path.read_text(encoding="utf-8") + "\n# changed\n", encoding="utf-8")
     with pytest.raises(pipeline.PipelineError, match="stale"):
         pipeline.load_estimate(repo, store)
+
+
+def test_changed_inputs_give_a_second_estimate_without_overwriting(workspace):
+    repo, store, first = workspace
+    before = first["workbook"].read_bytes()
+    path = repo / pipeline.ASSUMPTIONS
+    path.write_text(path.read_text(encoding="utf-8") + "\n# changed\n", encoding="utf-8")
+    second = pipeline.estimate(repo, store, SETTINGS, scenarios=False)
+    assert second["workbook"] != first["workbook"]
+    assert first["workbook"].read_bytes() == before
+    assert pipeline.load_estimate(repo, store).inputs_sha256 == second["data"].inputs_sha256

@@ -46,6 +46,11 @@ def load_inputs(repo: Path, engagement_id: str):
     return assumptions, spec, digest.hexdigest()
 
 
+def estimate_stem(version: int, inputs_hash: str) -> str:
+    """One name per canonical version and input files, so changed inputs never overwrite an estimate."""
+    return f"estimate-v{version:04d}-{inputs_hash[:8]}"
+
+
 def prepare(store: EngagementStore, assumptions: Assumptions) -> int:
     """Copy the confirmed illustrative commercial values into a new canonical version."""
     current = store.load_current()
@@ -120,17 +125,22 @@ def run_scenarios(assumptions, spec, commercial, baseline_problem, baseline, sum
     work = build_work_breakdown(spec, assumptions)
     landing_zone = next(t.spec.id for t in work.tasks if t.spec.phase == "landing-zone")
     ready = max(w for p in baseline.positions for (task, w) in p.work if task == landing_zone)
-    migrations = {t.spec.id: ready + 1 + 4 for t in work.tasks if t.spec.cutover}
+    waiting = {t.spec.id: ready + 1 + 4 for t in work.tasks if landing_zone in t.spec.depends_on}
     variants = [
         ("productivity-reduction", work, {"productivity": Decimal("0.70")}, "productivity factor 0.70"),
-        ("delay", work, {"earliest_weeks": migrations}, "migration cannot start until four weeks later"),
+        ("delay", work, {"earliest_weeks": waiting}, "landing zone ready four weeks late"),
         ("scope-increase", build_work_breakdown(spec, assumptions, Decimal("1.10")), {}, "quantities +10%"),
     ]
     for name, variant, options, note in variants:
         problem = build_problem(variant, assumptions, rates, **options)
         schedule, _ = checked_solve(problem, settings)
         if schedule.solved:
-            rows.append(scenario_row(name, schedule, price(problem, schedule, commercial), note))
+            priced = price(problem, schedule, commercial)
+            # Only adds restrictions to the baseline, so a cheaper plan proves the baseline was not the cheapest.
+            if name == "delay" and priced.total_cost < summary.total_cost:
+                note += (f". WARNING: {summary.total_cost - priced.total_cost} cheaper than the baseline, which is "
+                         "therefore not the cheapest plan; scenario differences are unreliable")
+            rows.append(scenario_row(name, schedule, priced, note))
         else:
             rows.append(scenario_row(name, schedule, note=f"{note}. " + "; ".join(schedule.blockers[:3])))
     return rows
@@ -142,10 +152,11 @@ def estimate(repo: Path, store: EngagementStore, settings: SolverSettings, scena
     if snapshot.commercial is None:
         raise PipelineError("no commercial inputs; run `prepare` first")
     version = snapshot.version
-    record_path = store.resolve(f"{OUTPUT}/estimate-v{version:04d}.json")
-    book_path = store.resolve(f"{OUTPUT}/estimate-v{version:04d}.xlsx")
+    stem = estimate_stem(version, inputs_hash)
+    record_path = store.resolve(f"{OUTPUT}/{stem}.json")
+    book_path = store.resolve(f"{OUTPUT}/{stem}.xlsx")
     if record_path.exists() or book_path.exists():
-        raise PipelineError(f"an estimate for version {version} already exists; it is not overwritten")
+        raise PipelineError(f"an estimate for version {version} with these inputs already exists; not overwritten")
 
     work = build_work_breakdown(spec, assumptions)
     rates = {r.role: Decimal(r.cost) for r in snapshot.commercial.rates}
@@ -176,15 +187,16 @@ def estimate(repo: Path, store: EngagementStore, settings: SolverSettings, scena
         "unverified": unknowns,
     }
     write_atomic(record_path, canonical_bytes(record), overwrite=False)
+    artifact_number = len(list(book_path.parent.glob("*.artifact.json"))) + 1
     artifact = Artifact(
-        id=f"ART-{version:03d}", engagement_id=store.engagement_id,
+        id=f"ART-{artifact_number:03d}", engagement_id=store.engagement_id,
         path=f"{OUTPUT}/{book_path.name}", audience="internal", canonical_version=version,
         content_sha256=content_hash, artifact_sha256=sha256_bytes(book_path.read_bytes()),
         tool_version=f"engines 0.2.0; {schedule.report['solver']}", classification=Classification.INTERNAL,
         created_at=datetime.now(UTC),
     )
     # Kept beside the workbook: generated files travel, and are ignored by Git, together.
-    manifest_path = store.resolve(f"{OUTPUT}/estimate-v{version:04d}.artifact.json")
+    manifest_path = store.resolve(f"{OUTPUT}/{stem}.artifact.json")
     write_atomic(manifest_path, canonical_bytes(artifact.model_dump(mode="json")), overwrite=False)
     return {"data": data, "workbook": book_path, "unverified": unknowns}
 
@@ -193,8 +205,10 @@ def load_estimate(repo: Path, store: EngagementStore) -> WorkbookData:
     """Rebuild the current estimate from its record. Fails if anything it depends on changed."""
     assumptions, spec, inputs_hash = load_inputs(repo, store.engagement_id)
     snapshot = store.load_current()
-    path = store.resolve(f"{OUTPUT}/estimate-v{snapshot.version:04d}.json")
+    path = store.resolve(f"{OUTPUT}/{estimate_stem(snapshot.version, inputs_hash)}.json")
     if not path.exists():
+        if any(path.parent.glob(f"estimate-v{snapshot.version:04d}-*.json")):
+            raise PipelineError("the estimate is stale: input files changed; run `estimate`")
         raise PipelineError(f"no estimate for current version {snapshot.version}; run `estimate`")
     record = parse_strict(path.read_bytes())
     current = store.manifest().current.sha256
@@ -235,7 +249,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("command", choices=("prepare", "estimate", "import", "verify"))
     parser.add_argument("engagement")
     parser.add_argument("file", nargs="?", type=Path)
-    parser.add_argument("--time-limit", type=float, default=120.0, help="solver limit per stage")
+    parser.add_argument("--time-limit", type=float, default=300.0, help="solver limit per stage")
     parser.add_argument("--no-scenarios", action="store_true")
     args = parser.parse_args(argv)
     try:
@@ -252,6 +266,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"schedule: {data.schedule.status}, cost gap {stage['gap']:.1%}")
             for row in data.scenarios:
                 print(f"  {row['scenario']:24} {row['status']:28} total cost {row.get('total_cost', '-')}")
+                if "WARNING" in row["note"]:
+                    print("    " + row["note"][row["note"].index("WARNING"):])
             print(f"not verified: {len(result['unverified'])} availability checks (no named people)")
             print(f"workbook: {result['workbook']}")
         else:

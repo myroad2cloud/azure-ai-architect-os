@@ -99,7 +99,7 @@ def build_workbook(data: WorkbookData, path: Path) -> None:
     # WBS
     sheet = sheets["WBS"]
     header(sheet, 0, ["WBS", "Project code", "Tower", "Phase", "Description", "Role", "Quantity", "Hours per unit",
-                      "Productive hours", "Depends on", "Max people", "Deliverable", "Acceptance"])
+                      "Productive hours", "Depends on", "Max people", "Deliverable", "Acceptance", "Finishes after"])
     for row, task in enumerate(data.work.tasks, start=1):
         s = task.spec
         per_unit = task.hours / s.quantity if s.quantity else Decimal(0)
@@ -107,7 +107,8 @@ def build_workbook(data: WorkbookData, path: Path) -> None:
         sheet.write_number(row, 6, s.quantity)
         sheet.write_number(row, 7, float(per_unit))
         sheet.write_formula(row, 8, f"=G{row + 1}*H{row + 1}", styles["number"])
-        sheet.write_row(row, 9, [", ".join(s.depends_on), s.max_people, s.deliverable, s.acceptance])
+        sheet.write_row(row, 9, [", ".join(s.depends_on), s.max_people, s.deliverable, s.acceptance,
+                                ", ".join(s.finish_after)])
     total_row = len(data.work.tasks) + 1
     sheet.write(total_row, 7, "Total")
     sheet.write_formula(total_row, 8, f"=SUM(I2:I{total_row})", styles["number"])
@@ -115,8 +116,9 @@ def build_workbook(data: WorkbookData, path: Path) -> None:
     sheet.set_column(4, 5, 34)
     sheet.set_column(6, 10, 14)
     sheet.set_column(11, 12, 36)
+    sheet.set_column(13, 13, 24)
     sheet.freeze_panes(1, 1)
-    sheet.autofilter(0, 0, total_row - 1, 12)
+    sheet.autofilter(0, 0, total_row - 1, 13)
 
     # Loading: fixed columns, then one column per week.
     sheet = sheets["Loading"]

@@ -67,6 +67,7 @@ def build_problem(
             else int((t.weekly_limit_hours * UNITS_PER_HOUR).to_integral_value(rounding=ROUND_FLOOR)),
             cutover=t.spec.cutover,
             earliest_week=(earliest_weeks or {}).get(t.spec.id, 0),
+            finish_after=t.spec.finish_after,
         )
         for t in work.tasks
     )

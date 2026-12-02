@@ -33,6 +33,7 @@ class PlanTask:
     cutover: bool
     earliest_week: int = 0
     latest_week: int | None = None  # None means the horizon
+    finish_after: tuple[str, ...] = ()  # last worked week is not before that of these tasks
 
 
 @dataclass(frozen=True)

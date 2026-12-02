@@ -4,7 +4,10 @@
 - Command and read permission rules are not behaviour-tested.
 - The Playwright MCP is allowed in this project and is a route for network access (APR-003).
 - No workflows, subagents, RFP processing, approval workflow or document generation.
-- The demo work breakdown is incomplete: no separate network, security, test, FinOps, architecture oversight or transition tasks. Its totals are not a realistic estimate.
+- The demo work breakdown is made up and not validated. It has no FinOps, migration architect or separate Windows and Linux work. Its totals are not a realistic estimate.
+- Dependencies are finish-to-start, plus a finish-after rule. There is no start-to-start rule or lag.
+- Full-time oversight positions have no assigned tasks, so their hours show as unused.
+- Plans can be above the cheapest: on the demo, 900 seconds of search gave a plan 1.5% cheaper than 300 seconds, and the solver's lower bound is far below any plan found. The cost-optimised baseline uses all available slack, so a four-week delay does not fit. Do not read scenario differences as the cost of a change.
 - Scheduling is weekly. Plans are normally feasible but not proven optimal. Results can differ on a slower machine.
 - Objectives cover committed cost and peak only, not delivery risk, throughput or task switching. Leave is not scheduled. No named people, so availability across engagements is unverified.
 - Scenarios omit cost-optimised, accelerated, throughput and currency cases.
