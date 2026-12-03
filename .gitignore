@@ -21,3 +21,6 @@ MASTER_BUILD_PROMPT*.md
 engagements/*
 !engagements/synthetic-demo/
 engagements/*/outputs/
+
+# Owner-supplied reference examples: may contain real customer material. Never commit.
+Reference examples/

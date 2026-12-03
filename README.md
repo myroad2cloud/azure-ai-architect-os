@@ -1,6 +1,6 @@
 # Azure AI Architect OS
 
-Release 0.1 foundation and the core of 0.2. **Not production ready. Synthetic data only.**
+Release 0.1 foundation, the 0.2 estimation core and the 0.3 Azure Pre-Sales Workbench. Built and self-tested by the builder; 0.2 and 0.3 await owner review. **Not production ready. Synthetic data only.**
 
 ![The problem this solves and how to use it](docs/assets/system-overview.svg)
 
@@ -15,6 +15,9 @@ Website: https://myroad2cloud.github.io/azure-ai-architect-os/
 - A staffing validator for the hard constraints (`engines/staffing/`).
 - Weekly whole-person scheduling with an independent validator, costs, margins and scenarios.
 - An internal Excel workbook with live formulas, reconciliation and controlled import.
+- A solution deck for the demo: `python -m engines.pipeline deck synthetic-demo`.
+- A resource loading (RL) workbook in the supplied template layout: `python -m engines.pipeline rl synthetic-demo`.
+- A local workbench: `python -m engines.workbench serve` (chat and file intake, design, estimate, read-only Microsoft Learn claim review, draft bid pack, reviewer checklist and unsigned approval request). Review is not approval: approvals are records a person writes by hand.
 
 ## Run the demo
 
@@ -26,7 +29,7 @@ Takes several minutes. Recalculation and import: [specification 08](specificatio
 
 ## What does not exist yet
 
-No workflow commands, subagents, RFP processing, approval workflow, PowerPoint or documents. See [docs/backlog.md](docs/backlog.md) and [docs/limitations.md](docs/limitations.md).
+No workflow commands or subagents, no model extraction or OCR (extraction uses fixed rules), no in-app approval workflow, no multi-user or hosted use, no live price ingestion. Bid-pack files are drafts and were not opened in Word, Excel or PowerPoint. See [docs/backlog.md](docs/backlog.md) and [docs/limitations.md](docs/limitations.md).
 
 ## Set up (Windows, PowerShell 7)
 
