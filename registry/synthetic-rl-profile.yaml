@@ -1,0 +1,56 @@
+# SYNTHETIC presentation labels for the resource loading (RL) workbook (APR-011).
+# Made up by Claude Code; accepted by the owner as shown in the RL review (APR-012). They never change effort, schedule or cost.
+# Levels follow the supplied template: SM, M, SA, A. Onsite or offshore comes from the day-rate table.
+status: confirmed
+confirmed_by_approval: APR-012
+source: Invented by Claude Code on 2026-12-02 under APR-011. Layout follows the generic RL template.
+service_lines: [CLD, PMO]
+governance_label: Programme management and oversight (retained roles)
+
+roles:
+  delivery-director:        {label: Delivery Director,                service_line: PMO, level: SM}
+  project-manager:          {label: Project / Programme Manager,      service_line: PMO, level: M}
+  azure-architect:          {label: Azure Solution Architect,         service_line: CLD, level: M}
+  network-architect:        {label: Network Architect,                service_line: CLD, level: M}
+  security-architect:       {label: Security Architect,               service_line: CLD, level: M}
+  terraform-engineer:       {label: Azure IaC Engineer,               service_line: CLD, level: SA}
+  infrastructure-engineer:  {label: Azure Platform Engineer,          service_line: CLD, level: A}
+  application-engineer:     {label: Application Migration Engineer,   service_line: CLD, level: SA}
+  database-engineer:        {label: Database Migration Engineer,      service_line: CLD, level: SA}
+  migration-engineer:       {label: VM Migration Engineer,            service_line: CLD, level: A}
+  test-engineer:            {label: Test Engineer,                    service_line: CLD, level: A}
+  transition-manager:       {label: Transition Manager,               service_line: PMO, level: M}
+  technical-writer:         {label: Technical Writer,                 service_line: CLD, level: A}
+
+# Display order and Gantt colours (the template uses these soft tones).
+phases:
+  - {id: governance,         name: Project governance,            colour: "#FFE699"}
+  - {id: discovery,          name: Discovery & Assessment,        colour: "#D9D9D9"}
+  - {id: design,             name: Design and Planning,           colour: "#FCE4D6"}
+  - {id: landing-zone,       name: Landing Zone Build,            colour: "#92CDDC"}
+  - {id: network-build,      name: Network Build,                 colour: "#B7DEE8"}
+  - {id: security-readiness, name: Security Readiness,            colour: "#C4D79B"}
+  - {id: migration,          name: Rollout and Cutover,           colour: "#BDD7EE"}
+  - {id: testing,            name: Testing,                       colour: "#E4DFEC"}
+  - {id: transition,         name: Transition and Handover,       colour: "#BFBFBF"}
+  - {id: hypercare,          name: Hypercare,                     colour: "#2E75B6", light_text: true}
+
+# Short Gantt labels, by work breakdown ID.
+labels:
+  WBS-001: VM assessment
+  WBS-002: App assessment
+  WBS-003: DB assessment
+  WBS-004: HLD / LLD
+  WBS-005: Landing zone
+  WBS-006: VM rehost
+  WBS-007: App migration
+  WBS-008: DB migration
+  WBS-009: Hypercare
+  WBS-010: Network design
+  WBS-011: Network build
+  WBS-012: Threat model
+  WBS-013: Security checks
+  WBS-014: Test plan
+  WBS-015: Integration testing
+  WBS-016: Ops readiness
+  WBS-017: As-built docs

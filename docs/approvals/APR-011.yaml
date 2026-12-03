@@ -1,0 +1,16 @@
+id: APR-011
+type: technical-authorization
+decision: approved
+approver: Project owner (the user of this Claude Code session)
+date: 2026-12-02
+evidence: >-
+  Chat reply "approve RL then deck" to the proposal to build a resource loading (RL) workbook in the supplied
+  template format first, as an addition to release 0.2, and a solution deck second as release 0.4.
+scope:
+  - Build the RL workbook for the synthetic demo from the template structure, using made-up proposed role labels,
+    service lines and levels (A, SA, M, SM) that do not affect effort or cost.
+  - Install a PowerPoint library (python-pptx) and build the solution deck only after the RL is reviewed.
+conditions:
+  - Reference examples in "Reference examples/" stay local and are never committed. No customer content is copied.
+  - Synthetic data only. Not a commercial, release or production-readiness approval.
+  - Stop at the RL review checkpoint before the deck is started. Not authority to commit, push or publish.
