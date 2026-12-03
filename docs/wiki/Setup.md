@@ -22,13 +22,22 @@ The install downloads packages from PyPI. The last command runs lint, tests, wor
 | A schema is reported out of date | Run `.venv\Scripts\python.exe -m engines.validation --export-schemas` and review the change |
 | The dependency audit cannot connect | Use `-Offline`; the run is then reported as incomplete |
 
+## Try the workbench
+
+```powershell
+.venv\Scripts\python.exe -m engines.workbench demo
+.venv\Scripts\python.exe -m engines.workbench serve
+```
+
+Then open `http://127.0.0.1:8780/`. It runs only on your machine, with made-up data. Estimating inside it runs the same scheduler, so it takes minutes.
+
 ## Run the demo estimate
 
 ```powershell
 .venv\Scripts\python.exe -m engines.pipeline estimate synthetic-demo
 ```
 
-It takes about 30 minutes with all scenarios and writes an internal workbook to `engagements/synthetic-demo/outputs/internal/`. To calculate and check it with Microsoft Excel:
+It can take about 30 minutes with all scenarios and writes an internal workbook to `engagements/synthetic-demo/outputs/internal/`. To calculate and check it with Microsoft Excel:
 
 ```powershell
 $o = 'engagements/synthetic-demo/outputs/internal'
