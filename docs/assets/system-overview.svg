@@ -83,7 +83,7 @@
 <text x="66" y="922" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
 <text x="100" y="913" font-size="17" fill="#1c2230" text-anchor="start" font-weight="700">Review</text>
 <text x="100" y="936" font-size="14" fill="#4d566b" text-anchor="start">Open the internal workbook. Check staffing, cost, margin and warnings.</text>
-<text x="100" y="959" font-size="14" fill="#0b5f66" text-anchor="start" font-family="Consolas, monospace">engagements\synthetic-demo\outputs\internal\estimate-v0002.xlsx</text>
+<text x="100" y="959" font-size="14" fill="#0b5f66" text-anchor="start" font-family="Consolas, monospace">engagements\synthetic-demo\outputs\internal\estimate-v0002-&lt;hash&gt;.xlsx</text>
 <rect x="30" y="978" width="1140" height="84" rx="10" fill="#ffffff" stroke="#d9d6cc"/>
 <circle cx="66" cy="1010" r="17" fill="#0b5f66"/>
 <text x="66" y="1016" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">5</text>
@@ -92,6 +92,6 @@
 <text x="100" y="1053" font-size="14" fill="#0b5f66" text-anchor="start" font-family="Consolas, monospace">.venv\Scripts\python.exe -m engines.pipeline import synthetic-demo &lt;edited.xlsx&gt;</text>
 <rect x="30" y="1082" width="1140" height="74" rx="10" fill="#ffffff" stroke="#4d566b" stroke-dasharray="7 5"/>
 <text x="50" y="1112" font-size="16" fill="#1c2230" text-anchor="start" font-weight="700">Not built yet</text>
-<text x="50" y="1138" font-size="15" fill="#4d566b" text-anchor="start">Chat commands, reading RFPs, approval workflow, presentations, Word and PDF documents, Azure consumption pricing.</text>
+<text x="50" y="1138" font-size="15" fill="#4d566b" text-anchor="start">Model extraction, OCR, live price ingestion, in-app approval workflow, multi-user use, Azure consumption pricing.</text>
 <text x="30" y="1184" font-size="14" fill="#4d566b" text-anchor="start">People approve; the system does not. Results are made-up demonstrations, not quotations.</text>
 </svg>

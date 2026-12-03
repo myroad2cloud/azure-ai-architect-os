@@ -150,6 +150,10 @@ code { font-family: ui-monospace, Consolas, monospace; }
 .tag { display: inline-block; padding: 0.1rem 0.7rem; border-radius: 999px; font-size: 0.85rem; white-space: nowrap; }
 .tag.done { background: var(--good-bg); color: var(--good); }
 .tag.bad { background: var(--bad-bg); color: var(--bad); }
+.tag.warn { background: #4a3a12; color: #ffe2a3; }
+.tag.info { background: #1c2c5a; color: #c9d8ff; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.table-wrap:focus-visible, .scroll:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
 
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 1rem; }
 table { width: 100%; border-collapse: collapse; background: var(--surface); }
