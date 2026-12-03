@@ -11,6 +11,8 @@ EXCLUDE = (
     r"(^|[\\/])(\.venv|\.git|__pycache__|\.pytest_cache|\.ruff_cache)([\\/]|$)"
     r"|\.secrets\.baseline$|requirements\.lock$"
     r"|(^|[\\/])engagements[\\/][^\\/]+[\\/]outputs[\\/]"  # generated, ignored by Git
+    # Local workbench engagements are ignored by Git and never committed; only the tracked synthetic demo is scanned.
+    r"|(^|[\\/])engagements[\\/](?!synthetic-demo[\\/])"
 )
 
 

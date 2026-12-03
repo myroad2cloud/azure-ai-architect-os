@@ -1,0 +1,19 @@
+id: APR-013
+type: technical-authorization
+decision: approved
+approver: Project owner (the user of this Claude Code session)
+date: 2026-12-03
+evidence: >-
+  Chat answers to four questions after the baseline map (docs/workbench/baseline-map.md): "Approve 0.3 Workbench,
+  slices 1-2", "pypdf + python-docx only", "Also connect Learn MCP to Claude Code", "One new hook for two checks".
+scope:
+  - Start release 0.3 Workbench, slices 1 (intake) and 2 (design and estimate), then stop at the checkpoint for owner review.
+  - Add python-docx 1.2.0 and pypdf 7.2.0 (already reviewed as planned in registry/approved-versions.yaml), hash-locked.
+  - Add the Microsoft Learn MCP server (https://learn.microsoft.com/api/mcp) to Claude Code, read-only, for development
+    research, and build a read-only adapter that sends sanitised public product queries only.
+  - Extend the Claude Code hooks in .claude/settings.json with one hook for two checks: schema drift and internal fields
+    in the public demo. The same checks also run in the application and in scripts/validate.ps1.
+conditions:
+  - Synthetic data only (APR-001). No customer documents are used until isolation controls are built and approved.
+  - Slices 3 to 5 (Learn research and claim review, bid pack, acceptance) wait for a separate approval at the slice 2 checkpoint.
+  - Not authority to commit, push, publish or release. No new package beyond the two named.

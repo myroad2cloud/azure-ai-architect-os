@@ -1,0 +1,76 @@
+# SYNTHETIC work breakdown for the demo (APR-007, APR-009). Quantities follow the invented RFP excerpt.
+# Not a validated delivery scope: see docs/limitations.md.
+engagement_id: pack-template
+retained_roles:
+  # Committed from week 1 until the last week in which anyone is committed.
+  - {role: project-manager, count: 1}
+  - {role: delivery-director, count: 1}
+  - {role: azure-architect, count: 1}
+position_pool:
+  # Maximum candidate positions per role. Unused candidates stay unassigned.
+  project-manager: 1
+  azure-architect: 6
+  terraform-engineer: 8
+  infrastructure-engineer: 10
+  application-engineer: 16
+  database-engineer: 8
+  migration-engineer: 8
+  delivery-director: 1
+  network-architect: 2
+  security-architect: 2
+  test-engineer: 4
+  transition-manager: 1
+  technical-writer: 2
+tasks:
+  - {id: WBS-001, phase: discovery, tower: infrastructure, project_code: SYN-100, description: VM discovery and assessment,
+     role: infrastructure-engineer, benchmark: BM-001, quantity: 500, depends_on: [], max_people: 4,
+     deliverable: VM assessment, acceptance: Every in-scope VM has a disposition, weekly_limit_unit: null, cutover: false}
+  - {id: WBS-002, phase: discovery, tower: application, project_code: SYN-100, description: Application assessment,
+     role: application-engineer, benchmark: BM-003, quantity: 100, depends_on: [], max_people: 8,
+     deliverable: Application assessment, acceptance: Every application has a disposition, weekly_limit_unit: null, cutover: false}
+  - {id: WBS-003, phase: discovery, tower: database, project_code: SYN-100, description: Database assessment,
+     role: database-engineer, benchmark: BM-005, quantity: 50, depends_on: [], max_people: 4,
+     deliverable: Database assessment, acceptance: Every database has a target and method, weekly_limit_unit: null, cutover: false}
+  - {id: WBS-004, phase: design, tower: cloud-architecture, project_code: SYN-200, description: High and low level design,
+     role: azure-architect, benchmark: BM-008, quantity: 1, depends_on: [], max_people: 4,
+     deliverable: HLD and LLD, acceptance: Design reviewed and approved, weekly_limit_unit: null, cutover: false}
+  - {id: WBS-005, phase: landing-zone, tower: devops, project_code: SYN-200, description: Landing zone design and build,
+     role: terraform-engineer, benchmark: BM-007, quantity: 1, depends_on: [WBS-004], max_people: 6,
+     deliverable: Landing zone, acceptance: Readiness checks pass, weekly_limit_unit: null, cutover: false}
+  - {id: WBS-006, phase: migration, tower: migration, project_code: SYN-300, description: VM rehost migration,
+     role: migration-engineer, benchmark: BM-002, quantity: 500, depends_on: [WBS-001, WBS-005, WBS-011, WBS-013], max_people: 8,
+     deliverable: Migrated VMs, acceptance: Cutover evidence for each VM, weekly_limit_unit: vm, cutover: true}
+  - {id: WBS-007, phase: migration, tower: application, project_code: SYN-300, description: Application migration and validation,
+     role: application-engineer, benchmark: BM-004, quantity: 100, depends_on: [WBS-002, WBS-005, WBS-011, WBS-013], max_people: 12,
+     deliverable: Migrated applications, acceptance: Application tests signed off, weekly_limit_unit: application, cutover: true}
+  - {id: WBS-008, phase: migration, tower: database, project_code: SYN-300, description: Database migration,
+     role: database-engineer, benchmark: BM-006, quantity: 50, depends_on: [WBS-003, WBS-005, WBS-011, WBS-013], max_people: 6,
+     deliverable: Migrated databases, acceptance: Reconciliation passes, weekly_limit_unit: database, cutover: true}
+  - {id: WBS-009, phase: hypercare, tower: infrastructure, project_code: SYN-400, description: Hypercare and operational handover,
+     role: infrastructure-engineer, benchmark: BM-009, quantity: 1, depends_on: [WBS-006, WBS-007, WBS-008, WBS-015, WBS-016, WBS-017], max_people: 8,
+     deliverable: Handover pack, acceptance: Operations accept the handover, weekly_limit_unit: null, cutover: false}
+  - {id: WBS-010, phase: design, tower: network, project_code: SYN-200, description: Hybrid network design,
+     role: network-architect, benchmark: BM-010, quantity: 1, depends_on: [], max_people: 2,
+     deliverable: Network design, acceptance: Design reviewed and approved, weekly_limit_unit: null, cutover: false}
+  - {id: WBS-011, phase: network-build, tower: network, project_code: SYN-200, description: Network build and connectivity checks,
+     role: network-architect, benchmark: BM-011, quantity: 1, depends_on: [WBS-005, WBS-010], max_people: 2,
+     deliverable: Connected network, acceptance: Connectivity tests pass, weekly_limit_unit: null, cutover: false}
+  - {id: WBS-012, phase: design, tower: security, project_code: SYN-200, description: Security architecture and threat model,
+     role: security-architect, benchmark: BM-012, quantity: 1, depends_on: [], max_people: 2,
+     deliverable: Threat model and controls, acceptance: Security design approved, weekly_limit_unit: null, cutover: false}
+  - {id: WBS-013, phase: security-readiness, tower: security, project_code: SYN-200, description: Security checks before cutover,
+     role: security-architect, benchmark: BM-013, quantity: 1, depends_on: [WBS-005, WBS-012], max_people: 2,
+     deliverable: Security check record, acceptance: No open blocking findings, weekly_limit_unit: null, cutover: false}
+  - {id: WBS-014, phase: design, tower: testing, project_code: SYN-200, description: Test strategy and plan,
+     role: test-engineer, benchmark: BM-014, quantity: 1, depends_on: [], max_people: 2,
+     deliverable: Test plan, acceptance: Plan approved, weekly_limit_unit: null, cutover: false}
+  - {id: WBS-015, phase: testing, tower: testing, project_code: SYN-300, description: Integration performance and acceptance testing,
+     role: test-engineer, benchmark: BM-015, quantity: 1, depends_on: [WBS-005, WBS-014], max_people: 4,
+     deliverable: Test results, acceptance: Exit criteria met, weekly_limit_unit: null, cutover: false,
+     finish_after: [WBS-006, WBS-007, WBS-008]}
+  - {id: WBS-016, phase: transition, tower: transition, project_code: SYN-400, description: Operational readiness and service transition,
+     role: transition-manager, benchmark: BM-016, quantity: 1, depends_on: [WBS-004], max_people: 1,
+     deliverable: Support model, acceptance: Operations accept the service, weekly_limit_unit: null, cutover: false}
+  - {id: WBS-017, phase: transition, tower: documentation, project_code: SYN-400, description: As-built documentation,
+     role: technical-writer, benchmark: BM-017, quantity: 1, depends_on: [WBS-005, WBS-011], max_people: 2,
+     deliverable: As-built records, acceptance: Records match the built platform, weekly_limit_unit: null, cutover: false}

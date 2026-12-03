@@ -47,5 +47,23 @@
       "Bash(claude mcp *)",
       "PowerShell(claude mcp *)"
     ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": ".venv\\Scripts\\python.exe scripts/hooks/deck_guard.py post", "timeout": 60 },
+          { "type": "command", "command": ".venv\\Scripts\\python.exe scripts/hooks/workbench_guard.py", "timeout": 60 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": ".venv\\Scripts\\python.exe scripts/hooks/deck_guard.py stop", "timeout": 30 }
+        ]
+      }
+    ]
   }
 }
