@@ -72,11 +72,13 @@ def read_inputs(edited: Path, base: WorkbookData) -> CommercialInputs:
     rates = []
     for offset, rate in enumerate(base.commercial.rates):
         row = first_rate + offset
-        rates.append(RoleRate(
-            role=rate.role,
-            cost=_decimal(actual.get(("Inputs", f"B{row}")), 2, f"{rate.role} cost"),
-            bill=_decimal(actual.get(("Inputs", f"C{row}")), 2, f"{rate.role} bill"),
-        ))
+        rates.append(
+            RoleRate(
+                role=rate.role,
+                cost=_decimal(actual.get(("Inputs", f"B{row}")), 2, f"{rate.role} cost"),
+                bill=_decimal(actual.get(("Inputs", f"C{row}")), 2, f"{rate.role} bill"),
+            )
+        )
     try:
         return CommercialInputs(
             currency=base.commercial.currency,

@@ -77,8 +77,19 @@ def summarise(
         assigned = Decimal(sum(row.work.values())) / UNITS_PER_HOUR
         cost = money(cost_rates[role] * days)
         line = PositionCost(
-            row.position_id, role, span[0], span[1], days, days * problem.paid_hours_per_day, productive, assigned,
-            productive - assigned, utilisation(assigned, productive), cost_rates[role], bill_rates[role], cost,
+            row.position_id,
+            role,
+            span[0],
+            span[1],
+            days,
+            days * problem.paid_hours_per_day,
+            productive,
+            assigned,
+            productive - assigned,
+            utilisation(assigned, productive),
+            cost_rates[role],
+            bill_rates[role],
+            cost,
             money(bill_rates[role] * days),
         )
         if productive:

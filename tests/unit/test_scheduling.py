@@ -54,10 +54,15 @@ def codes(p, schedule, **kwargs):
 
 def manual(p, rows):
     """rows: position id -> (week flags, {(task, week): units})"""
-    return Schedule("optimal", tuple(
-        ScheduledPosition(item.position.position_id, *rows.get(item.position.position_id,
-                                                               ((0,) * len(p.weeks), {})))
-        for item in p.positions))
+    return Schedule(
+        "optimal",
+        tuple(
+            ScheduledPosition(
+                item.position.position_id, *rows.get(item.position.position_id, ((0,) * len(p.weeks), {}))
+            )
+            for item in p.positions
+        ),
+    )
 
 
 def test_same_specialist_retained_across_gap_with_idle_time():  # scenario 9
@@ -102,8 +107,11 @@ def test_migration_before_landing_zone_rejected():  # scenario 12
 
 
 def test_availability_respected_and_checked():  # scenario 13
-    p = problem([task()], [position("AR-01", available_from=0, available_to=0, rate=1_00),
-                           position("AR-02", available_from=2)], count=4)
+    p = problem(
+        [task()],
+        [position("AR-01", available_from=0, available_to=0, rate=1_00), position("AR-02", available_from=2)],
+        count=4,
+    )
     bad = manual(p, {"AR-01": ((0, 1, 0, 0), {("T1", 1): 400})})
     assert "OUTSIDE_AVAILABILITY" in codes(p, bad)
     assert solved(p).positions[0].weeks == (1, 0, 0, 0)
@@ -124,8 +132,11 @@ def test_named_person_conflict_rejected_and_unknown_flagged():  # scenario 14
 
 
 def test_one_person_in_two_overlapping_positions_rejected():
-    p = problem([task("T1"), task("T2", role="engineer")],
-                [position("AR-01", person_id="x"), position("EN-01", role="engineer", person_id="x")], count=1)
+    p = problem(
+        [task("T1"), task("T2", role="engineer")],
+        [position("AR-01", person_id="x"), position("EN-01", role="engineer", person_id="x")],
+        count=1,
+    )
     plan = manual(p, {"AR-01": ((1,), {("T1", 0): 400}), "EN-01": ((1,), {("T2", 0): 400})})
     assert "PERSON_DOUBLE_BOOKED" in codes(p, plan)
 
@@ -161,8 +172,11 @@ def test_change_freeze_respected():
 
 
 def test_retained_position_spans_programme():
-    p = problem([task(role="engineer", units=800, max_people=1)],
-                [position("PM-01", role="manager", retained=True), position("EN-01", role="engineer")], count=4)
+    p = problem(
+        [task(role="engineer", units=800, max_people=1)],
+        [position("PM-01", role="manager", retained=True), position("EN-01", role="engineer")],
+        count=4,
+    )
     schedule = solved(p)
     assert schedule.positions[0].weeks == schedule.positions[1].weeks
     assert sum(schedule.positions[0].weeks) == 2
@@ -175,8 +189,9 @@ def test_minimum_commitment_applied():
 
 
 def test_split_rule_enforced_by_solver_and_validator():
-    p = problem([task("T1", latest_week=0), task("T2", earliest_week=2)],
-                [position("AR-01"), position("AR-02")], count=3)
+    p = problem(
+        [task("T1", latest_week=0), task("T2", earliest_week=2)], [position("AR-01"), position("AR-02")], count=3
+    )
     schedule = solved(p)
     assert sum(any(r.weeks) for r in schedule.positions) == 1
     split = manual(p, {"AR-01": ((1, 0, 0), {("T1", 0): 400}), "AR-02": ((0, 0, 1), {("T2", 2): 400})})
@@ -213,8 +228,9 @@ def test_finish_after_keeps_task_running_until_the_named_task_ends():
     schedule = solved(p)
     weeks_of = {t: {w for r in schedule.positions for (name, w) in r.work if name == t} for t in ("T1", "T2")}
     assert max(weeks_of["T2"]) >= max(weeks_of["T1"]) == 3
-    early = manual(p, {"BU-01": ((0, 0, 1, 1, 0), {("T1", 2): 400, ("T1", 3): 400}),
-                       "TE-01": ((1, 0, 0, 0, 0), {("T2", 0): 400})})
+    early = manual(
+        p, {"BU-01": ((0, 0, 1, 1, 0), {("T1", 2): 400, ("T1", 3): 400}), "TE-01": ((1, 0, 0, 0, 0), {("T2", 0): 400})}
+    )
     assert "FINISHES_TOO_EARLY" in codes(p, early)
 
 
@@ -224,11 +240,26 @@ def test_finish_after_must_name_another_known_task():
     from engines.estimation import WorkBreakdownSpec
 
     def spec(finish_after):
-        item = {"id": "WBS-001", "phase": "p", "tower": "t", "project_code": "X", "description": "d", "role": "r",
-                "benchmark": "BM-001", "quantity": 1, "depends_on": [], "max_people": 1, "deliverable": "d",
-                "acceptance": "a", "weekly_limit_unit": None, "cutover": False, "finish_after": finish_after}
-        return WorkBreakdownSpec.model_validate({"engagement_id": "e", "retained_roles": [],
-                                                 "position_pool": {"r": 1}, "tasks": [item]})
+        item = {
+            "id": "WBS-001",
+            "phase": "p",
+            "tower": "t",
+            "project_code": "X",
+            "description": "d",
+            "role": "r",
+            "benchmark": "BM-001",
+            "quantity": 1,
+            "depends_on": [],
+            "max_people": 1,
+            "deliverable": "d",
+            "acceptance": "a",
+            "weekly_limit_unit": None,
+            "cutover": False,
+            "finish_after": finish_after,
+        }
+        return WorkBreakdownSpec.model_validate(
+            {"engagement_id": "e", "retained_roles": [], "position_pool": {"r": 1}, "tasks": [item]}
+        )
 
     assert spec([]).tasks[0].finish_after == ()
     for bad in (["WBS-999"], ["WBS-001"]):

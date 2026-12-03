@@ -58,14 +58,22 @@ ALTERNATIVES = (
 def solve(problem: SchedulingProblem, settings: SolverSettings | None = None) -> Schedule:
     settings = settings or SolverSettings()
     weeks = range(len(problem.weeks))
-    report: dict = {"solver": f"OR-Tools CP-SAT {ortools.__version__}", "seed": settings.seed,
-                    "workers": settings.workers, "deterministic_time_per_stage": settings.deterministic_time_per_stage,
-                    "wall_time_per_stage_seconds": settings.wall_time_per_stage, "stages": []}
+    report: dict = {
+        "solver": f"OR-Tools CP-SAT {ortools.__version__}",
+        "seed": settings.seed,
+        "workers": settings.workers,
+        "deterministic_time_per_stage": settings.deterministic_time_per_stage,
+        "wall_time_per_stage_seconds": settings.wall_time_per_stage,
+        "stages": [],
+    }
 
     early = diagnose(problem)
     if early:
-        return Schedule("infeasible", report={**report, "proof": "capacity pre-check"},
-                        blockers=(*early, *(f"alternative: {a}" for a in ALTERNATIVES)))
+        return Schedule(
+            "infeasible",
+            report={**report, "proof": "capacity pre-check"},
+            blockers=(*early, *(f"alternative: {a}" for a in ALTERNATIVES)),
+        )
 
     model = cp_model.CpModel()
     x = [[model.new_bool_var(f"x_{p}_{w}") for w in weeks] for p in range(len(problem.positions))]
@@ -176,11 +184,21 @@ def solve(problem: SchedulingProblem, settings: SolverSettings | None = None) ->
     # Redundant bound that speeds up proof: each role needs enough committed weeks for its work.
     for role in {t.role for t in problem.tasks}:
         need = sum(t.units for t in problem.tasks if t.role == role)
-        model.add(sum(problem.weeks[w].capacity_units * x[p][w]
-                      for p, item in enumerate(problem.positions) if item.position.role == role for w in weeks) >= need)
+        model.add(
+            sum(
+                problem.weeks[w].capacity_units * x[p][w]
+                for p, item in enumerate(problem.positions)
+                if item.position.role == role
+                for w in weeks
+            )
+            >= need
+        )
 
-    cost = sum(item.day_rate_cents * problem.weeks[w].committed_days * x[p][w]
-               for p, item in enumerate(problem.positions) for w in weeks)
+    cost = sum(
+        item.day_rate_cents * problem.weeks[w].committed_days * x[p][w]
+        for p, item in enumerate(problem.positions)
+        for w in weeks
+    )
     peak = model.new_int_var(0, len(problem.positions), "peak")
     for w in weeks:
         model.add(peak >= sum(x[p][w] for p in range(len(problem.positions))))
@@ -201,9 +219,14 @@ def solve(problem: SchedulingProblem, settings: SolverSettings | None = None) ->
         stage = {"objective": name, "solver_status": solver.status_name(result)}
         report["stages"].append(stage)
         if result == cp_model.INFEASIBLE and solution is None:
-            return Schedule("infeasible", report={**report, "proof": "solver"}, blockers=(
-                "No single constraint was isolated by the pre-check",
-                *(f"alternative: {a}" for a in ALTERNATIVES)))
+            return Schedule(
+                "infeasible",
+                report={**report, "proof": "solver"},
+                blockers=(
+                    "No single constraint was isolated by the pre-check",
+                    *(f"alternative: {a}" for a in ALTERNATIVES),
+                ),
+            )
         if result == cp_model.MODEL_INVALID:
             return Schedule("invalid", report=report, blockers=(model.validate(),))
         if result not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
@@ -212,15 +235,22 @@ def solve(problem: SchedulingProblem, settings: SolverSettings | None = None) ->
             proven.append(False)
             break
         value, bound = int(solver.objective_value), solver.best_objective_bound
-        stage.update(value=value, bound=bound, gap=0.0 if value == 0 else round((value - bound) / value, 6),
-                     wall_seconds=round(solver.wall_time, 2))
+        stage.update(
+            value=value,
+            bound=bound,
+            gap=0.0 if value == 0 else round((value - bound) / value, 6),
+            wall_seconds=round(solver.wall_time, 2),
+        )
         proven.append(result == cp_model.OPTIMAL)
         solution = tuple(
             ScheduledPosition(
                 position_id=item.position.position_id,
                 weeks=tuple(int(solver.value(x[p][w])) for w in weeks),
-                work={(problem.tasks[k].id, w): solver.value(v)
-                      for (pp, k, w), v in y.items() if pp == p and solver.value(v) > 0},
+                work={
+                    (problem.tasks[k].id, w): solver.value(v)
+                    for (pp, k, w), v in y.items()
+                    if pp == p and solver.value(v) > 0
+                },
             )
             for p, item in enumerate(problem.positions)
         )

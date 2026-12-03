@@ -92,7 +92,7 @@ def validate_schedule(
             named[item.person_id].append((row.position_id, span))
     for person, spans in named.items():
         for n, (first, a) in enumerate(spans):
-            for second, b in spans[n + 1:]:
+            for second, b in spans[n + 1 :]:
                 if a[0] <= b[1] and b[0] <= a[1]:
                     fail("PERSON_DOUBLE_BOOKED", f"{person} holds two overlapping positions", first, second)
 

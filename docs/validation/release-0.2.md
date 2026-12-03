@@ -4,13 +4,15 @@ Run on 2026-12-01, Windows 11, Python 3.13.14, OR-Tools 9.15.6755, desktop Excel
 
 | Gate | Status | Detail |
 |---|---|---|
-| Lint, unit and integration tests | PASS | 183 tests |
+| Lint, unit and integration tests | PASS | 187 tests when this report was written; 287 passed and 1 live check skipped on 2026-12-03 (see release-0.3.md) |
 | Workspace, secret scan, dependency audit | PASS | Secret baseline findings are commit IDs or content hashes |
 | Scenarios 1 to 19 and 23 | PASS | Test fixtures. Scenario 16 uses a simulated unproven solver result |
 | Scenario 22 | PASS, partial scope | Application layer only |
 | Scenarios 20, 21 | NOT RUN | Releases 0.3 and 0.4 |
 | Synthetic staffing and commercial workbook | PASS | Excel recalculation reconciled with the engine; no formula errors |
 | Import of an Excel-saved workbook | PASS | Unchanged file imports nothing; an edit made in Excel was accepted (read only, no version created) |
+| Resource loading workbook | PASS, partial scope | Excel recalculation reconciled with the engine (seven checks pass, weekly FTE equal); rendered through LibreOffice and the RL and scope sheets inspected. Role labels and levels accepted for the demo (APR-012). No comparison against a real RL by the owner |
+| Solution deck (release 0.4 scope, demo only) | PASS, partial scope | 27 slides built from the stored estimate; a test compares its text with the estimate; every slide rendered through LibreOffice and inspected. Not opened in PowerPoint. Owner review pending |
 | Workbook visual check | PARTIAL | Rendered through LibreOffice; summary and staffing pages inspected. Not every sheet reviewed |
 | LibreOffice formula cross-check | NOT RUN | |
 | Setup from a clean machine | NOT RUN | An estimate ran from a clean copy of the files using the existing environment |

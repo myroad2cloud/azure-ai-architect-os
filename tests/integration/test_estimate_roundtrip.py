@@ -21,28 +21,61 @@ NOW = "2026-12-01T00:00:00Z"
 
 
 def task(number, role, benchmark, quantity, depends_on):
-    return {"id": f"WBS-{number:03d}", "phase": "migration" if depends_on else "landing-zone", "tower": "t",
-            "project_code": "T-1", "description": "test", "role": role, "benchmark": benchmark,
-            "quantity": quantity, "depends_on": depends_on, "max_people": 2, "deliverable": "d",
-            "acceptance": "a", "weekly_limit_unit": "vm" if depends_on else None, "cutover": bool(depends_on)}
+    return {
+        "id": f"WBS-{number:03d}",
+        "phase": "migration" if depends_on else "landing-zone",
+        "tower": "t",
+        "project_code": "T-1",
+        "description": "test",
+        "role": role,
+        "benchmark": benchmark,
+        "quantity": quantity,
+        "depends_on": depends_on,
+        "max_people": 2,
+        "deliverable": "d",
+        "acceptance": "a",
+        "weekly_limit_unit": "vm" if depends_on else None,
+        "cutover": bool(depends_on),
+    }
 
 
 @pytest.fixture
 def workspace(tmp_path):
     (tmp_path / "registry").mkdir()
     shutil.copy(REPO / pipeline.ASSUMPTIONS, tmp_path / pipeline.ASSUMPTIONS)
-    spec = {"engagement_id": ID, "retained_roles": [{"role": "project-manager", "count": 1}],
-            "position_pool": {"project-manager": 1, "terraform-engineer": 2, "migration-engineer": 2},
-            "tasks": [task(1, "terraform-engineer", "BM-001", 60, []),
-                      task(2, "migration-engineer", "BM-002", 20, ["WBS-001"])]}
+    spec = {
+        "engagement_id": ID,
+        "retained_roles": [{"role": "project-manager", "count": 1}],
+        "position_pool": {"project-manager": 1, "terraform-engineer": 2, "migration-engineer": 2},
+        "tasks": [
+            task(1, "terraform-engineer", "BM-001", 60, []),
+            task(2, "migration-engineer", "BM-002", 20, ["WBS-001"]),
+        ],
+    }
     (tmp_path / pipeline.WBS).write_text(yaml.safe_dump(spec), encoding="utf-8")
     store = EngagementStore(tmp_path / "engagements", ID)
     (tmp_path / "engagements").mkdir()
     store.initialise()
-    store.commit(CanonicalVersion.model_validate_json(json.dumps({
-        "schema_version": "0.1.0", "version": 1, "parent_sha256": None, "created_at": NOW, "change_reason": "t",
-        "engagement": {"id": ID, "title": "t", "customer_label": "fictional", "classification": "internal",
-                       "data_origin": "synthetic"}})))
+    store.commit(
+        CanonicalVersion.model_validate_json(
+            json.dumps(
+                {
+                    "schema_version": "0.1.0",
+                    "version": 1,
+                    "parent_sha256": None,
+                    "created_at": NOW,
+                    "change_reason": "t",
+                    "engagement": {
+                        "id": ID,
+                        "title": "t",
+                        "customer_label": "fictional",
+                        "classification": "internal",
+                        "data_origin": "synthetic",
+                    },
+                }
+            )
+        )
+    )
     assumptions, _, _ = pipeline.load_inputs(tmp_path, ID)
     assert pipeline.prepare(store, assumptions) == 2
     result = pipeline.estimate(tmp_path, store, SETTINGS, scenarios=False)
@@ -59,8 +92,18 @@ def edit(source: Path, target: Path, sheet: str, cell: str, value) -> Path:
 def test_workbook_and_artifact_record(workspace):
     _, _, result = workspace
     book = load_workbook(result["workbook"])
-    assert book.sheetnames == ["ReadMe", "Summary", "Inputs", "WBS", "Loading", "Weekly", "Pricing", "Scenarios",
-                               "Validation", "Meta"]
+    assert book.sheetnames == [
+        "ReadMe",
+        "Summary",
+        "Inputs",
+        "WBS",
+        "Loading",
+        "Weekly",
+        "Pricing",
+        "Scenarios",
+        "Validation",
+        "Meta",
+    ]
     assert book["Loading"]["D5"].value.startswith("=IF(COUNT(") and "_xlfn.XMATCH" in book["Loading"]["D5"].value
     assert book["Pricing"]["B2"].value.startswith("=SUM(")
     assert all(sheet.sheet_state == "visible" for sheet in book.worksheets)
@@ -93,10 +136,22 @@ def test_unchanged_workbook_imports_nothing(workspace, tmp_path):
 def test_valid_change_creates_new_version_and_stales_approval(workspace, tmp_path):  # scenario 19
     repo, store, result = workspace
     before = store.manifest()
-    approval = Approval.model_validate_json(json.dumps({
-        "id": "APV-001", "engagement_id": ID, "approval_type": "commercial", "decision": "approved",
-        "approver": "test", "scope": "fixture", "canonical_version": 2, "content_sha256": before.current.sha256,
-        "decided_at": NOW, "evidence": "fixture"}))
+    approval = Approval.model_validate_json(
+        json.dumps(
+            {
+                "id": "APV-001",
+                "engagement_id": ID,
+                "approval_type": "commercial",
+                "decision": "approved",
+                "approver": "test",
+                "scope": "fixture",
+                "canonical_version": 2,
+                "content_sha256": before.current.sha256,
+                "decided_at": NOW,
+                "evidence": "fixture",
+            }
+        )
+    )
     assert approval_is_current(approval, before)
     old_cost = result["data"].commercial.rates[1].cost
     edited = edit(result["workbook"], tmp_path / "edited.xlsx", "Inputs", "B9", 1234.5)
@@ -165,3 +220,54 @@ def test_changed_inputs_give_a_second_estimate_without_overwriting(workspace):
     assert second["workbook"] != first["workbook"]
     assert first["workbook"].read_bytes() == before
     assert pipeline.load_estimate(repo, store).inputs_sha256 == second["data"].inputs_sha256
+
+
+def test_resource_loading_workbook(workspace):
+    repo, store, _ = workspace
+    shutil.copy(REPO / pipeline.RL_PROFILE, repo / pipeline.RL_PROFILE)
+    result = pipeline.resource_loading(repo, store)
+    book = load_workbook(result["workbook"])
+    assert book.sheetnames == ["RL", "Scope & Assumptions", "Checks", "Meta"]
+    sheet = book["RL"]
+    layout = result["layout"]
+    ids = [sheet.cell(row=r, column=1).value for r in range(layout["first_resource"], layout["last_resource"] + 1)]
+    assert len(ids) == len(set(ids)) and all(ids)
+    # Allocation cells hold only 1 or nothing, and each position is one continuous block.
+    for r in range(layout["first_resource"], layout["last_resource"] + 1):
+        flags = [1 if sheet.cell(row=r, column=6 + w).value == 1 else 0 for w in range(layout["weeks"])]
+        assert set(flags) <= {0, 1} and "".join(map(str, flags)).strip("0").count("0") == 0
+    assert sheet.cell(row=layout["total_row"], column=6).value.startswith("=SUM(")
+    text = " ".join(str(c.value) for row in book["Scope & Assumptions"].iter_rows() for c in row if c.value)
+    assert "Effort only" in text and "USD" not in text and "Rates" not in text.split("C01")[0]
+    with pytest.raises(pipeline.PipelineError, match="already exists"):
+        pipeline.resource_loading(repo, store)
+
+
+def test_solution_deck_matches_the_estimate(workspace):
+    from pptx import Presentation
+
+    repo, store, result = workspace
+    shutil.copy(REPO / pipeline.RL_PROFILE, repo / pipeline.RL_PROFILE)
+    made = pipeline.solution_deck(repo, store)
+    deck = Presentation(str(made["deck"]))
+    assert len(deck.slides) == made["slides"] >= 18
+    assert all(slide.shapes.title is not None and slide.shapes.title.text_frame.text.strip() for slide in deck.slides)
+    assert {layout.name for layout in deck.slide_layouts} >= {"Cover", "Divider", "Content", "Dark content"}
+    from engines.deck.checks import check_all
+
+    assert check_all(made["deck"]) == []
+    texts = []
+    for slide in deck.slides:
+        assert slide.notes_slide.notes_text_frame.text.count("Source:") == 1
+        for shape in slide.shapes:
+            if shape.has_text_frame:
+                texts.append(shape.text_frame.text)
+            if shape.has_table:
+                texts.extend(cell.text for row in shape.table.rows for cell in row.cells)
+    text = " ".join(texts)
+    data = result["data"]
+    weeks = sum(sum(s.weeks) for s in data.schedule.positions)
+    assert f"{weeks} allocated person-weeks" in text
+    assert "USD" not in text and "$" not in text  # effort only
+    with pytest.raises(pipeline.PipelineError, match="already exists"):
+        pipeline.solution_deck(repo, store)

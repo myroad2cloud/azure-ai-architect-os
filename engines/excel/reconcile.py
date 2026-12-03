@@ -20,7 +20,7 @@ def reconcile(recalculated: Path, data: WorkbookData) -> list[str]:
             for cell in row:
                 if isinstance(cell.value, str) and cell.value.startswith("="):
                     result = values[sheet.title][cell.coordinate].value
-                    if result is None and "\"\"" not in cell.value:
+                    if result is None and '""' not in cell.value:
                         problems.append(f"{sheet.title}!{cell.coordinate} has no calculated value")
                     elif isinstance(result, str) and result in ERRORS:
                         problems.append(f"{sheet.title}!{cell.coordinate} is {result}")
@@ -29,11 +29,16 @@ def reconcile(recalculated: Path, data: WorkbookData) -> list[str]:
 
     summary = data.summary
     expected = {
-        ("Pricing", "B2"): summary.delivery_cost, ("Pricing", "B3"): summary.contingency,
-        ("Pricing", "B4"): summary.total_cost, ("Pricing", "B5"): summary.target_price,
-        ("Pricing", "B7"): summary.tm_revenue, ("Summary", "B2"): summary.unique_positions,
-        ("Summary", "B3"): summary.peak_headcount, ("Summary", "B4"): summary.committed_days,
-        ("Summary", "B5"): summary.productive_hours, ("Summary", "B6"): summary.assigned_hours,
+        ("Pricing", "B2"): summary.delivery_cost,
+        ("Pricing", "B3"): summary.contingency,
+        ("Pricing", "B4"): summary.total_cost,
+        ("Pricing", "B5"): summary.target_price,
+        ("Pricing", "B7"): summary.tm_revenue,
+        ("Summary", "B2"): summary.unique_positions,
+        ("Summary", "B3"): summary.peak_headcount,
+        ("Summary", "B4"): summary.committed_days,
+        ("Summary", "B5"): summary.productive_hours,
+        ("Summary", "B6"): summary.assigned_hours,
         ("Summary", "B7"): summary.unused_hours,
         ("WBS", f"I{len(data.work.tasks) + 2}"): data.work.total_hours,
     }

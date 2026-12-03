@@ -35,8 +35,15 @@ class Repository(_Model):
     latest_release: str | None
     license: Text
     classification: Literal[
-        "essential", "recommended", "optional", "deferred", "redundant",
-        "security-review-required", "rejected", "reference-only", "not-needed",
+        "essential",
+        "recommended",
+        "optional",
+        "deferred",
+        "redundant",
+        "security-review-required",
+        "rejected",
+        "reference-only",
+        "not-needed",
     ]
     reason: Text
     advisories: tuple[Advisory, ...] = ()
@@ -251,12 +258,53 @@ def load_yaml(path: Path) -> object:
     return yaml.load(path.read_text(encoding="utf-8"), Loader=_UniqueKeyLoader)  # noqa: S506
 
 
+Colour = Annotated[str, StringConstraints(pattern=r"^#[0-9A-Fa-f]{6}$")]
+
+
+class RoleProfile(_Model):
+    label: Text
+    service_line: Text
+    level: Literal["SM", "M", "SA", "A"]
+
+
+class PhaseProfile(_Model):
+    id: Text
+    name: Text
+    colour: Colour
+    light_text: bool = False
+
+
+class RlProfile(_Model):
+    """Presentation labels for the resource loading workbook. They never change effort or cost."""
+
+    status: Literal["proposed", "confirmed"]
+    confirmed_by_approval: Annotated[str, StringConstraints(pattern=r"^APR-[0-9]{3}$")] | None
+    source: Text
+    service_lines: tuple[Text, ...] = Field(min_length=1)
+    governance_label: Text
+    roles: dict[Text, RoleProfile]
+    phases: tuple[PhaseProfile, ...] = Field(min_length=1)
+    labels: dict[Text, Text]
+
+    @model_validator(mode="after")
+    def _consistency(self) -> "RlProfile":
+        if (self.status == "confirmed") != (self.confirmed_by_approval is not None):
+            raise ValueError("confirmed labels, and only those, name the confirming approval")
+        if len({p.id for p in self.phases}) != len(self.phases):
+            raise ValueError("duplicate phase id")
+        for role, item in self.roles.items():
+            if item.service_line not in self.service_lines:
+                raise ValueError(f"{role}: unknown service line {item.service_line}")
+        return self
+
+
 REGISTRIES: dict[str, type[BaseModel]] = {
     "registry/github-repositories.yaml": RepositoryRegistry,
     "registry/presentation-sources.yaml": SourceRegistry,
     "registry/estimation-sources.yaml": SourceRegistry,
     "registry/approved-versions.yaml": VersionRegistry,
     "registry/illustrative-assumptions.yaml": Assumptions,
+    "registry/synthetic-rl-profile.yaml": RlProfile,
     "workflows/routing.yaml": RoutingTable,
 }
 
