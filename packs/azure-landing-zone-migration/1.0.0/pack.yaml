@@ -1,0 +1,137 @@
+# Solution pack: Azure landing zone and migration. SYNTHETIC TEMPLATE.
+# Values and defaults are illustrative and have not been reviewed against current Microsoft guidance.
+# The work breakdown (wbs.yaml) and commercial assumptions (assumptions.yaml) use the estimation engine's own formats.
+# Each engagement copies this pack into its workspace and edits the copy; a newer pack version never changes an
+# existing engagement or its estimates.
+id: azure-landing-zone-migration
+version: 1.0.0
+title: Azure landing zone and migration
+status: synthetic template, unreviewed against current Microsoft guidance
+reusable_by: [governance-remediation, avd, application-modernization, enterprise-foundry-rag, data-and-ai-platform]  # candidates, not built
+
+discovery:
+  # material: true means the missing answer could change scope, architecture, staffing, price or commitments.
+  # detect: the prompt counts as answered when this pattern appears in any submitted text. driver: or when a quantity
+  # for that effort driver was found.
+  - {id: DP-01, question: "What is the target go-live or completion date, and which fixed events drive it?", material: true,
+     affects: [staffing, price, commitments], detect: "(go-?live|deadline|cut-?over date|complete(d)? by|target date|no later than|due date)"}
+  - {id: DP-02, question: "How many virtual machines are in scope, and is there an inventory that confirms the count?", material: true,
+     affects: [scope, staffing, price], driver: vm_count}
+  - {id: DP-03, question: "How many applications are in scope, and which are business critical?", material: true,
+     affects: [scope, staffing, price], driver: application_count}
+  - {id: DP-04, question: "How many databases are in scope, and what engines and sizes?", material: true,
+     affects: [scope, architecture, staffing, price], driver: database_count}
+  - {id: DP-05, question: "Which Azure regions and data residency rules apply?", material: true,
+     affects: [architecture, price, commitments], detect: "(region|residency|sovereign|uk south|uk west|west europe|north europe|east us|west us|australia east)"}
+  - {id: DP-06, question: "How will on-premises connect to Azure (ExpressRoute, VPN, existing network), and what bandwidth is available?", material: true,
+     affects: [architecture, staffing, commitments], detect: "(expressroute|vpn|hybrid connectivity|on-prem(ises)? connect|direct connect|bandwidth)"}
+  - {id: DP-07, question: "Which identity platform is used today, and is it synchronised with Microsoft Entra ID?", material: true,
+     affects: [architecture, scope], detect: "(entra|active directory|azure ad|identity provider|single sign-on|sso)"}
+  - {id: DP-08, question: "What cutover windows, change freezes or downtime limits apply?", material: true,
+     affects: [staffing, commitments], detect: "(change freeze|freeze|cut-?over window|downtime|maintenance window|blackout)"}
+  - {id: DP-09, question: "Who is the sponsor, the technical owner and the approver for each decision gate?", material: true,
+     affects: [commitments], detect: "(sponsor|owner|approver|raci|accountable|decision maker|stakeholder)"}
+  - {id: DP-10, question: "Which security and compliance standards must the landing zone meet?", material: true,
+     affects: [architecture, scope, price], detect: "(iso ?27001|soc ?2|pci|hipaa|nist|cis benchmark|compliance|regulat|gdpr)"}
+  - {id: DP-11, question: "What recovery point and recovery time objectives, and what availability targets, apply?", material: true,
+     affects: [architecture, price], detect: "(rpo|rto|disaster recovery|availability target|99\\.\\d+ ?%|sla)"}
+  - {id: DP-12, question: "Are there applications that must stay on-premises or are being retired?", material: false,
+     affects: [scope], detect: "(retire|decommission|stay on-prem|remain on-prem|out of scope)"}
+
+inventory_fields: [name, type, operating_system, cores, memory_gb, storage_gb, environment, criticality, dependencies, owner]
+
+nfrs:
+  - {id: NFR-01, area: availability, prompt: "Availability target per workload tier"}
+  - {id: NFR-02, area: recovery, prompt: "RPO and RTO per workload tier"}
+  - {id: NFR-03, area: performance, prompt: "Latency and throughput expectations after migration"}
+  - {id: NFR-04, area: security, prompt: "Security baseline and standards"}
+  - {id: NFR-05, area: compliance, prompt: "Data residency and regulatory obligations"}
+  - {id: NFR-06, area: operability, prompt: "Monitoring, backup, patching and support model"}
+
+scope_areas:
+  - {id: SA-01, name: Platform readiness, included: true, work_packages: [WBS-004, WBS-005]}
+  - {id: SA-02, name: Identity, included: true, work_packages: [WBS-004]}
+  - {id: SA-03, name: Connectivity, included: true, work_packages: [WBS-010, WBS-011]}
+  - {id: SA-04, name: Governance, included: true, work_packages: [WBS-004, WBS-005]}
+  - {id: SA-05, name: Security, included: true, work_packages: [WBS-012, WBS-013]}
+  - {id: SA-06, name: Assessment, included: true, work_packages: [WBS-001, WBS-002, WBS-003]}
+  - {id: SA-07, name: Migration waves and cutover, included: true, work_packages: [WBS-006, WBS-007, WBS-008]}
+  - {id: SA-08, name: Validation and testing, included: true, work_packages: [WBS-014, WBS-015]}
+  - {id: SA-09, name: Handover and hypercare, included: true, work_packages: [WBS-009, WBS-016, WBS-017]}
+
+drivers:
+  vm_count: {unit: vm, default: 500, work_packages: [WBS-001, WBS-006], rationale: "Hours per VM come from benchmarks BM-001 and BM-002 in assumptions.yaml; editable."}
+  application_count: {unit: application, default: 100, work_packages: [WBS-002, WBS-007], rationale: "Hours per application from BM-003 and BM-004; complexity mix applies to migration."}
+  database_count: {unit: database, default: 50, work_packages: [WBS-003, WBS-008], rationale: "Hours per database from BM-005 and BM-006; complexity mix applies to migration."}
+
+decision_points:
+  - id: DEC-P1
+    title: Network topology
+    options:
+      - {id: hub-spoke, label: Hub and spoke virtual networks, summary: "Shared services in a hub, workloads in spokes.",
+         controls: ["Central firewall and routing in the hub", "Network security groups on every subnet"], unpriced: false, work_packages: [WBS-010, WBS-011]}
+      - {id: virtual-wan, label: Azure Virtual WAN, summary: "Microsoft-managed hubs for many sites or regions.",
+         controls: ["Managed hub routing", "Secured virtual hub option"], unpriced: false, work_packages: [WBS-010, WBS-011]}
+  - id: DEC-P2
+    title: Identity and access
+    options:
+      - {id: hybrid-entra, label: Synchronise on-premises directory with Microsoft Entra ID, summary: "Keep existing accounts and add cloud sign-in.",
+         controls: ["Role-based access control by group", "Conditional Access for administrators"], unpriced: false, work_packages: [WBS-004]}
+      - {id: cloud-only, label: Cloud-only identities for Azure administration, summary: "Separate administrator identities in Entra ID.",
+         controls: ["Privileged access reviews", "Break-glass accounts"], unpriced: false, work_packages: [WBS-004]}
+  - id: DEC-P3
+    title: Subscription and management group structure
+    options:
+      - {id: caf-hierarchy, label: Management groups for platform and landing zones, summary: "Policy assigned at management group scope.",
+         controls: ["Azure Policy baseline at management group scope", "Separate subscriptions for platform services"], unpriced: false, work_packages: [WBS-004, WBS-005]}
+      - {id: single-subscription, label: Single subscription for the first wave, summary: "Smaller start; limits isolation and scale.",
+         controls: ["Resource group level policy"], unpriced: false, work_packages: [WBS-005]}
+  - id: DEC-P4
+    title: Migration approach
+    options:
+      - {id: rehost, label: Rehost virtual machines, summary: "Lift and shift with Azure Migrate. This is what the effort model prices.",
+         controls: ["Replication, test cutover and rollback evidence per VM"], unpriced: false, work_packages: [WBS-006, WBS-007, WBS-008]}
+      - {id: replatform-databases, label: Rehost VMs and replatform databases to managed services, summary: "Changes database effort; not in the effort model.",
+         controls: ["Database compatibility assessment"], unpriced: true, work_packages: [WBS-008]}
+  - id: DEC-P5
+    title: Resilience
+    options:
+      - {id: zones, label: Availability zones within one region, summary: "Zone-redundant design where the service supports it.",
+         controls: ["Zone placement per workload tier"], unpriced: true, work_packages: []}
+      - {id: paired-region, label: Second region for recovery, summary: "Needs the customer's RPO and RTO.",
+         controls: ["Replication and recovery runbooks"], unpriced: true, work_packages: []}
+  - id: DEC-P6
+    title: Security baseline
+    options:
+      - {id: policy-defender, label: Azure Policy initiative with Microsoft Defender for Cloud, summary: "Guardrails plus posture monitoring.",
+         controls: ["Policy initiative assignment", "Defender plans for the in-scope resource types"], unpriced: true, work_packages: [WBS-012, WBS-013]}
+
+gates:
+  - {id: G1, name: Requirements baseline accepted, approver_role: customer sponsor, exit_criteria: ["Mandatory requirements reviewed", "Open material questions answered or accepted as assumptions"], follows: []}
+  - {id: G2, name: Architecture approved, approver_role: customer technical owner, exit_criteria: ["HLD reviewed", "Decision points closed or recorded as risks"], follows: [WBS-004]}
+  - {id: G3, name: Landing zone readiness, approver_role: customer technical owner, exit_criteria: ["Readiness checks pass", "Security checks complete"], follows: [WBS-005, WBS-013]}
+  - {id: G4, name: Pilot wave exit, approver_role: delivery director, exit_criteria: ["Pilot workloads migrated and validated", "Rollback rehearsed"], follows: [WBS-006]}
+  - {id: G5, name: Cutover go or no-go, approver_role: customer sponsor, exit_criteria: ["Outside change freezes", "Test evidence accepted"], follows: [WBS-015]}
+  - {id: G6, name: Handover accepted, approver_role: customer technical owner, exit_criteria: ["As-built documentation delivered", "Hypercare exit agreed"], follows: [WBS-009, WBS-016, WBS-017]}
+
+raci:
+  roles: [Customer sponsor, Customer technical owner, Delivery director, Project manager, Azure architect, Network architect, Security architect, Migration engineers]
+  rows:
+    - {activity: Requirements baseline, assignments: {Customer sponsor: A, Customer technical owner: C, Delivery director: C, Project manager: R, Azure architect: C}}
+    - {activity: Architecture design, assignments: {Customer technical owner: A, Azure architect: R, Network architect: R, Security architect: R, Project manager: I}}
+    - {activity: Landing zone build, assignments: {Customer technical owner: A, Azure architect: R, Network architect: R, Security architect: C, Project manager: I}}
+    - {activity: Migration waves, assignments: {Customer technical owner: A, Migration engineers: R, Azure architect: C, Project manager: R}}
+    - {activity: Cutover decision, assignments: {Customer sponsor: A, Delivery director: C, Project manager: R, Migration engineers: C}}
+    - {activity: Handover, assignments: {Customer technical owner: A, Project manager: R, Migration engineers: C}}
+  named_owners_required_before_issue: true
+
+guidance:
+  # Mapping to Microsoft guidance. Nothing here has been retrieved or verified yet: every entry is Unverified until
+  # the Microsoft Learn check in slice 3 stores a fetched section and a retrieval date.
+  - {area: "Azure landing zone design areas", framework: CAF, url: "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/", maps_to: [SA-01, SA-02, SA-03, SA-04], retrieved: null, status: unverified}
+  - {area: "Migrate methodology", framework: CAF, url: "https://learn.microsoft.com/azure/cloud-adoption-framework/migrate/", maps_to: [SA-06, SA-07, SA-09], retrieved: null, status: unverified}
+  - {area: "Azure Migrate", framework: product documentation, url: "https://learn.microsoft.com/azure/migrate/", maps_to: [SA-06, SA-07], retrieved: null, status: unverified}
+  - {area: "Reliability pillar", framework: WAF, url: "https://learn.microsoft.com/azure/well-architected/reliability/", maps_to: [SA-01, DEC-P5], retrieved: null, status: unverified}
+  - {area: "Security pillar", framework: WAF, url: "https://learn.microsoft.com/azure/well-architected/security/", maps_to: [SA-05, DEC-P6], retrieved: null, status: unverified}
+  - {area: "Cost Optimization pillar", framework: WAF, url: "https://learn.microsoft.com/azure/well-architected/cost-optimization/", maps_to: [SA-07], retrieved: null, status: unverified}
+  - {area: "Operational Excellence pillar", framework: WAF, url: "https://learn.microsoft.com/azure/well-architected/operational-excellence/", maps_to: [SA-09], retrieved: null, status: unverified}

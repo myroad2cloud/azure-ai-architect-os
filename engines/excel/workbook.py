@@ -41,8 +41,16 @@ def build_workbook(data: WorkbookData, path: Path) -> None:
     book.set_properties({"title": f"Estimate {data.engagement_id} v{data.version}", "created": datetime(2027, 1, 1)})
     styles = {
         "title": book.add_format({"bold": True, "font_size": 14}),
-        "head": book.add_format({"bold": True, "bg_color": "#1F4E5A", "font_color": "#FFFFFF", "border": 1,
-                                 "text_wrap": True, "valign": "top"}),
+        "head": book.add_format(
+            {
+                "bold": True,
+                "bg_color": "#1F4E5A",
+                "font_color": "#FFFFFF",
+                "border": 1,
+                "text_wrap": True,
+                "valign": "top",
+            }
+        ),
         "input": book.add_format({"bg_color": "#FFF2CC", "border": 1, "locked": False, "num_format": "#,##0.00"}),
         "ratio_input": book.add_format({"bg_color": "#FFF2CC", "border": 1, "locked": False, "num_format": "0.00%"}),
         "money": book.add_format({"num_format": "#,##0.00"}),
@@ -98,8 +106,26 @@ def build_workbook(data: WorkbookData, path: Path) -> None:
 
     # WBS
     sheet = sheets["WBS"]
-    header(sheet, 0, ["WBS", "Project code", "Tower", "Phase", "Description", "Role", "Quantity", "Hours per unit",
-                      "Productive hours", "Depends on", "Max people", "Deliverable", "Acceptance", "Finishes after"])
+    header(
+        sheet,
+        0,
+        [
+            "WBS",
+            "Project code",
+            "Tower",
+            "Phase",
+            "Description",
+            "Role",
+            "Quantity",
+            "Hours per unit",
+            "Productive hours",
+            "Depends on",
+            "Max people",
+            "Deliverable",
+            "Acceptance",
+            "Finishes after",
+        ],
+    )
     for row, task in enumerate(data.work.tasks, start=1):
         s = task.spec
         per_unit = task.hours / s.quantity if s.quantity else Decimal(0)
@@ -107,8 +133,9 @@ def build_workbook(data: WorkbookData, path: Path) -> None:
         sheet.write_number(row, 6, s.quantity)
         sheet.write_number(row, 7, float(per_unit))
         sheet.write_formula(row, 8, f"=G{row + 1}*H{row + 1}", styles["number"])
-        sheet.write_row(row, 9, [", ".join(s.depends_on), s.max_people, s.deliverable, s.acceptance,
-                                ", ".join(s.finish_after)])
+        sheet.write_row(
+            row, 9, [", ".join(s.depends_on), s.max_people, s.deliverable, s.acceptance, ", ".join(s.finish_after)]
+        )
     total_row = len(data.work.tasks) + 1
     sheet.write(total_row, 7, "Total")
     sheet.write_formula(total_row, 8, f"=SUM(I2:I{total_row})", styles["number"])
@@ -123,9 +150,23 @@ def build_workbook(data: WorkbookData, path: Path) -> None:
     # Loading: fixed columns, then one column per week.
     sheet = sheets["Loading"]
     weeks = data.problem.weeks
-    fixed = ["Position", "Role", "Tower", "Status", "Mobilise", "Demobilise", "Committed days", "Paid hours",
-             "Productive hours", "Assigned hours", "Unused hours", "Utilisation", "Cost per day", "Cost",
-             "Billing (T&M)"]
+    fixed = [
+        "Position",
+        "Role",
+        "Tower",
+        "Status",
+        "Mobilise",
+        "Demobilise",
+        "Committed days",
+        "Paid hours",
+        "Productive hours",
+        "Assigned hours",
+        "Unused hours",
+        "Utilisation",
+        "Cost per day",
+        "Cost",
+        "Billing (T&M)",
+    ]
     first_week_col = len(fixed)
     last_col = first_week_col + len(weeks) - 1
     first, last = xl_col_to_name(first_week_col), xl_col_to_name(last_col)
@@ -146,15 +187,21 @@ def build_workbook(data: WorkbookData, path: Path) -> None:
         span = f"{first}{n}:{last}{n}"
         sheet.write_row(row, 0, [position.position_id, position.role, position.tower])
         # _xlfn. marks XMATCH as a newer function in the file format.
-        sheet.write_formula(row, 3, (
-            f'=IF(COUNT({span})<>COLUMNS({span}),"INVALID",'
-            f'IF(COUNTIF({span},0)+COUNTIF({span},1)<>COLUMNS({span}),"INVALID",'
-            f'IF(COUNTIF({span},1)=0,"UNASSIGNED",'
-            f'IF(_xlfn.XMATCH(1,{span},0,-1)-_xlfn.XMATCH(1,{span},0,1)+1=COUNTIF({span},1),"VALID","INVALID"))))'))
+        sheet.write_formula(
+            row,
+            3,
+            (
+                f'=IF(COUNT({span})<>COLUMNS({span}),"INVALID",'
+                f'IF(COUNTIF({span},0)+COUNTIF({span},1)<>COLUMNS({span}),"INVALID",'
+                f'IF(COUNTIF({span},1)=0,"UNASSIGNED",'
+                f'IF(_xlfn.XMATCH(1,{span},0,-1)-_xlfn.XMATCH(1,{span},0,1)+1=COUNTIF({span},1),"VALID","INVALID"))))'
+            ),
+        )
         dates = f"${first}$1:${last}$1"
         sheet.write_formula(row, 4, f'=IF(D{n}="VALID",INDEX({dates},_xlfn.XMATCH(1,{span},0,1)),"")', styles["date"])
-        sheet.write_formula(row, 5, f'=IF(D{n}="VALID",INDEX({dates},_xlfn.XMATCH(1,{span},0,-1))+4,"")',
-                            styles["date"])
+        sheet.write_formula(
+            row, 5, f'=IF(D{n}="VALID",INDEX({dates},_xlfn.XMATCH(1,{span},0,-1))+4,"")', styles["date"]
+        )
         sheet.write_formula(row, 6, f"=SUMPRODUCT({span},${first}$2:${last}$2)")
         sheet.write_formula(row, 7, f"=G{n}*{data.problem.paid_hours_per_day}", styles["number"])
         sheet.write_formula(row, 8, f"=SUMPRODUCT({span},${first}$3:${last}$3)", styles["number"])
@@ -169,8 +216,9 @@ def build_workbook(data: WorkbookData, path: Path) -> None:
     end = top + len(data.schedule.positions)  # last data row, one-based
     grid = f"{first}{top + 1}:{last}{end}"
     sheet.conditional_format(grid, {"type": "cell", "criteria": "==", "value": 1, "format": styles["on"]})
-    sheet.conditional_format(f"D{top + 1}:D{end}", {"type": "cell", "criteria": "==", "value": '"INVALID"',
-                                                    "format": styles["bad"]})
+    sheet.conditional_format(
+        f"D{top + 1}:D{end}", {"type": "cell", "criteria": "==", "value": '"INVALID"', "format": styles["bad"]}
+    )
     sheet.set_column(0, 0, 16)
     sheet.set_column(1, 2, 24)
     sheet.set_column(3, 14, 14)
@@ -261,8 +309,20 @@ def build_workbook(data: WorkbookData, path: Path) -> None:
 
     # Scenarios: each needs its own scheduling run, so these are engine values rather than formulas.
     sheet = sheets["Scenarios"]
-    columns = ["scenario", "status", "gap", "positions", "peak", "committed_days", "unused_hours", "last_week",
-               "total_cost", "target_price", "tm_margin", "note"]
+    columns = [
+        "scenario",
+        "status",
+        "gap",
+        "positions",
+        "peak",
+        "committed_days",
+        "unused_hours",
+        "last_week",
+        "total_cost",
+        "target_price",
+        "tm_margin",
+        "note",
+    ]
     header(sheet, 0, [c.replace("_", " ").capitalize() for c in columns])
     for row, scenario in enumerate(data.scenarios, start=1):
         for col, key in enumerate(columns):
@@ -282,8 +342,7 @@ def build_workbook(data: WorkbookData, path: Path) -> None:
         ("Positions assigned", "=Summary!B2", data.summary.unique_positions),
         ("Peak weekly headcount", "=Summary!B3", data.summary.peak_headcount),
         ("Committed person-days", "=Summary!B4", data.summary.committed_days),
-        ("Assigned hours equal WBS hours (tenths)", "=ROUND(Summary!B6,1)",
-         float(data.summary.assigned_hours)),
+        ("Assigned hours equal WBS hours (tenths)", "=ROUND(Summary!B6,1)", float(data.summary.assigned_hours)),
         ("Delivery cost", "=Pricing!B2", float(data.summary.delivery_cost)),
         ("Total cost", "=Pricing!B4", float(data.summary.total_cost)),
         ("Fixed price", "=Pricing!B5", float(data.summary.target_price)),
@@ -295,19 +354,30 @@ def build_workbook(data: WorkbookData, path: Path) -> None:
         sheet.write_number(row, 2, expected, styles["money"])
         a, b = xl_rowcol_to_cell(row, 1), xl_rowcol_to_cell(row, 2)
         sheet.write_formula(row, 3, f'=IF(ROUND({a}-{b},2)=0,"PASS","FAIL")')
-    sheet.conditional_format(1, 3, len(checks), 3, {"type": "cell", "criteria": "==", "value": '"FAIL"',
-                                                    "format": styles["bad"]})
-    sheet.write(len(checks) + 2, 0, "Engine columns hold the values at generation. After editing inputs they differ "
-                "until the change is imported and re-estimated.", styles["note"])
+    sheet.conditional_format(
+        1, 3, len(checks), 3, {"type": "cell", "criteria": "==", "value": '"FAIL"', "format": styles["bad"]}
+    )
+    sheet.write(
+        len(checks) + 2,
+        0,
+        "Engine columns hold the values at generation. After editing inputs they differ "
+        "until the change is imported and re-estimated.",
+        styles["note"],
+    )
 
     # Meta
     sheet = sheets["Meta"]
     sheet.set_column(0, 0, 24)
     sheet.set_column(1, 1, 80)
-    meta = [("engagement_id", data.engagement_id), ("version", data.version),
-            ("content_sha256", data.content_sha256), ("inputs_sha256", data.inputs_sha256),
-            ("classification", "internal"), ("schedule_status", data.schedule.status),
-            ("solver", data.schedule.report.get("solver", ""))]
+    meta = [
+        ("engagement_id", data.engagement_id),
+        ("version", data.version),
+        ("content_sha256", data.content_sha256),
+        ("inputs_sha256", data.inputs_sha256),
+        ("classification", "internal"),
+        ("schedule_status", data.schedule.status),
+        ("solver", data.schedule.report.get("solver", "")),
+    ]
     for row, (key, value) in enumerate(meta):
         sheet.write(row, 0, key)
         sheet.write(row, 1, value)

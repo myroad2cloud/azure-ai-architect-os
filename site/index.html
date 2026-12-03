@@ -17,6 +17,7 @@
       <a href="#problem">Problem</a>
       <a href="#how">How it works</a>
       <a href="#demo">Demo result</a>
+      <a href="#trace">Cost trace</a>
       <a href="#use">Use it</a>
       <a href="#roadmap">Roadmap</a>
       <a href="https://github.com/myroad2cloud/azure-ai-architect-os/wiki">Wiki</a>
@@ -26,16 +27,18 @@
 
   <header class="hero">
     <p class="pill">In development. Not production ready. Synthetic data only.</p>
-    <h1>Plans staffed with <em>whole people</em>.<br>Figures that <em>reconcile</em>.</h1>
-    <p class="lead">A local-first project for Azure pre-sales and delivery planning. It turns a described scope into a
-      schedule, a cost and an Excel workbook, with every change saved as a new version.</p>
+    <h1>Azure pre-sales estimates you can <em>trace</em></h1>
+    <p class="lead">A local-first prototype for Azure pre-sales and delivery planning. It turns a synthetic migration
+      scope into a schedule staffed with whole people, a cost and an Excel workbook, and saves every change as a new
+      version. A local workbench adds chat and file intake, Microsoft Learn claim checks and draft bid-pack files.
+      Extraction uses fixed rules, with no model and no OCR, and Azure consumption pricing is not built.</p>
     <p class="actions">
-      <a class="button" href="#use">How to use it</a>
-      <a class="button ghost" href="https://github.com/myroad2cloud/azure-ai-architect-os">View the code</a>
+      <a class="button" href="#trace">See the worked cost trace</a>
+      <a class="button ghost" href="#use">Run it locally on Windows</a>
     </p>
     <figure class="window">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>synthetic-demo / staffing plan</span></div>
-      <div class="scroll"><img src="staffing.svg" width="1030" height="750"
+      <div class="scroll" tabindex="0" role="region" aria-label="Staffing chart, scrolls sideways on narrow screens"><img src="staffing.svg" width="1030" height="750"
         alt="Staffing chart: 51 positions across 13 roles over 39 weeks, each with one unbroken bar."></div>
       <figcaption>Generated from the demo estimate. All quantities and rates are made up.</figcaption>
     </figure>
@@ -97,35 +100,114 @@
     <section id="demo">
       <p class="kicker">Demo result</p>
       <h2>It also says when a plan will not fit</h2>
-      <p>The same synthetic programme with a nine-month deadline. Six months did not fit, and neither does a late
-        landing zone: the cheapest plan found leaves no spare time.</p>
-      <div class="table-wrap">
+      <p>The same synthetic programme with a nine-month deadline. Six months did not fit. In the landing-zone case,
+        work that depends on the landing zone cannot start before week 24. The migration waves, held to their weekly
+        limits, then cannot finish before week 39, so the 600-hour hypercare task cannot start inside the 39 weeks.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Scenario results, scrolls sideways on narrow screens">
         <table>
-          <thead><tr><th scope="col">Scenario</th><th scope="col">Result</th><th scope="col">Cost with contingency (USD, made up)</th></tr></thead>
+          <caption class="sr">Five scenarios on the same synthetic programme, with method, solver status and cost.</caption>
+          <thead><tr><th scope="col">Scenario</th><th scope="col">Method</th><th scope="col">Solver status</th><th scope="col">Gap</th><th scope="col">Cost with contingency (USD, made up)</th></tr></thead>
           <tbody>
-            <tr><td>Baseline</td><td><span class="tag done">plan found</span></td><td>1,585,298</td></tr>
-            <tr><td>Cost rates up 5%</td><td><span class="tag done">repriced</span></td><td>1,664,563</td></tr>
-            <tr><td>Productivity 70% instead of 80%</td><td><span class="tag done">plan found</span></td><td>1,716,968</td></tr>
-            <tr><td>Landing zone ready four weeks late</td><td><span class="tag bad">does not fit</span></td><td>none</td></tr>
-            <tr><td>Scope up 10%</td><td><span class="tag done">plan found</span></td><td>1,638,912</td></tr>
+            <tr><td>Baseline</td><td>Reoptimized</td><td><span class="tag warn">Feasible, not proven optimal</span></td><td>13.0%</td><td>1,585,298</td></tr>
+            <tr><td>Cost rates up 5%</td><td>Same plan repriced</td><td><span class="tag info">Repriced, staffing unchanged</span></td><td>13.0%, as baseline</td><td>1,664,563</td></tr>
+            <tr><td>Productivity 70% instead of 80%</td><td>Reoptimized</td><td><span class="tag warn">Feasible, not proven optimal</span></td><td>9.6%</td><td>1,716,968</td></tr>
+            <tr><td>Landing zone four weeks later than in the baseline plan (dependent work starts in week 24)</td><td>Capacity pre-check, no solver run</td><td><span class="tag bad">Proven infeasible under the weekly migration limits</span></td><td>not applicable</td><td>none</td></tr>
+            <tr><td>Scope up 10%</td><td>Reoptimized</td><td><span class="tag warn">Feasible, not proven optimal</span></td><td>10.7%</td><td>1,638,912</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">These are the best plans found within the time limit, not proven cheapest: searching three
-        times longer found one 1.5% cheaper. Do not read the differences as the cost of a change. The scope and
-        all values are made up.</p>
+      <p class="note">Each reoptimized row is a separate time-limited search. Its plan is the best that search found,
+        not the cheapest possible. A longer search on the same inputs found a baseline 1.5% cheaper (1,610,103 at 300
+        seconds, 1,585,298 at 900), so differences between reoptimized rows mix the effect of the change with search
+        luck and are not the cost of a change. Only the repriced row compares like with like, because it keeps the
+        baseline plan. Gap is the solver's own measure of how much cheaper a plan could still be; it is not a
+        forecast.</p>
+      <p class="note">What is recorded: the baseline run used 900 seconds of solver time per stage (1,350 seconds
+        wall limit), 8 workers and a fixed seed. The other searches were started with the same settings in the
+        code, but their settings were not stored, so that is not independently checked. The landing-zone result
+        belongs to that start week, not to delay in general: the baseline plan ends the landing zone in week 19, and a
+        shorter earlier run on the same inputs ended it in week 13, where the same case did have a plan. The capacity
+        check already fails when dependent work cannot start before week 22. The scope and all values are made up.</p>
+
+    </section>
+
+    <section id="trace">
+      <p class="kicker">Cost trace</p>
+      <h2>How one figure is built</h2>
+      <p>Two traces, both from the engine's own code and made-up inputs. First a small worked example that you can
+        check by hand, then the demo baseline.</p>
+      <h3>Worked example: one position, three weeks</h3>
+      <p class="note">40 paid hours a week, one eight-hour public holiday in week 2, USD 100 an hour, 10% contingency,
+        20% gross margin. Planned work is 40, 24 and 40 hours. The engine's policy is that a public holiday is not a
+        committed day and is not paid: that is the middle column. The right-hand column is an illustration of what the
+        figures would be if the holiday were paid. The engine library can price a paid day with no capacity (leave),
+        but the demo does not take leave as an input, so the demo itself never produces the right-hand column.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Worked example, scrolls sideways on narrow screens">
+        <table>
+          <caption class="sr">Worked example: the engine policy with the holiday unpaid, and an illustration with the holiday paid.</caption>
+          <thead><tr><th scope="col">Step</th><th scope="col">Rule</th><th scope="col">Engine policy: holiday unpaid</th><th scope="col">Illustration only: holiday paid</th></tr></thead>
+          <tbody>
+            <tr><td>Paid hours</td><td>committed days x 8</td><td>112</td><td>120</td></tr>
+            <tr><td>Planned work</td><td>40 + 24 + 40</td><td>104</td><td>104</td></tr>
+            <tr><td>Paid idle hours</td><td>capacity minus work</td><td>8</td><td>8</td></tr>
+            <tr><td>Cost</td><td>paid hours x 100</td><td>11,200</td><td>12,000</td></tr>
+            <tr><td>Cost with contingency</td><td>cost x 1.10</td><td>12,320</td><td>13,200</td></tr>
+            <tr><td>Price</td><td>cost with contingency / (1 - 0.20)</td><td>15,400</td><td>16,500</td></tr>
+            <tr><td>Price at USD 110, same plan</td><td>staffing unchanged</td><td>16,940</td><td>18,150</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Demo baseline</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Demo baseline trace, scrolls sideways on narrow screens">
+        <table>
+          <caption class="sr">Demo baseline from work hours to price.</caption>
+          <thead><tr><th scope="col">Step</th><th scope="col">Rule</th><th scope="col">Value (made up)</th></tr></thead>
+          <tbody>
+            <tr><td>Planned work</td><td>sum of task effort</td><td>14,755 hours</td></tr>
+            <tr><td>Paid hours</td><td>2,931 committed days x 8</td><td>23,448 hours</td></tr>
+            <tr><td>Productive capacity</td><td>paid hours x 0.80</td><td>18,758.4 hours</td></tr>
+            <tr><td>Unused capacity</td><td>capacity minus work</td><td>4,003.4 hours</td></tr>
+            <tr><td>Delivery cost</td><td>committed days x day rate, per position</td><td>1,441,180.00</td></tr>
+            <tr><td>Contingency</td><td>10% of delivery cost, once</td><td>144,118.00</td></tr>
+            <tr><td>Cost with contingency</td><td>sum</td><td>1,585,298.00</td></tr>
+            <tr><td>Target price</td><td>cost / (1 - 0.30)</td><td>2,264,711.43</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Margin is gross profit over price, not a markup on cost. The Excel workbook that carries these
+        figures is not published: it holds the full rate table, so it stays local. Run the demo to produce it.</p>
     </section>
 
     <section id="use">
       <p class="kicker">Use it</p>
-      <h2>Run the demo on Windows</h2>
-      <p>You need Git, Python 3.13, <a href="https://docs.astral.sh/uv/">uv</a> and PowerShell. Excel is needed only to
-        recalculate and open the workbook.</p>
-      <pre class="terminal"><code>git clone https://github.com/myroad2cloud/azure-ai-architect-os.git
+      <h2>Run it on Windows</h2>
+      <p>You need Git, Python 3.13, <a href="https://docs.astral.sh/uv/">uv</a> and PowerShell. Excel, Word and
+        PowerPoint are needed only to open the files it writes. Use made-up data only.</p>
+      <h3>1. Set up once</h3>
+      <pre class="terminal" tabindex="0" aria-label="Setup commands, scrolls sideways on narrow screens"><code>git clone https://github.com/myroad2cloud/azure-ai-architect-os.git
 cd azure-ai-architect-os
 uv venv .venv --python 3.13
-uv pip sync requirements.lock --require-hashes --python .venv\Scripts\python.exe
-.venv\Scripts\python.exe -m engines.pipeline estimate synthetic-demo</code></pre>
+uv pip sync requirements.lock --require-hashes --python .venv\Scripts\python.exe</code></pre>
+      <p class="note">These commands download packages from PyPI. The lock file pins every package by hash.</p>
+      <h3>2. Try the workbench</h3>
+      <pre class="terminal" tabindex="0" aria-label="Workbench commands, scrolls sideways on narrow screens"><code>.venv\Scripts\python.exe -m engines.workbench demo
+.venv\Scripts\python.exe -m engines.workbench serve</code></pre>
+      <p class="note">What you should see: <code>demo</code> writes a synthetic input bundle (a chat brief, an RFP, an
+        inventory, an existing proposal, an annex and two other test files) into <code>fixtures\workbench</code> and
+        creates an engagement called <code>lz-migration-demo</code>. <code>serve</code> starts the app on
+        <code>http://127.0.0.1:8780/</code>, on your own computer only, and opens your browser. Stop it with Ctrl+C.</p>
+      <p>In the app, work through the stages in order: Intake, Research, Design, Estimate, Review, Export. Files you
+        choose in the upload control are sent only when you press <strong>Add to engagement</strong>. Research sends
+        read-only queries to Microsoft Learn with product names and public terms only. A full-size estimate runs the
+        solver and takes a few minutes. Every output is a draft.</p>
+      <p><strong>Review is not approval.</strong> An AI assistant's review never counts as a person's, the checklist and
+        approval request files are unsigned, and an approval is a record that a person writes by hand.</p>
+      <h3>3. Or run the estimate on its own</h3>
+      <pre class="terminal" tabindex="0" aria-label="Estimate command, scrolls sideways on narrow screens"><code>.venv\Scripts\python.exe -m engines.pipeline estimate synthetic-demo</code></pre>
+      <p class="note">What you should see: the solver runs for several minutes, then writes files into
+        <code>engagements\synthetic-demo\outputs\internal\</code>. Open the workbook
+        <code>estimate-v0002-&lt;hash&gt;.xlsx</code> first. The hash is a short fingerprint of the inputs, so changed
+        inputs give a new file and nothing is overwritten.</p>
       <figure class="overview">
         <a href="system-overview.svg"><img src="system-overview.svg" width="1200" height="1210" loading="lazy"
           alt="Overview: the problem, the flow from inputs to workbook, five steps to use the system, and what is not built. The same steps are written above and in the wiki."></a>
@@ -137,24 +219,25 @@ uv pip sync requirements.lock --require-hashes --python .venv\Scripts\python.exe
       <p class="kicker">Roadmap</p>
       <h2>What is built and what is not</h2>
       <ol class="timeline">
-        <li class="done"><strong>0.1 Foundation</strong><span>Records, storage, registries. Self-tested.</span></li>
-        <li class="now"><strong>0.2 Estimation</strong><span>Scheduling, costs and Excel work for the demo. Parts of the scope remain.</span></li>
-        <li><strong>0.3 Traceability</strong><span>Requirements, architecture and approvals.</span></li>
-        <li><strong>0.4 Outputs</strong><span>Presentations and documents.</span></li>
-        <li><strong>0.5 Hardening</strong><span>Security, audit and installer.</span></li>
-        <li><strong>1.0 Expansion</strong><span>Not yet scoped.</span></li>
+        <li class="done"><strong>0.1 Foundation</strong><span>Records, storage, staffing validator, website and wiki. Complete, self-tested.</span></li>
+        <li class="now"><strong>0.2 Estimation core</strong><span>Work breakdown, solver scheduling, independent check, costs, margins, scenarios, Excel, resource loading workbook and solution deck. Built and self-tested; awaits owner review.</span></li>
+        <li class="now"><strong>0.3 Azure Pre-Sales Workbench</strong><span>Chat and file intake, design, estimate, read-only Microsoft Learn claim review, draft bid pack for two audiences, reviewer checklist and unsigned approval request. Built and self-tested; awaits owner review.</span></li>
+        <li><strong>0.4 and later</strong><span>More solution packs, live price ingestion, OCR, model extraction, multi-user and hosted use. Not started and not approved.</span></li>
       </ol>
       <div class="notice">
         <h3>Limits</h3>
         <p>Do not use it with customer, employer or personal data: there is no enforced security boundary between
-          engagements. Chat commands, RFP reading and document generation are not built. Tests have been run by the
-          builder only.</p>
+          engagements, and it is for one local user. Extraction uses fixed rules, with no model and no OCR, so a scanned
+          document is reported as needing OCR. Every output is a draft. A Microsoft claim verdict is a reviewer's
+          decision, and an AI review never counts as a person's. The app does not record or check who approved:
+          approvals are plain files. The bid-pack files were not opened in Word, Excel or PowerPoint. Tests have been
+          run by the builder only.</p>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>Personal project. Not affiliated with or endorsed by Microsoft or any employer. Azure is a Microsoft trademark.</p>
+    <p>Personal project. Not affiliated with or endorsed by Microsoft or any employer. Azure is a Microsoft trademark. No open-source licence has been chosen yet, so reuse is not permitted until one is added.</p>
   </footer>
 </body>
 </html>

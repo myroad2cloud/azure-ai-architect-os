@@ -1,0 +1,71 @@
+{
+  "_note": "Design tokens only (colours, font names, sizes) read from the owner's Microsoft partner reference decks: DCO modernization pitch deck, L200 data and AI estate guide, Modernize with Confidence L200 guide, AVD L100 pitch deck. No slide content, images or customer data. Do not use any other file in 'Reference examples'.",
+  "fonts": {
+    "heading": "Segoe UI Semibold",
+    "body": "Segoe UI",
+    "allowed": [
+      "Segoe UI",
+      "Segoe UI Semibold",
+      "Segoe UI Semilight",
+      "Segoe Sans Text",
+      "Segoe Sans Display"
+    ]
+  },
+  "theme": {
+    "dk2": "1F3353",
+    "lt2": "F4F3F5",
+    "accent1": "0078D4",
+    "accent2": "D13F55",
+    "accent3": "6264A7",
+    "accent4": "E9A23B",
+    "accent5": "A8D4EC",
+    "accent6": "1F3353"
+  },
+  "palette": {
+    "dominant_dark": "1F3353",
+    "primary": "0078D4",
+    "secondary": "6264A7",
+    "light_blue": "A8D4EC",
+    "accent": "D13F55",
+    "caution": "E9A23B",
+    "positive": "1E9E6A",
+    "negative": "C0392B",
+    "ink": "323139",
+    "grey": "505050",
+    "neutral_light": "F4F3F5",
+    "line": "D2D0CE",
+    "panel_dark": "2A446F",
+    "on_dark_soft": "C9D8EA",
+    "footer_on_dark": "A9B9D0",
+    "extra": [
+      "FFA38A",
+      "7C76AB",
+      "6B7F9E",
+      "9AA7BA",
+      "C9D8EA",
+      "E3F0FA",
+      "4DA3E0",
+      "FFFFFF",
+      "000000",
+      "0067B8",
+      "5A5AA0",
+      "3E5C86"
+    ]
+  },
+  "type_scale_pt": {
+    "title": 30,
+    "kicker": 12,
+    "body": 14,
+    "card": 12,
+    "caption": 10,
+    "footnote_min": 9,
+    "stat": 48
+  },
+  "reference_patterns": {
+    "backgrounds": "white content slides, navy 1F3353 title, divider and decision slides",
+    "cards": "rounded rectangles in light neutral or light blue tints with a coloured header band",
+    "text": "ink 323139 on light, white on dark, blue 0078D4 for emphasis",
+    "icons": "simple outline-style glyphs inside coloured circles, one colour per icon, kept as editable shapes",
+    "density": "reference decks run 75 to 110 words per slide; ours must stay at or below 100"
+  }
+}

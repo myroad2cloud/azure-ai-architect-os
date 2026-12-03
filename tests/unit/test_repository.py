@@ -88,3 +88,12 @@ def test_demo_cutovers_wait_for_network_and_security_checks():
     cutovers = [t.spec for t in work.tasks if t.spec.cutover]
     assert cutovers and all({"WBS-011", "WBS-013"} <= set(t.depends_on) for t in cutovers)
     assert {r.role for r in spec.retained_roles} == {"project-manager", "delivery-director", "azure-architect"}
+
+
+def test_rl_profile_covers_every_demo_role_and_phase():
+    profile = load_registry(REPO_ROOT, "registry/synthetic-rl-profile.yaml")
+    spec = WorkBreakdownSpec.model_validate(load_yaml(REPO_ROOT / "registry/synthetic-wbs.yaml"))
+    assert set(spec.position_pool) <= set(profile.roles)
+    assert {t.phase for t in spec.tasks} <= {p.id for p in profile.phases}
+    assert {t.id for t in spec.tasks} <= set(profile.labels)
+    assert (profile.status, profile.confirmed_by_approval) == ("confirmed", "APR-012")

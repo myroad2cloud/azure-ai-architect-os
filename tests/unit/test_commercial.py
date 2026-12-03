@@ -20,11 +20,14 @@ def known_case():
         PlanPosition(Position("EN-02", "engineer", "t", frozenset()), 33333),
     )
     problem = SchedulingProblem(weeks, (PlanTask("T1", "architect", 400, (), 1, None, False),), positions, 1, D(8))
-    schedule = Schedule("optimal", (
-        ScheduledPosition("AR-01", (1, 1, 0), {("T1", 0): 400}),
-        ScheduledPosition("EN-01", (0, 1, 1)),
-        ScheduledPosition("EN-02", (0, 0, 0)),
-    ))
+    schedule = Schedule(
+        "optimal",
+        (
+            ScheduledPosition("AR-01", (1, 1, 0), {("T1", 0): 400}),
+            ScheduledPosition("EN-01", (0, 1, 1)),
+            ScheduledPosition("EN-02", (0, 0, 0)),
+        ),
+    )
     return problem, schedule
 
 
@@ -88,7 +91,11 @@ def test_estimation_formulas():
     assert blended_complexity([(D("0.5"), D("0.8")), (D("0.35"), D("1")), (D("0.15"), D("1.5"))]) == D("0.975")
     assert adjusted_effort(D("3000"), D("0.975")) == D("2925.000")
     assert pert(D(2), D(4), D(12)) == D(5)
-    for bad in (lambda: base_effort(-1, D(1)), lambda: pert(D(3), D(2), D(4)),
-                lambda: blended_complexity([(D("0.5"), D(1))]), lambda: adjusted_effort(D(1), D(0))):
+    for bad in (
+        lambda: base_effort(-1, D(1)),
+        lambda: pert(D(3), D(2), D(4)),
+        lambda: blended_complexity([(D("0.5"), D(1))]),
+        lambda: adjusted_effort(D(1), D(0)),
+    ):
         with pytest.raises(ValueError):
             bad()

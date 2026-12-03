@@ -46,8 +46,17 @@ def test_valid_snapshot_accepted():
             lambda d: d.update(
                 clarifications=[
                     {
-                        **{k: d["requirements"][0][k] for k in
-                           ("engagement_id", "owner", "classification", "evidence_ids", "created_at", "updated_at")},
+                        **{
+                            k: d["requirements"][0][k]
+                            for k in (
+                                "engagement_id",
+                                "owner",
+                                "classification",
+                                "evidence_ids",
+                                "created_at",
+                                "updated_at",
+                            )
+                        },
                         "id": "CLR-001",
                         "question": "?",
                         "requirement_ids": ["REQ-999"],

@@ -1,0 +1,6 @@
+Contoso Retail wants to move its datacentre estate to Azure. The board wants go-live by 30 June 2027.
+
+We think there are around 450 servers, about 100 applications and 50 databases. Data must stay in UK South.
+The security team requires ISO 27001 aligned controls. The sponsor is the Chief Information Officer, Dana Reyes.
+
+Nothing about the retail store systems is in scope. Cutover must avoid the November trading change freeze.

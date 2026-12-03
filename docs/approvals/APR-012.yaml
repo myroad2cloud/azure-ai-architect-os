@@ -1,0 +1,16 @@
+id: APR-012
+type: technical-authorization
+decision: approved
+approver: Project owner (the user of this Claude Code session)
+date: 2026-12-02
+evidence: >-
+  Chat reply "RL approved, start the deck" to the RL review that listed the workbook contents, the proposed role
+  labels, service lines and levels, and the next step (installing the PowerPoint library and building the deck).
+scope:
+  - Accept the resource loading workbook for the synthetic demo, including the role labels, service lines and levels
+    as shown in registry/synthetic-rl-profile.yaml.
+  - Start the solution deck (release 0.4 scope for the synthetic demo), under APR-011 which covers installing python-pptx.
+conditions:
+  - Synthetic data only; made-up values. The RL is accepted as a format and demo output, not as a commercial,
+    release or production-readiness approval.
+  - Not authority to commit, push or publish.
