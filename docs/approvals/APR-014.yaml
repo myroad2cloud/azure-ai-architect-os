@@ -1,0 +1,20 @@
+id: APR-014
+type: technical-authorization
+decision: approved
+approver: Project owner (the user of this Claude Code session)
+date: 2026-12-03
+evidence: >-
+  Owner message headed "Authorization and autonomous continuation": "I authorize implementation and validation of Slices
+  3, 4, and 5 in the current VS Code checkout using synthetic data. This includes read-only calls to the official
+  Microsoft Learn MCP endpoint using sanitized public Microsoft product queries."
+scope:
+  - Release 0.3 slices 3 (Learn research and claim review, in-app read-only MCP adapter), 4 (bid pack export: DOCX, XLSX,
+    PPTX, infographic, sales visuals) and 5 (acceptance evaluations E01 to E12), locally, with synthetic data.
+  - Read-only calls to https://learn.microsoft.com/api/mcp (search and fetch) with sanitised public product queries.
+  - Follow the existing dependency policy. No new package was needed (xlsxwriter, python-docx, python-pptx are already locked).
+conditions:
+  - Synthetic data only (APR-001). No real customer data.
+  - Keep remote Git, publication, cloud deployment, licensing and external sharing out of scope.
+  - Not authority to commit, push, publish or release. Everything stays local and unstaged.
+  - Not an approval of any estimate, assumption, claim verdict or customer issue. A sample pack stays a draft until a
+    person reviews the claims and records an approval bound to the snapshot and audience.

@@ -1,0 +1,16 @@
+id: APR-015
+type: technical-authorization
+decision: approved
+approver: Project owner (the user of this Claude Code session)
+date: 2026-12-03
+evidence: >-
+  Owner message "run the above prompt" (the "human review and approval-binding path" prompt), followed by the owner's answer
+  "Yes, record APR-015 quoting my message (Recommended)" to the question whether the slice is authorised and how it is recorded.
+scope:
+  - Release 0.3 follow-on slice, locally, with synthetic data: reviewer checklist, unsigned approval request, human-only
+    claim review attestation, approval binding checks, Review screen changes, acceptance evaluation E13.
+conditions:
+  - Synthetic data only (APR-001). No new dependency, installer, MCP connection or network call beyond APR-014.
+  - The app never writes, signs or infers an approval. A request file is `decision: pending`; a person records APR-0NN by hand.
+  - Not authority to commit, push, publish or release; everything stays local and unstaged.
+  - Not an approval of any estimate, assumption, claim verdict or customer issue.
