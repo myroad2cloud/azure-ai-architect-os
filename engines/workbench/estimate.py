@@ -6,6 +6,7 @@ packages, and manual consumption and third-party lines (unpriced scope stays vis
 """
 
 import json
+import re
 import shutil
 import threading
 import traceback
@@ -75,6 +76,11 @@ def precheck(ws: Workspace) -> list[str]:
     if assumptions.calendar.mobilisation_date.weekday() != 0:
         problems.append("the mobilisation date must be a Monday")
     return problems
+
+
+def changed_input(note: str) -> str:
+    """The first sentence of a scenario note. A full stop inside a number ("factor 0.70") does not end it."""
+    return re.split(r"\.(?:\s|$)", note, maxsplit=1)[0]
 
 
 class EstimateService:
@@ -260,7 +266,7 @@ class EstimateService:
                     "scenario": r["scenario"],
                     "status": r["status"],
                     "method": r.get("method", "not recorded (older estimate)"),
-                    "changed_input": r["note"].split(".")[0],
+                    "changed_input": changed_input(r["note"]),
                     "gap": r.get("gap"),
                     "total_cost": r.get("total_cost"),
                     "run": r.get("run"),

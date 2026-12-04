@@ -415,6 +415,7 @@ class BidDeck(Deck):
             WHEN,
             WHEN,
         )
+        core.last_modified_by = AUTHOR  # the template default names a person from the template's own history
         core.comments = ""
         self.number, self.slide = 0, None
 

@@ -69,6 +69,7 @@ class Deck:
         self.layouts = prepare_template(self.prs)
         self.prs.core_properties.title = f"Solution deck: {inputs.data.engagement_id} (synthetic)"
         self.prs.core_properties.author = "Azure AI Architect OS (draft)"
+        self.prs.core_properties.last_modified_by = "Azure AI Architect OS (draft)"
         self.prs.core_properties.created = datetime(2027, 1, 1)
         self.prs.core_properties.modified = datetime(2027, 1, 1)
         self.number = 0
