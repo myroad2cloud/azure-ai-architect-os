@@ -2,9 +2,9 @@
 
 Local-first platform for Azure pre-sales, architecture and delivery work. AI interprets and proposes; deterministic code calculates, schedules and validates; humans approve.
 
-## Project scope and current state (updated 2026-12-04, Tools Hub merged and live)
+## Project scope and current state (updated 2026-12-04, PR #9 merged)
 
-Everything through release 0.3 and the APR-015 slice is **merged into `main` and published**. `main` is at `30ba6be` (remote `origin` = https://github.com/myroad2cloud/azure-ai-architect-os, owner account `myroad2cloud`). The only untracked item is `Prompt/` (the owner's private prompt folder; it stays out of Git unless the owner decides otherwise). Read `docs/workbench/OWNER-REVIEW-0.3.md` and `docs/validation/release-0.3.md` first in a new session. `docs/workbench/HANDOFF.md` and `docs/workbench/COMMIT-PLAN.md` are history: they were written before the merge and still say "nothing is committed", which is out of date. Synthetic data only; the repo holds no customer data.
+Everything through release 0.3 and the APR-015 slice is **merged into `main` and published**. `main` is at `152ffeb` (remote `origin` = https://github.com/myroad2cloud/azure-ai-architect-os, owner account `myroad2cloud`). The only untracked item is `Prompt/` (the owner's private prompt folder; it stays out of Git unless the owner decides otherwise). Read `docs/workbench/OWNER-REVIEW-0.3.md` and `docs/validation/release-0.3.md` first in a new session. `docs/workbench/HANDOFF.md` and `docs/workbench/COMMIT-PLAN.md` are history: they were written before the merge and still say "nothing is committed", which is out of date. Synthetic data only; the repo holds no customer data.
 
 **Git and GitHub history (all by merge commit, no squash, no `--admin`)**
 - PR #1 `release-0.3-workbench-and-site`, merge `55e2d64` (2026-12-03): six commits covering the estimator core, deck engine, workbench slices 1 to 5, APR-015, docs and the first site update.
@@ -15,6 +15,7 @@ Everything through release 0.3 and the APR-015 slice is **merged into `main` and
 - PR #6 `roles-and-bands`, merge `5884573` (2026-12-04): employee bands (see Roles and bands). Gates PASS (311 passed, 1 skipped). The owner approved each push and merge in the chat; the prompt Approval blocks stay blank.
 - PR #7 `site-style-pass`, merge `00b7ed5` (2026-12-04): the site style pass (see Website). Built and checked in a separate git worktree (`E:\azure-ai-architect-os-style`, branch `site-style-pass`, with a `.venv` junction to the main checkout's `.venv`) so it stayed apart from the uncommitted hub work. Gates PASS (310 passed, 2 skipped). The owner approved the push and the merge in the chat.
 - PR #8 `presales-tools-hub`, merge `30ba6be` (2026-12-04): the Pre-Sales Tools Hub (see Pre-Sales Tools Hub). Four commits (`8283e97` engine fixes, `beb95d8` the hub, `ccd2581` docs, `a58b613` line-endings fix). Gates PASS before the last two small commits (421 passed, 1 skipped). The owner approved the commit, the push and draft PR, and the merge, each in the chat. The Pages deploy succeeded; live check: all 12 pages and data files return 200, all 6 pack downloads match the manifest SHA-256, and the Checker, Explorer, Claim Review and Pack pages run in Chromium.
+- PR #9 `claude-md-hub-status`, merge `152ffeb` (2026-12-04): documentation only (this file brought up to date after PR #8). The owner approved the push and draft PR and the merge, each in the chat. No Pages deploy ran, because only `CLAUDE.md` changed and the workflow deploys `site/**` only. Gates were not re-run for it.
 - Feature branches are left on the remote. GitHub shows no automated checks on PRs, so the local gates are the only evidence. Pages deploys `site/` only, on merges to `main` under `site/**` (`.github/workflows/pages.yml`); each deploy was checked live.
 
 **Releases**
