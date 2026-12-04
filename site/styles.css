@@ -141,7 +141,7 @@ code { font-family: ui-monospace, Consolas, monospace; }
 .bar span { margin-left: 0.75rem; font-size: 0.9rem; color: var(--muted); }
 .window img { display: block; width: 100%; }
 .scroll { overflow-x: auto; }
-.scroll img { margin: 0 auto; min-width: 44rem; }
+.scroll img { margin: 0 auto; min-width: 67rem; }
 .scroll:focus-visible, .table-wrap:focus-visible, .terminal:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
 figcaption { padding: 0.8rem 1rem; font-size: 1.05rem; }
 
