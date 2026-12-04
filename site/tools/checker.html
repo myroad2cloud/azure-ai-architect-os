@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Edit a made-up staffing plan in your browser and check whole-position assignments, one continuous block per position and peak weekly demand. Synthetic data only.">
+  <title>Resource Loading Checker: Azure AI Architect OS</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="top" aria-label="Main">
+    <a class="brand" href="../index.html"><span class="mark" aria-hidden="true"></span>Azure AI Architect OS</a>
+    <div class="links">
+      <a href="../index.html">Back to overview</a>
+      <a href="../evidence.html">Evidence</a>
+      <a class="button small" href="../index.html#try">Run it locally</a>
+    </div>
+  </nav>
+
+  <header class="hero tool-head">
+    <p class="pill">Synthetic data only. Runs in your browser.</p>
+    <h1>Resource Loading Checker</h1>
+    <p class="lead">Edit a made-up staffing plan and see at once whether every position is a whole person in one continuous block.</p>
+  </header>
+
+  <main id="main">
+    <noscript>
+      <section class="band-dark"><p>This tool needs JavaScript, which runs only in your browser. The published staffing plan is also available as a download: <a href="data/published-staffing.csv" download>published-staffing.csv</a>.</p></section>
+    </noscript>
+
+    <section id="result" class="band-dark" aria-labelledby="result-h">
+      <p class="kicker">Result</p>
+      <h2 id="result-h">Peak staffing at a glance</h2>
+
+      <div class="toolbar">
+        <label for="dataset">Data</label>
+        <select id="dataset">
+          <option value="published">Published scenario</option>
+          <option value="practice">Practice example (standalone)</option>
+        </select>
+      </div>
+
+      <ul class="chips" aria-label="Where these figures come from">
+        <li class="chip published" id="chip-mode">Published scenario</li>
+        <li class="chip draft" id="chip-snapshot">Snapshot not loaded</li>
+        <li class="chip draft">Draft, not approved</li>
+      </ul>
+
+      <ul class="tiles" aria-label="Summary">
+        <li class="tile"><span class="label">Peak concurrent headcount</span><span class="value" id="tile-peak">-</span><span class="hint" id="hint-peak"></span></li>
+        <li class="tile"><span class="label">Peak weeks</span><span class="value small" id="tile-weeks">-</span><span class="hint" id="hint-weeks">Weeks that reach the peak</span></li>
+        <li class="tile"><span class="label">Total assigned positions</span><span class="value" id="tile-assigned">-</span><span class="hint" id="hint-assigned"></span></li>
+      </ul>
+
+      <p class="verdict" id="verdict" role="status" aria-live="polite">Loading the staffing plan.</p>
+      <p class="privacy" id="edits-note">Your edits stay in this page. They are not saved and not sent anywhere. Nothing here changes the published figures or the saved snapshot.</p>
+
+      <div id="recovery" class="recovery" hidden>
+        <p id="recovery-text">The sample data could not be loaded.</p>
+        <button type="button" class="small-button" id="reload">Reload</button>
+        <button type="button" class="small-button" id="use-practice">Use the practice example</button>
+        <a class="small-button" href="../index.html">Back to overview</a>
+      </div>
+
+      <div class="explain">
+        <p><strong>Valid staffing grid</strong> means the grid follows the rules this page checks: a unique position ID, a value in every week, only Assigned or Unassigned, one continuous block per position, and no role split across positions.</p>
+        <p><strong>Feasible delivery schedule</strong> is a different question. The Python solver decides it, using capacity, dependencies and change windows. This page does not.</p>
+      </div>
+
+      <ul class="problems" id="problems" aria-label="Problems to fix" hidden></ul>
+    </section>
+
+    <section id="timeline" class="band-light" aria-labelledby="timeline-h">
+      <p class="kicker">Timeline</p>
+      <h2 id="timeline-h">Weekly headcount</h2>
+      <div class="chart-box" id="chart" aria-hidden="false"></div>
+      <ul class="legend" id="legend">
+        <li><i></i>Weekly headcount</li>
+        <li><i class="peak"></i>Peak week</li>
+        <li id="legend-hol" hidden><i class="hol"></i>H: reduced-capacity week (a public holiday). It changes capacity, not who is committed.</li>
+      </ul>
+      <p id="chart-text" class="legend-note"></p>
+      <h3>Headcount by role</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Weekly headcount by role, scrolls sideways" id="role-table"></div>
+    </section>
+
+    <section id="edit" class="band-light" aria-labelledby="edit-h">
+      <p class="kicker">Edit</p>
+      <h2 id="edit-h">Edit the plan (sandbox)</h2>
+      <p class="sub">Choose Assigned or Unassigned for each position and week. Underneath, the data stays 1 and 0.</p>
+
+      <div class="toolbar">
+        <span class="view-switch" role="radiogroup" aria-label="How to edit">
+          <label><input type="radio" name="view" value="grid" id="view-grid"><span>Grid</span></label>
+          <label><input type="radio" name="view" value="one" id="view-one"><span>One position</span></label>
+        </span>
+        <button type="button" class="small-button" id="reset">Reset to published</button>
+        <a class="small-button" href="data/practice-example.csv" download>Download the practice example (CSV)</a>
+        <a class="small-button" href="data/published-staffing.csv" download>Download the published plan (CSV)</a>
+      </div>
+      <p class="legend-note" id="edit-summary"></p>
+
+      <div id="grid-view">
+        <div class="grid-wrap" id="grid-wrap" tabindex="0" role="region" aria-label="Staffing grid, scrolls inside this box"></div>
+        <p class="legend-note">Use the arrow keys to move between cells. Press Space or Enter to switch a cell between Assigned (A) and Unassigned (.).</p>
+      </div>
+
+      <div id="one-view" class="one" hidden>
+        <div class="toolbar">
+          <label for="pos-select">Position</label>
+          <select id="pos-select"></select>
+          <button type="button" class="small-button" id="pos-prev">Previous</button>
+          <button type="button" class="small-button" id="pos-next">Next</button>
+          <button type="button" class="small-button" id="pos-remove">Remove this position</button>
+        </div>
+        <ul class="weeks-list" id="weeks-list" aria-label="Weeks for this position"></ul>
+      </div>
+
+      <form class="add" id="add-form" autocomplete="off">
+        <label>New position ID<input type="text" id="new-id" placeholder="MIG-ENG-09" maxlength="24"></label>
+        <label>Role<select id="new-role"></select></label>
+        <button type="submit" class="small-button primary">Add position</button>
+      </form>
+      <p class="legend-note">A new position starts with every week Unassigned. Try an ID that is already in use, or one such as "A1", to see the checks.</p>
+
+      <details>
+        <summary><span>Edit as text (advanced)</span></summary>
+        <p>One position per line: <code>ID,Role,0,1,1,0</code>. A value such as 0.5, -1 or a blank is rejected and named.</p>
+        <label class="sr" for="text-area">Staffing plan as text</label>
+        <textarea id="text-area" spellcheck="false"></textarea>
+        <p>
+          <button type="button" class="small-button" id="fill-text">Copy the plan into the box</button>
+          <button type="button" class="small-button primary" id="apply-text">Check this text</button>
+        </p>
+        <p id="text-note" class="legend-note" role="status" aria-live="polite"></p>
+      </details>
+    </section>
+
+    <section id="more" class="band-dark">
+      <p class="kicker">Next</p>
+      <h2>Where the numbers come from</h2>
+      <p class="sub">The published scenario is one saved synthetic snapshot. Its costs, schedule and solver status come from Python, not from this page.</p>
+      <p><a class="more" href="../evidence.html">See the scenarios and the cost trace</a></p>
+      <p><a class="more" href="../index.html#try">Run the full workbench on your own PC</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="../index.html">Overview</a> · <a href="../evidence.html">Evidence</a> · <a href="https://github.com/myroad2cloud/azure-ai-architect-os">GitHub</a></p>
+    <p>Personal project. Not affiliated with or endorsed by Microsoft or any employer. Azure is a Microsoft trademark. No open-source licence has been chosen yet, so reuse is not permitted until one is added.</p>
+  </footer>
+
+  <script src="staffing-core.js"></script>
+  <script src="checker.js"></script>
+</body>
+</html>

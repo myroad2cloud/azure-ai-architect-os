@@ -2,3 +2,5 @@
 # Engagement files are hashed; Git must not convert their bytes.
 engagements/** -text
 *.ps1 text eol=crlf
+# The sample pack is hashed in pack.json and inside its ZIP; Git must not convert its bytes.
+site/tools/pack/** -text

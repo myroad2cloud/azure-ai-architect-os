@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Five made-up Azure claims, each checked against fetched Microsoft Learn text, with a verdict, conditions and proposed wording. An AI-assisted draft, not a person's review. Synthetic data only.">
+  <title>Azure Claim Review Demo: Azure AI Architect OS</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="top" aria-label="Main">
+    <a class="brand" href="../index.html"><span class="mark" aria-hidden="true"></span>Azure AI Architect OS</a>
+    <div class="links">
+      <a href="../index.html">Back to overview</a>
+      <a href="../evidence.html">Evidence</a>
+      <a class="button small" href="../index.html#try">Run it locally</a>
+    </div>
+  </nav>
+
+  <header class="hero tool-head">
+    <p class="pill">Synthetic data only. Runs in your browser.</p>
+    <h1>Azure Claim Review Demo</h1>
+    <p class="lead">See how a statement in a proposal is checked against Microsoft Learn before it reaches a customer.</p>
+  </header>
+
+  <main id="main">
+    <noscript>
+      <section class="band-dark"><p>This tool needs JavaScript, which runs only in your browser. It shows five made-up claims from one saved synthetic snapshot.</p></section>
+    </noscript>
+
+    <section id="result" class="band-dark" aria-labelledby="result-h">
+      <p class="kicker">Result</p>
+      <h2 id="result-h">What the review found</h2>
+      <ul class="chips" aria-label="Where these verdicts come from">
+        <li class="chip published" id="chip-snapshot">Snapshot not loaded</li>
+        <li class="chip draft">AI-assisted draft, not a person's review</li>
+        <li class="chip draft">Draft, not approved</li>
+      </ul>
+      <ul class="tiles" aria-label="Summary" id="claim-tiles"></ul>
+      <p class="verdict" id="verdict" role="status" aria-live="polite">Loading the claims.</p>
+      <div id="recovery" class="recovery" hidden>
+        <p id="recovery-text">The sample claims could not be loaded.</p>
+        <button type="button" class="small-button" id="reload">Reload</button>
+        <a class="small-button" href="../index.html">Back to overview</a>
+      </div>
+      <div class="explain">
+        <p><strong>Verified</strong> needs a fetched Microsoft Learn source. A statement with no fetched source stays <strong>Unverified</strong>.</p>
+        <p>These verdicts are an AI-assisted draft. No person has reviewed or approved them, and nothing here approves a claim for a customer.</p>
+      </div>
+    </section>
+
+    <section id="review" class="band-light" aria-labelledby="review-h">
+      <p class="kicker">Review</p>
+      <h2 id="review-h">Claims and evidence</h2>
+      <div class="claims-layout">
+        <ul class="claim-list" id="claim-list" aria-label="Claims"></ul>
+        <article class="claim-detail" id="claim-detail" tabindex="-1" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section id="more" class="band-dark">
+      <p class="kicker">Next</p>
+      <h2>Run a live lookup yourself</h2>
+      <p class="sub">This page makes no lookups. It shows saved results. The local workbench can run a read-only Microsoft Learn lookup using public terms only.</p>
+      <p><a class="more" href="../index.html#try">Run the full workbench on your own PC</a></p>
+      <p><a class="more" href="checker.html">Try the Resource Loading Checker</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="../index.html">Overview</a> · <a href="../evidence.html">Evidence</a> · <a href="https://github.com/myroad2cloud/azure-ai-architect-os">GitHub</a></p>
+    <p>Personal project. Not affiliated with or endorsed by Microsoft or any employer. Azure is a Microsoft trademark. No open-source licence has been chosen yet, so reuse is not permitted until one is added.</p>
+  </footer>
+
+  <script src="claims.js"></script>
+</body>
+</html>

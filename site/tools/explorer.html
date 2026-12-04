@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Pick a requirement from a made-up RFP and follow it to a decision, a gate, a work package, staffing and an estimate line. Synthetic data only.">
+  <title>RFP-to-Estimate Explorer: Azure AI Architect OS</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="top" aria-label="Main">
+    <a class="brand" href="../index.html"><span class="mark" aria-hidden="true"></span>Azure AI Architect OS</a>
+    <div class="links">
+      <a href="../index.html">Back to overview</a>
+      <a href="../evidence.html">Evidence</a>
+      <a class="button small" href="../index.html#try">Run it locally</a>
+    </div>
+  </nav>
+
+  <header class="hero tool-head">
+    <p class="pill">Synthetic data only. Runs in your browser.</p>
+    <h1>RFP-to-Estimate Explorer</h1>
+    <p class="lead">Pick a requirement from a made-up RFP and follow it to the work, the people and the estimate. A gap in the chain is shown, not hidden.</p>
+  </header>
+
+  <main id="main">
+    <noscript>
+      <section class="band-dark"><p>This tool needs JavaScript, which runs only in your browser. It shows one saved synthetic snapshot.</p></section>
+    </noscript>
+
+    <section id="result" class="band-dark" aria-labelledby="result-h">
+      <p class="kicker">Result</p>
+      <h2 id="result-h">One requirement, followed through</h2>
+      <ul class="chips" aria-label="Where these figures come from">
+        <li class="chip published" id="chip-snapshot">Snapshot not loaded</li>
+        <li class="chip draft">Draft, not approved</li>
+        <li class="chip draft">Links are curated demo links, not recorded in the source data</li>
+      </ul>
+      <ul class="tiles" aria-label="Summary" id="summary-tiles"></ul>
+      <p class="verdict" id="verdict" role="status" aria-live="polite">Loading the sample case.</p>
+      <div id="recovery" class="recovery" hidden>
+        <p id="recovery-text">The sample data could not be loaded.</p>
+        <button type="button" class="small-button" id="reload">Reload</button>
+        <a class="small-button" href="index.html">Back to Tools</a>
+      </div>
+      <div class="toolbar">
+        <label for="req-select">Requirement</label>
+        <select id="req-select"></select>
+      </div>
+    </section>
+
+    <section id="chain-section" class="band-light" aria-labelledby="chain-h">
+      <p class="kicker">Trace</p>
+      <h2 id="chain-h">From requirement to estimate</h2>
+      <ol class="chain" id="chain"></ol>
+    </section>
+
+    <section id="scenarios-section" class="band-dark" aria-labelledby="scen-h">
+      <p class="kicker">Scenarios</p>
+      <h2 id="scen-h">What changed between scenarios</h2>
+      <p class="sub">Each scenario states its changed input, its method and the solver status. Money per work package and per position is not published.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Scenarios, scrolls sideways" id="scenario-table"></div>
+    </section>
+
+    <section id="more" class="band-light">
+      <p class="kicker">Next</p>
+      <h2>Check the staffing or a claim</h2>
+      <p><a class="more" href="checker.html">Open the Resource Loading Checker</a></p>
+      <p><a class="more" href="claims.html">Open the Claim Review Demo</a></p>
+      <p><a class="more" href="../evidence.html">See the scenarios and the cost trace</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="../index.html">Overview</a> · <a href="../evidence.html">Evidence</a> · <a href="https://github.com/myroad2cloud/azure-ai-architect-os">GitHub</a></p>
+    <p>Personal project. Not affiliated with or endorsed by Microsoft or any employer. Azure is a Microsoft trademark. No open-source licence has been chosen yet, so reuse is not permitted until one is added.</p>
+  </footer>
+
+  <script src="explorer.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Pre-Sales Tools Hub: curated links from each requirement to a decision, a gate and work packages.
+# SYNTHETIC. These links are NOT recorded in the engagement data (the snapshot has no requirement-to-gate link).
+# They were proposed by Claude Code on 2026-12-04 and have not been reviewed by a person. The hub labels them so.
+# The generator checks every ID against the pinned snapshot and fails if a link does not resolve.
+snapshot:
+  id: SNAP-002
+  sha256: 0d4e8c87385bfa42b4b7f6525006bca8151e736e7c357edf6b274cdd7475f72f
+status: curated-demo-link-not-reviewed-by-a-person
+
+# Rule applied by the generator to each requirement:
+#   traced  = an accepted decision, a gate and at least one work package, and the gate follows one of those work packages
+#   partial = some of the three, or a "via" explanation
+#   missing = none of them
+requirements:
+  REQ-001: {gate: G1, note: "Held as a requirement for the baseline. No decision or work package records the region."}
+  REQ-002: {gate: G3, work_packages: [WBS-012, WBS-013], open_decision: "Security baseline", note: "The security baseline decision is still open."}
+  REQ-003: {gate: G5, work_packages: [WBS-015], via: "Change-freeze windows are a scheduler input", note: "No decision records the freeze."}
+  REQ-004: {decision: DEC-004, gate: G3, work_packages: [WBS-005, WBS-006]}
+  REQ-005: {via: "Target end date is an input of the schedule, not a work package", note: "Checked by the scheduler."}
+  REQ-006: {decision: DEC-001, gate: G3, work_packages: [WBS-005, WBS-010, WBS-011]}
+  REQ-007: {decision: DEC-004, gate: G4, work_packages: [WBS-006]}
+  REQ-008: {gate: G1, note: "Same region requirement as REQ-001, from the RFP."}
+  REQ-009: {claims: [CLM-001], note: "A statement from an earlier proposal. It is a claim under review, not a customer requirement."}
+  REQ-010: {gate: G6, work_packages: [WBS-009, WBS-016], note: "No decision records the monitoring approach."}
+  REQ-011: {note: "No decision, gate or work package covers backup retention."}
+  REQ-012: {gate: G6, work_packages: [WBS-009], note: "No decision records the hypercare approach."}
+
+# Artifact kinds each trace points to. The sample pack checkpoint checks these exist in the export manifest.
+artifacts: [proposal, estimate, deck]
