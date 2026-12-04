@@ -24,64 +24,57 @@
   </nav>
 
   <header class="hero" id="what">
-    <p class="pill">In development. Not production ready. Synthetic data only.</p>
-    <h1>From a client brief to a costed Azure plan, <em>checked and traceable.</em></h1>
-    <p class="lead">A local tool for Azure pre-sales teams. The demo data is made up.</p>
-    <ol class="flow" aria-label="What goes in and what comes out">
-      <li>
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h17l8 8v30H12z"/><path d="M29 5v8h8"/><path d="M18 22h14M18 29h14M18 36h8"/></svg>
-        <strong>Brief or RFP</strong><span>Chat notes and files go in.</span>
-      </li>
-      <li>
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10v28h36"/><path d="M12 16h16M18 25h18M24 34h14"/></svg>
-        <strong>Plan and price</strong><span>Whole people, one block each, costed.</span>
-      </li>
-      <li>
-        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="14" width="28" height="29" rx="3"/><path d="M15 8h26v29"/><path d="M16 24h14M16 31h14"/></svg>
-        <strong>Bid pack</strong><span>Word, Excel and slides, as drafts.</span>
-      </li>
-    </ol>
-    <p class="actions">
-      <a class="button" href="#see">See it in 4 steps</a>
-      <a class="button ghost" href="#try">Run it</a>
-    </p>
+    <div class="hero-text">
+      <p class="pill">In development. Not production ready. Synthetic data only.</p>
+      <h1>From a client brief to a costed Azure plan, <em>checked and traceable.</em></h1>
+      <p class="lead">A local tool for Azure pre-sales teams. The demo data is made up.</p>
+      <ol class="flow" aria-label="What goes in and what comes out">
+        <li>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h17l8 8v30H12z"/><path d="M29 5v8h8"/><path d="M18 22h14M18 29h14M18 36h8"/></svg>
+          <strong>Brief or RFP</strong><span>Chat notes and files go in.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10v28h36"/><path d="M12 16h16M18 25h18M24 34h14"/></svg>
+          <strong>Plan and price</strong><span>Whole people, one block each, costed.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="14" width="28" height="29" rx="3"/><path d="M15 8h26v29"/><path d="M16 24h14M16 31h14"/></svg>
+          <strong>Bid pack</strong><span>Word, Excel and slides, as drafts.</span>
+        </li>
+      </ol>
+      <p class="actions">
+        <a class="button" href="#see">See it in 4 steps</a>
+        <a class="button ghost" href="#try">Run it</a>
+      </p>
+    </div>
+    <figure class="window hero-shot">
+      <img src="step-estimate.webp" width="745" height="975" alt="Workbench Estimate screen: solver status, and staffing totals for 56 whole positions, one continuous block each.">
+    </figure>
   </header>
 
   <main id="main">
     <section id="see">
       <p class="kicker">See it</p>
       <h2>Four steps, one screen each</h2>
-      <div class="tabs">
-        <input class="sr" type="radio" name="step" id="s1" checked aria-label="Step 1, Intake">
-        <input class="sr" type="radio" name="step" id="s2" aria-label="Step 2, Design">
-        <input class="sr" type="radio" name="step" id="s3" aria-label="Step 3, Estimate">
-        <input class="sr" type="radio" name="step" id="s4" aria-label="Step 4, Export">
-        <div class="tablist" aria-hidden="true">
-          <label for="s1"><b>1</b>Intake</label>
-          <label for="s2"><b>2</b>Design</label>
-          <label for="s3"><b>3</b>Estimate</label>
-          <label for="s4"><b>4</b>Export</label>
-        </div>
-        <div class="panels">
-          <figure class="panel p1 window">
-            <img src="step-intake.webp" width="1184" height="323" alt="Workbench Intake screen: a date conflict between a chat note, 30 June 2027, and an RFP, 30 September 2027, marked resolved.">
-            <figcaption>Add a brief or files. Conflicting dates are flagged for you to resolve.</figcaption>
-          </figure>
-          <figure class="panel p2 window">
-            <img src="step-design.webp" width="1200" height="620" alt="Workbench Design screen: effort drivers such as application and database counts, and unpriced design choices." loading="lazy">
-            <figcaption>Confirm the sizes and design choices. Open gaps stay visible.</figcaption>
-          </figure>
-          <figure class="panel p3 window">
-            <img src="step-estimate.webp" width="1200" height="620" alt="Workbench Estimate screen: solver status and staffing totals for whole positions, one continuous block each." loading="lazy">
-            <figcaption>A solver staffs whole people, one block each, and reports its own status.</figcaption>
-          </figure>
-          <figure class="panel p4 window">
-            <img src="step-export.webp" width="1200" height="420" alt="Workbench Export screen: choose a saved snapshot, an audience, and Word, Excel, slide and picture outputs." loading="lazy">
-            <figcaption>Build draft Word, Excel and slide files from one saved snapshot.</figcaption>
-          </figure>
-        </div>
-      </div>
-      <p class="note">The screens come from a made-up demo run. Their figures differ from the Evidence page.</p>
+      <ol class="screens">
+        <li>
+          <div class="screen-text"><b>1</b><h3>Intake</h3><p>Add a brief or files. Conflicting dates are flagged for you to resolve.</p></div>
+          <figure class="window"><img src="step-intake.webp" width="745" height="1005" alt="Workbench Intake screen: a date conflict between a chat note, 30 June 2027, and an RFP, 30 September 2027, marked resolved." loading="lazy"></figure>
+        </li>
+        <li>
+          <div class="screen-text"><b>2</b><h3>Design</h3><p>Confirm the sizes and design choices. Open gaps stay visible.</p></div>
+          <figure class="window"><img src="step-design.webp" width="745" height="1130" alt="Workbench Design screen: effort drivers such as application, database and VM counts, and unpriced design choices." loading="lazy"></figure>
+        </li>
+        <li>
+          <div class="screen-text"><b>3</b><h3>Estimate</h3><p>A solver staffs whole people, one block each, and reports its own status.</p></div>
+          <figure class="window"><img src="step-estimate.webp" width="745" height="975" alt="Workbench Estimate screen: solver status and staffing totals for whole positions, one continuous block each." loading="lazy"></figure>
+        </li>
+        <li>
+          <div class="screen-text"><b>4</b><h3>Export</h3><p>Build draft Word, Excel and slide files from one saved snapshot.</p></div>
+          <figure class="window"><img src="step-export.webp" width="745" height="570" alt="Workbench Export screen: choose a saved snapshot, an audience, and Word, Excel, slide and picture outputs." loading="lazy"></figure>
+        </li>
+      </ol>
+      <p class="note">Screens are from a separate made-up run, so their totals differ from the Evidence page.</p>
     </section>
 
     <section id="why">
@@ -97,7 +90,7 @@
           <h3>Real people only</h3><p>Every role is a whole person in one unbroken block.</p>
         </li>
         <li>
-          <svg viewBox="0 0 200 80" aria-hidden="true"><rect x="14" y="26" width="56" height="28" rx="4" fill="#8f7bff"/><rect x="72" y="26" width="52" height="28" rx="4" fill="none" stroke="#ffe2a3" stroke-width="2.5" stroke-dasharray="6 4"/><rect x="126" y="26" width="60" height="28" rx="4" fill="#8f7bff"/><path d="M98 62v8" stroke="#ffe2a3" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 200 80" aria-hidden="true"><rect x="14" y="26" width="56" height="28" rx="4" fill="#8f7bff"/><rect x="72" y="26" width="52" height="28" rx="4" fill="none" stroke="#ffe2a3" stroke-width="2.5" stroke-dasharray="6 4"/><rect x="126" y="26" width="60" height="28" rx="4" fill="#8f7bff"/></svg>
           <h3>Idle cost shown</h3><p>Paid waiting time between tasks stays visible and costed.</p>
         </li>
         <li>
@@ -109,20 +102,28 @@
 
     <section id="answer">
       <p class="kicker">What it tells you</p>
-      <h2>It says when a plan will not fit</h2>
-      <ul class="stats" aria-label="Demo figures">
-        <li><strong>14,755</strong><span>hours of demo work</span></li>
-        <li><strong>51</strong><span>positions assigned</span></li>
-        <li><strong>39</strong><span>weeks</span></li>
-        <li><strong>0</strong><span>fractional or split assignments</span></li>
-      </ul>
-      <p class="sub">Demo case: the landing zone is four weeks later. Work that depends on it cannot start before week 24. The migration waves then cannot finish before week 39.</p>
-      <div class="track" aria-hidden="true"><span class="seg-a">Weeks 1 to 23</span><span class="seg-b">Weeks 24 to 39</span><span class="seg-c">Past 39</span></div>
-      <ul class="key">
-        <li>Weeks 1 to 23: work that depends on the landing zone cannot start.</li>
-        <li class="k-b">Weeks 24 to 39: the migration waves, held to their weekly limits.</li>
-        <li class="k-c">Past week 39: the 600-hour hypercare task cannot start inside the 39 weeks. <span class="tag bad">Proven infeasible</span></li>
-      </ul>
+      <h2>It tells you when a plan will not fit</h2>
+      <p class="sub">Same made-up programme. Push the landing zone back four weeks and the plan breaks.</p>
+      <div class="plans">
+        <div class="ruler" aria-hidden="true"><span>Week 1</span><span>Week 39: end of the plan window</span></div>
+        <div class="plan">
+          <p class="plan-head"><strong>A. Baseline</strong> <span class="tag done">Fits</span> <span class="plan-status">feasible, not proven optimal</span></p>
+          <div class="lane">
+            <span class="bar a1">Landing zone</span>
+            <span class="bar a2">Everything that depends on it</span>
+          </div>
+          <p class="plan-cap">The landing zone ends in week 19. The plan fits in 39 weeks.</p>
+        </div>
+        <div class="plan">
+          <p class="plan-head"><strong>B. Landing zone four weeks later</strong> <span class="tag bad">Does not fit</span> <span class="plan-status">proven infeasible under the weekly migration limits</span></p>
+          <div class="lane has-overflow">
+            <span class="bar b1">Landing zone</span>
+            <span class="bar b2">Migration waves: earliest finish week 39</span>
+            <span class="bar b3">Hypercare, 600 hours</span>
+          </div>
+          <p class="plan-cap">Dependent work cannot start before week 24, so the migration waves cannot finish before week 39. The 600-hour hypercare task cannot start inside the 39 weeks.</p>
+        </div>
+      </div>
       <p><a class="more" href="evidence.html">See the five scenarios and the cost trace, line by line</a></p>
     </section>
 
@@ -155,7 +156,7 @@ uv pip sync requirements.lock --require-hashes --python .venv\Scripts\python.exe
         </li>
       </ol>
       <details>
-        <summary>What happens when I run it?</summary>
+        <summary><span>What happens when I run it?</span></summary>
         <p><code>demo</code> writes a made-up input bundle (a chat brief, an RFP, an inventory, an existing proposal, an annex and two other test files) into <code>fixtures\workbench</code> and creates an engagement called <code>lz-migration-demo</code>. The app runs on your own computer only.</p>
         <p>Files you choose in the upload control are sent only when you press <strong>Add to engagement</strong>. Research sends read-only queries to Microsoft Learn with product names and public terms only. The hash in a workbook name is a short fingerprint of the inputs, so changed inputs give a new file and nothing is overwritten.</p>
       </details>
@@ -196,7 +197,7 @@ uv pip sync requirements.lock --require-hashes --python .venv\Scripts\python.exe
         <p>Releases: 0.1 done. 0.2 and 0.3 built and self-tested, awaiting owner review. 0.4 and later not started and not approved.</p>
       </div>
       <details id="terms">
-        <summary>Terms used on this page</summary>
+        <summary><span>Terms used on this page</span></summary>
         <dl>
           <dt>Engagement</dt><dd>One sales opportunity and its saved record. Here it is made up.</dd>
           <dt>Snapshot</dt><dd>A saved copy of the current estimate. Every output is built from one.</dd>
