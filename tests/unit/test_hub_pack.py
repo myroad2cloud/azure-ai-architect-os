@@ -135,3 +135,8 @@ def test_the_pack_page_reads_only_the_manifest_and_stores_nothing():
     page = (TOOLS / "pack.html").read_text(encoding="utf-8")
     assert "script-src 'self'" in page and "<style" not in page and " style=" not in page
     assert re.findall(r"<script[^>]*>", page) == ['<script src="pack.js">']
+
+
+def test_git_must_not_convert_the_bytes_of_the_hashed_pack():
+    rules = (Path(__file__).resolve().parents[2] / ".gitattributes").read_text(encoding="utf-8").splitlines()
+    assert "site/tools/pack/** -text" in rules
