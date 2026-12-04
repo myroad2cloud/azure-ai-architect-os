@@ -1,0 +1,39 @@
+# SYNTHETIC. Roles and the employee bands each role may hold, as listed by the owner on 2026-12-04.
+# Made-up demonstration data: not a real band structure, rate card or policy. Bands never change effort, schedule or cost.
+# Status is a draft until the owner confirms the three assumptions marked below.
+status: draft
+source: Owner message 2026-12-04; assumptions flagged by Claude Code
+assumptions:
+  - Database Architect, Migration Architect and DevOps Architect each allow Manager and Senior Manager.
+  - Azure DevOps Architect/Engineer is two roles, DevOps Engineer and DevOps Architect.
+  - No role maps to the Director band, and the retained Delivery Director gets no owner-listed band.
+
+# Junior to senior.
+bands:
+  - {code: A,  name: Associate}
+  - {code: SA, name: Senior Associate}
+  - {code: M,  name: Manager}
+  - {code: SM, name: Senior Manager}
+  - {code: AD, name: Associate Director}
+  - {code: D,  name: Director}
+
+roles:
+  Azure Architect:          [SA, M]
+  Azure Senior Architect:   [SM, AD]
+  Azure IaC Engineer:       [A, SA]
+  Azure DevOps Engineer:    [A, SA]
+  Azure Database Engineer:  [A, SA]
+  Azure Database Architect: [M, SM]
+  Migration Engineer:       [A, SA]
+  Migration Architect:      [M, SM]
+  Azure DevOps Architect:   [M, SM]
+  Project Manager:          [M, SM, AD]
+
+# Demo role (estimate role id) to owner role. A demo role that is not listed here has no owner-listed band rule.
+# infrastructure-engineer is left out on purpose: it could be a DevOps Engineer or something else, and only the owner can say.
+demo_roles:
+  project-manager:    Project Manager
+  azure-architect:    Azure Architect
+  terraform-engineer: Azure IaC Engineer
+  database-engineer:  Azure Database Engineer
+  migration-engineer: Migration Engineer

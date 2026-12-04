@@ -40,10 +40,30 @@
       </ul>
     <figure class="window">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>synthetic-demo / staffing plan</span></div>
-      <div class="scroll" tabindex="0" role="region" aria-label="Staffing chart, scrolls sideways on narrow screens"><img src="staffing.svg" width="1030" height="750"
-        alt="Staffing chart: 51 positions across 13 roles over 39 weeks, each with one unbroken bar."></div>
-      <figcaption>Generated from the demo estimate. All quantities and rates are made up.</figcaption>
+      <div class="scroll" tabindex="0" role="region" aria-label="Staffing chart, scrolls sideways on narrow screens"><img src="staffing.svg" width="1072" height="1110"
+        alt="Staffing chart: 51 positions across 13 roles over 39 weeks, each with one unbroken bar and a band tag such as SA or M."></div>
+      <figcaption>Generated from the demo estimate. Each bar has a band tag. Quantities, rates and bands are made up, and bands are labels that do not change cost.</figcaption>
     </figure>
+      <h3>Which bands each role may hold</h3>
+      <p>A position whose band is not on its role's list is rejected. Bands are labels only: they do not change effort, schedule or cost. Three points are assumptions until the owner confirms them: Database, Migration and DevOps Architect each allow Manager and Senior Manager; DevOps Engineer and DevOps Architect are two roles; no role holds the Director band. Infrastructure, Application, Network, Security, Test and Transition roles and the Delivery Director have no owner-listed rule yet, so their chart tags come from the earlier accepted synthetic RL profile and are not checked.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Roles and allowed bands, scrolls sideways on narrow screens">
+        <table>
+          <caption class="sr">Each role and the employee bands it may hold, and whether the demo uses it.</caption>
+          <thead><tr><th scope="col">Role</th><th scope="col">Allowed bands</th><th scope="col">Used in the demo chart</th></tr></thead>
+          <tbody>
+            <tr><td>Azure Architect</td><td>Senior Associate, Manager</td><td>Yes</td></tr>
+            <tr><td>Azure Senior Architect</td><td>Senior Manager, Associate Director</td><td>Not in the demo</td></tr>
+            <tr><td>Azure IaC Engineer</td><td>Associate, Senior Associate</td><td>Yes</td></tr>
+            <tr><td>Azure DevOps Engineer</td><td>Associate, Senior Associate</td><td>Not in the demo</td></tr>
+            <tr><td>Azure Database Engineer</td><td>Associate, Senior Associate</td><td>Yes</td></tr>
+            <tr><td>Azure Database Architect</td><td>Manager, Senior Manager</td><td>Not in the demo</td></tr>
+            <tr><td>Migration Engineer</td><td>Associate, Senior Associate</td><td>Yes</td></tr>
+            <tr><td>Migration Architect</td><td>Manager, Senior Manager</td><td>Not in the demo</td></tr>
+            <tr><td>Azure DevOps Architect</td><td>Manager, Senior Manager</td><td>Not in the demo</td></tr>
+            <tr><td>Project Manager</td><td>Manager, Senior Manager, Associate Director</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section id="demo">
