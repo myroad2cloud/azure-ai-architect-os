@@ -41,7 +41,14 @@ def test_page_loads_nothing_external_and_has_no_script_or_inline_style(name):
 
 def test_main_page_shows_the_four_workbench_screens_and_the_stylesheet_loads_nothing():
     shots = re.findall(r'\bsrc="(step-[a-z]+\.webp)"', PAGE)
-    assert shots == ["step-intake.webp", "step-design.webp", "step-estimate.webp", "step-export.webp"]
+    # The hero shows the Estimate screen; the "See it" rows show all four in order.
+    assert shots == [
+        "step-estimate.webp",
+        "step-intake.webp",
+        "step-design.webp",
+        "step-estimate.webp",
+        "step-export.webp",
+    ]
     assert "url(" not in (SITE / "styles.css").read_text(encoding="utf-8")
     for drawing in SITE.glob("*.svg"):
         text = drawing.read_text(encoding="utf-8")
