@@ -1,0 +1,88 @@
+{
+  "pack_version": 1,
+  "kind": "pack-data",
+  "snapshot": "SNAP-002",
+  "snapshot_sha256": "0d4e8c87385bfa42b4b7f6525006bca8151e736e7c357edf6b274cdd7475f72f",
+  "status": "DRAFT: not approved for issue",
+  "approval": null,
+  "audience": "customer view, draft",
+  "generated_at": "2026-12-04T11:56:46Z",
+  "files": [
+    {
+      "kind": "proposal",
+      "name": "solution-proposal.docx",
+      "title": "Solution proposal",
+      "format": "Word (.docx)",
+      "what": "The written proposal: scope, approach, decisions and plan.",
+      "size": 41644,
+      "sha256": "72dafe9cd1788c5bab34996f05e5a83f4fc9a59cfbd78934037c0c2fee3062fd"
+    },
+    {
+      "kind": "estimate",
+      "name": "estimate-and-resource-plan.xlsx",
+      "title": "Resource-loading estimate",
+      "format": "Excel (.xlsx)",
+      "what": "Work packages, weekly staffing and the price reconciliation.",
+      "size": 14470,
+      "sha256": "05848b896eb13447d67ffc4eb946d30cb23bff93a64152dbe1cd049b21fc3667"
+    },
+    {
+      "kind": "deck",
+      "name": "proposal-deck.pptx",
+      "title": "Customer presentation",
+      "format": "PowerPoint (.pptx)",
+      "what": "The proposal as slides.",
+      "size": 51712,
+      "sha256": "022fb7eed9b681bb414029c8411950e165edaa99567935cb8ccdb5b4d34ece53"
+    },
+    {
+      "kind": "infographic",
+      "name": "delivery-infographic.svg",
+      "title": "Delivery infographic",
+      "format": "Picture (.svg)",
+      "what": "One-page view of the delivery plan. Has a text description.",
+      "size": 7324,
+      "sha256": "8eb67af16b27b706f22e7ab7885698f03ab8b92d41722b5742a1c3a0064e9703"
+    },
+    {
+      "kind": "visuals",
+      "name": "sales-visual-aids.pptx",
+      "title": "Sales visual aids",
+      "format": "PowerPoint (.pptx)",
+      "what": "Picture slides for a sales conversation.",
+      "size": 29383,
+      "sha256": "ea25284705bde667551442fc5fa9020fe06fa88181faaaf03efe8664ddfc900e"
+    }
+  ],
+  "zip": {
+    "name": "sample-bid-pack.zip",
+    "size": 118399,
+    "sha256": "217fed4f8ea5e82ca0254d41e6af0f6fa92783e1802079d567937b85ce9ee935",
+    "what": "All five files and a manifest."
+  },
+  "withheld": [],
+  "issue_blockers": [
+    "open decision: No decision on: Resilience",
+    "open decision: No decision on: Security baseline",
+    "claim CLM-001 was reviewed by an AI assistant, not a person",
+    "claim CLM-002 was reviewed by an AI assistant, not a person",
+    "claim CLM-003 was reviewed by an AI assistant, not a person",
+    "claim CLM-004 was reviewed by an AI assistant, not a person",
+    "claim CLM-005 is Unverified",
+    "7 Microsoft guidance references were reviewed by an AI assistant, not a person",
+    "no approval record is bound to SNAP-002 for the customer audience"
+  ],
+  "checks": [
+    "every file opens as its own format",
+    "the manifest sizes and SHA-256 values match the files",
+    "every file carries the snapshot id and the draft status",
+    "no restricted figure, day rate or internal wording, including inside comments, notes and properties",
+    "no hidden sheet, hidden slide, comment, tracked change or macro",
+    "no embedded object and no archive inside an Office file",
+    "no external link",
+    "file properties name only the synthetic draft",
+    "the ZIP holds exactly the listed files and nothing else, and they are byte-identical to the downloads"
+  ],
+  "office_note": "Word and PowerPoint were not opened in Office. The files were checked structurally and with open-source libraries.",
+  "synthetic": "Synthetic engagement. Every name, figure and date is made up."
+}

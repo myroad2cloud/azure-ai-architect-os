@@ -1,0 +1,217 @@
+{
+ "fixture_version": 1,
+ "kind": "claims-data",
+ "source": {
+  "snapshot_id": "SNAP-002",
+  "snapshot_sha256": "0d4e8c87385bfa42b4b7f6525006bca8151e736e7c357edf6b274cdd7475f72f"
+ },
+ "notes": {
+  "synthetic": "Synthetic engagement. Every name, figure and date is made up.",
+  "review": "AI-assisted draft. No person has reviewed these verdicts."
+ },
+ "claims": [
+  {
+   "id": "CLM-001",
+   "original": "ExpressRoute is required for every Azure migration.",
+   "locator": "slide 2",
+   "verdict": "Contradicted",
+   "stated_as": "corrected",
+   "conditions": "",
+   "proposed_wording": "ExpressRoute is one connectivity option for a migration. A site-to-site VPN or the internet can also carry Azure Migrate traffic, so the choice depends on bandwidth, latency and security needs.",
+   "open_question": "",
+   "applicability": {
+    "deployment_type": "not stated",
+    "feature": "expressroute",
+    "region": "not stated",
+    "sku": "not stated",
+    "version": "not stated"
+   },
+   "evidence": [
+    {
+     "title": "ExpressRoute prerequisites & checklist",
+     "url": "https://learn.microsoft.com/azure/expressroute/expressroute-prerequisites#microsoft-365-requirements",
+     "section": "Azure account",
+     "extract": "- A valid and active Microsoft Azure account is required to set up the ExpressRoute circuit. ExpressRoute circuits are resources within Azure subscriptions. An Azure subscription is necessary even if connectivity is limited to non-Azure Microsoft cloud services, such as Microsoft 365. - The **Microsoft.Network** resource provider must be [registered in your Azure subscription](/en-us/azure/azure-resource-manager/mana",
+     "fetched": true,
+     "retrieved_at": "2026-12-04T07:12:54Z"
+    },
+    {
+     "title": "About ExpressRoute scalable gateway",
+     "url": "https://learn.microsoft.com/azure/expressroute/scalable-gateway#upgrade-and-migration-paths",
+     "section": "Upgrade options",
+     "extract": "If you have an existing gateway using the ErGw1Az, ErGw2Az, or ErGw3Az SKU, you can [upgrade](expressroute-howto-add-gateway-portal-resource-manager#upgrade-the-gateway-sku) directly to the scalable gateway SKU. No migration tool is required. You can perform upgrades through the Azure portal or by using PowerShell.",
+     "fetched": true,
+     "retrieved_at": "2026-12-04T07:12:54Z"
+    }
+   ],
+   "affects": {
+    "decisions": [],
+    "outputs": [
+     "proposal",
+     "deck"
+    ],
+    "work_packages": []
+   },
+   "review": "AI-assisted draft, not a person's review"
+  },
+  {
+   "id": "CLM-002",
+   "original": "Azure Firewall provides central egress filtering in the hub network.",
+   "locator": "slide 2",
+   "verdict": "Verified with conditions",
+   "stated_as": "confirmed",
+   "conditions": "Azure Firewall is added to the hub network where FQDN filtering or central egress logging is needed; it is optional for small estates and needs a dedicated AzureFirewallSubnet.",
+   "proposed_wording": "",
+   "open_question": "",
+   "applicability": {
+    "deployment_type": "not stated",
+    "feature": "azure firewall",
+    "region": "not stated",
+    "sku": "not stated",
+    "version": "not stated"
+   },
+   "evidence": [
+    {
+     "title": "Design a secure hub-spoke network for regional web applications in Azure",
+     "url": "https://learn.microsoft.com/azure/networking/cross-service-scenarios/design-secure-hub-spoke-network#centralized-egress-with-azure-firewall-optional",
+     "section": "IaaS backend (Virtual Machines)",
+     "extract": "When the backend includes VMs, internet traffic flows through Application Gateway with WAF in the spoke to backend VMs in a private workload subnet. The hub hosts Azure Bastion for secure RDP/SSH management across peered spokes, and NAT Gateway provides explicit outbound connectivity for private workload subnets. Azure Firewall in the hub is optional and provides centralized egress control when FQDN-based filtering i",
+     "fetched": true,
+     "retrieved_at": "2026-12-04T07:13:06Z"
+    },
+    {
+     "title": "Network Security",
+     "url": "https://learn.microsoft.com/security/benchmark/azure/mcsb-v2-network-security#ns-3-deploy-firewall-at-the-edge-of-enterprise-network",
+     "section": "Implementation example",
+     "extract": "- **Hub-and-spoke topology with centralized firewall:** Deployed [Azure Firewall Premium](/en-us/azure/firewall/premium-features) in a hub VNet (10.0.0.0/16) with dedicated AzureFirewallSubnet (10.0.1.0/26, firewall private IP 10.0.1.4), establishing a single enforcement point for all network traffic inspection and policy management. - **VNet peering for spoke connectivity:** Used [VNet peering](/en-us/azure/virtual-",
+     "fetched": true,
+     "retrieved_at": "2026-12-04T07:13:06Z"
+    }
+   ],
+   "affects": {
+    "decisions": [],
+    "outputs": [
+     "proposal",
+     "deck"
+    ],
+    "work_packages": []
+   },
+   "review": "AI-assisted draft, not a person's review"
+  },
+  {
+   "id": "CLM-003",
+   "original": "Availability zones are available in every Azure region.",
+   "locator": "slide 3",
+   "verdict": "Contradicted",
+   "stated_as": "corrected",
+   "conditions": "",
+   "proposed_wording": "Many Azure regions offer availability zones, but not every region does. Check the chosen region and each service before relying on zone redundancy.",
+   "open_question": "",
+   "applicability": {
+    "deployment_type": "not stated",
+    "feature": "availability zone",
+    "region": "not stated",
+    "sku": "not stated",
+    "version": "not stated"
+   },
+   "evidence": [
+    {
+     "title": "Using availability zones and regions",
+     "url": "https://learn.microsoft.com/azure/well-architected/design-guides/regions-availability-zones#understand-how-regions-and-availability-zones-are-organized-in-azure",
+     "section": "Using availability zones and regions",
+     "extract": "The Security pillar applies regardless of how you design your solution. Usually, decisions about whether and how you use availability zones and regions doesn't change your security posture. Azure applies the same security rigor to every region and availability zone.",
+     "fetched": true,
+     "retrieved_at": "2026-12-04T07:13:07Z"
+    },
+    {
+     "title": "What are availability zones?",
+     "url": "https://learn.microsoft.com/azure/reliability/availability-zones-overview",
+     "section": "What are availability zones?",
+     "extract": "Many Azure regions provide *availability zones*, which are separated groups of datacenters within a region. Each availability zone has independent power, cooling, and networking infrastructure, so that if one zone experiences an outage, then regional services, capacity, and high availability are supported by the remaining zones. Some Azure services automatically use multiple zones, while others require you to configu",
+     "fetched": true,
+     "retrieved_at": "2026-12-04T07:13:08Z"
+    }
+   ],
+   "affects": {
+    "decisions": [],
+    "outputs": [
+     "proposal",
+     "deck"
+    ],
+    "work_packages": []
+   },
+   "review": "AI-assisted draft, not a person's review"
+  },
+  {
+   "id": "CLM-004",
+   "original": "Azure Migrate supports agentless discovery of VMware virtual machines.",
+   "locator": "slide 3",
+   "verdict": "Verified with conditions",
+   "stated_as": "confirmed",
+   "conditions": "Agentless discovery needs the Azure Migrate appliance and vCenter Server access, within the VMware support matrix.",
+   "proposed_wording": "",
+   "open_question": "",
+   "applicability": {
+    "deployment_type": "not stated",
+    "feature": "azure migrate",
+    "region": "not stated",
+    "sku": "not stated",
+    "version": "not stated"
+   },
+   "evidence": [
+    {
+     "title": "Support matrix for VMware discovery",
+     "url": "https://learn.microsoft.com/azure/migrate/migrate-support-matrix-vmware?view=migrate#dependency-analysis-requirements-agentless",
+     "section": "Support matrix for VMware discovery",
+     "extract": "This article summarizes prerequisites and support requirements for using the [Azure Catalyst: Discovery and assessment](migrate-services-overview?view=migrate) tool to discover and assess servers in a VMware environment for migration to Azure.",
+     "fetched": true,
+     "retrieved_at": "2026-12-04T07:13:09Z"
+    },
+    {
+     "title": "Scale agentless migration of VMware virtual machines to Azure",
+     "url": "https://learn.microsoft.com/azure/migrate/how-to-scale-out-for-migration?view=migrate",
+     "section": "Deploy a scale-out appliance",
+     "extract": "1. In Azure Catalyst Project, go to **Manage** &gt; **Server replication**, and select **Start replication**. 2. In **Specify intent**, select **Servers** or **Virtual Machines (VM)** under **What do you want to migrate**. Under **Where do you want to migrate to**, select **Azure VM**. 3. In **How will you select workloads**, select one of the following options under **Azure Catalyst appliance sources**: - From all i",
+     "fetched": true,
+     "retrieved_at": "2026-12-04T07:13:09Z"
+    }
+   ],
+   "affects": {
+    "decisions": [],
+    "outputs": [
+     "proposal",
+     "deck"
+    ],
+    "work_packages": []
+   },
+   "review": "AI-assisted draft, not a person's review"
+  },
+  {
+   "id": "CLM-005",
+   "original": "All Contoso databases can move to Azure SQL Managed Instance without code changes.",
+   "locator": "slide 4",
+   "verdict": "Unverified",
+   "stated_as": "open",
+   "conditions": "",
+   "proposed_wording": "",
+   "open_question": "No fetched Microsoft Learn source supports or contradicts this statement yet. Confirm it with the customer or find a source.",
+   "applicability": {
+    "deployment_type": "not stated",
+    "feature": "azure sql",
+    "region": "not stated",
+    "sku": "not stated",
+    "version": "not stated"
+   },
+   "evidence": [],
+   "affects": {
+    "decisions": [],
+    "outputs": [
+     "proposal",
+     "deck"
+    ],
+    "work_packages": []
+   },
+   "review": "Not reviewed"
+  }
+ ]
+}

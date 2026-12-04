@@ -27,6 +27,36 @@ def test_site_contains_only_publishable_files():
         "step-intake.webp",
         "styles.css",
         "system-overview.svg",
+        "tools",
+    ]
+
+
+def test_tools_folder_contains_only_the_reviewed_files():
+    found = sorted(p.relative_to(SITE).as_posix() for p in (SITE / "tools").rglob("*") if p.is_file())
+    assert found == [
+        "tools/checker.html",
+        "tools/checker.js",
+        "tools/claims.html",
+        "tools/claims.js",
+        "tools/data/case.json",
+        "tools/data/claims.json",
+        "tools/data/practice-example.csv",
+        "tools/data/published-staffing.csv",
+        "tools/data/staffing-cases.json",
+        "tools/explorer.html",
+        "tools/explorer.js",
+        "tools/index.html",
+        "tools/pack.html",
+        "tools/pack.js",
+        "tools/pack/delivery-infographic.svg",
+        "tools/pack/estimate-and-resource-plan.xlsx",
+        "tools/pack/pack.json",
+        "tools/pack/proposal-deck.pptx",
+        "tools/pack/sales-visual-aids.pptx",
+        "tools/pack/sample-bid-pack.zip",
+        "tools/pack/solution-proposal.docx",
+        "tools/staffing-core.js",
+        "tools/tools.css",
     ]
 
 

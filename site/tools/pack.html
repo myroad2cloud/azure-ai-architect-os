@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Download a made-up Azure bid pack: proposal, estimate, presentation, infographic and sales visuals, all from one saved snapshot and checked before release. Draft, synthetic data only.">
+  <title>Sample bid pack: Azure AI Architect OS</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="top" aria-label="Main">
+    <a class="brand" href="../index.html"><span class="mark" aria-hidden="true"></span>Azure AI Architect OS</a>
+    <div class="links">
+      <a href="../index.html">Back to overview</a>
+      <a href="../evidence.html">Evidence</a>
+      <a class="button small" href="../index.html#try">Run it locally</a>
+    </div>
+  </nav>
+
+  <header class="hero tool-head">
+    <p class="pill">Synthetic data only. Draft files.</p>
+    <h1>Sample bid pack</h1>
+    <p class="lead">The files the workbench produces for one made-up Azure bid. Open them to see what a customer would receive as a draft.</p>
+  </header>
+
+  <main id="main">
+    <noscript>
+      <section class="band-dark"><p>The file list needs JavaScript. The whole pack is also one download: <a href="pack/sample-bid-pack.zip" download>sample-bid-pack.zip</a>.</p></section>
+    </noscript>
+
+    <section id="result" class="band-dark" aria-labelledby="result-h">
+      <p class="kicker">Result</p>
+      <h2 id="result-h">Five files and one ZIP, from one snapshot</h2>
+      <ul class="chips" aria-label="Where these files come from">
+        <li class="chip published" id="chip-snapshot">Snapshot not loaded</li>
+        <li class="chip draft" id="chip-status">Draft, not approved</li>
+        <li class="chip draft">Customer view</li>
+      </ul>
+      <ul class="tiles" aria-label="Summary" id="pack-tiles"></ul>
+      <p class="verdict" id="verdict" role="status" aria-live="polite">Loading the file list.</p>
+      <div id="recovery" class="recovery" hidden>
+        <p id="recovery-text">The file list could not be loaded.</p>
+        <button type="button" class="small-button" id="reload">Reload</button>
+        <a class="small-button" href="index.html">Back to Tools</a>
+      </div>
+      <div class="explain">
+        <p id="office-note">Word and PowerPoint were not opened in Office.</p>
+        <p>These are drafts. No person has approved them and they are not ready for a customer. The blockers are listed below.</p>
+      </div>
+    </section>
+
+    <section id="files-section" class="band-light" aria-labelledby="files-h">
+      <p class="kicker">Files</p>
+      <h2 id="files-h">Download</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Files, scrolls sideways" id="file-table"></div>
+      <p id="withheld" class="legend-note"></p>
+    </section>
+
+    <section id="checks-section" class="band-dark" aria-labelledby="checks-h">
+      <p class="kicker">Checked first</p>
+      <h2 id="checks-h">What the release check looked at</h2>
+      <ul class="checklist" id="check-list"></ul>
+      <h3>Why it is not ready to issue</h3>
+      <ul class="checklist" id="blockers"></ul>
+    </section>
+
+    <section id="more" class="band-light">
+      <p class="kicker">Next</p>
+      <h2>See where the numbers come from</h2>
+      <p><a class="more" href="explorer.html">Follow a requirement in the Explorer</a></p>
+      <p><a class="more" href="checker.html">Check the staffing plan</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="../index.html">Overview</a> · <a href="../evidence.html">Evidence</a> · <a href="https://github.com/myroad2cloud/azure-ai-architect-os">GitHub</a></p>
+    <p>Personal project. Not affiliated with or endorsed by Microsoft or any employer. Azure is a Microsoft trademark. No open-source licence has been chosen yet, so reuse is not permitted until one is added.</p>
+  </footer>
+
+  <script src="pack.js"></script>
+</body>
+</html>

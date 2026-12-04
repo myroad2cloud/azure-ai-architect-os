@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1726" width="1200" height="1726" role="img" aria-labelledby="t d">
+<title id="t">Delivery sequence: Contoso Retail Azure migration (synthetic)</title>
+<desc id="d">39 weeks, peak team 26, phases: Discovery, Design, Landing zone, Transition, Network build, Security readiness, Testing, Migration, Hypercare</desc>
+<style>text{font-family:"Segoe UI",Arial,sans-serif}</style>
+<rect width="1200" height="1726" fill="#F4F3F5"/>
+<rect width="1200" height="260" fill="#1F3353"/>
+<text x="60" y="80" font-size="22" font-weight="700" fill="#A8D4EC">DELIVERY SEQUENCE</text>
+<text x="60" y="140" font-size="44" font-weight="700" fill="#FFFFFF">Contoso Retail Azure migration (synthetic): 39</text>
+<text x="60" y="194" font-size="44" font-weight="700" fill="#FFFFFF">weeks to a governed Azure platform</text>
+<text x="60" y="235" font-size="22" fill="#C9D8EA">4 Jan 2027 to 1 Oct 2027</text>
+<rect x="60" y="300" width="340" height="170" rx="14" fill="#FFFFFF"/>
+<rect x="60" y="300" width="10" height="170" rx="4" fill="#0078D4"/>
+<text x="94" y="390" font-size="56" font-weight="700" fill="#1F3353">39</text>
+<text x="94" y="440" font-size="22" fill="#505050">weeks</text>
+<rect x="430" y="300" width="340" height="170" rx="14" fill="#FFFFFF"/>
+<rect x="430" y="300" width="10" height="170" rx="4" fill="#6264A7"/>
+<text x="464" y="390" font-size="56" font-weight="700" fill="#1F3353">26</text>
+<text x="464" y="440" font-size="22" fill="#505050">people at the peak</text>
+<rect x="800" y="300" width="340" height="170" rx="14" fill="#FFFFFF"/>
+<rect x="800" y="300" width="10" height="170" rx="4" fill="#1F3353"/>
+<text x="834" y="390" font-size="40" font-weight="700" fill="#1F3353">2,385,774.29</text>
+<text x="834" y="440" font-size="22" fill="#505050">USD fixed labour price</text>
+<text x="60" y="540" font-size="28" font-weight="700" fill="#1F3353">Delivery sequence</text>
+<text x="60" y="616" font-size="22" font-weight="600" fill="#323139">Discovery</text>
+<rect x="260" y="580" width="800" height="52" rx="8" fill="#FFFFFF"/>
+<rect x="260" y="580" width="472" height="52" rx="8" fill="#1F3353"/>
+<text x="272" y="614" font-size="20" font-weight="600" fill="#FFFFFF">wk 1-23</text>
+<text x="60" y="694" font-size="22" font-weight="600" fill="#323139">Design</text>
+<rect x="260" y="658" width="800" height="52" rx="8" fill="#FFFFFF"/>
+<rect x="260" y="658" width="390" height="52" rx="8" fill="#0078D4"/>
+<text x="272" y="692" font-size="20" font-weight="600" fill="#FFFFFF">wk 1-19</text>
+<text x="60" y="772" font-size="22" font-weight="600" fill="#323139">Landing zone</text>
+<rect x="260" y="736" width="800" height="52" rx="8" fill="#FFFFFF"/>
+<rect x="404" y="736" width="226" height="52" rx="8" fill="#6264A7"/>
+<text x="416" y="770" font-size="20" font-weight="600" fill="#FFFFFF">wk 8-18</text>
+<text x="60" y="850" font-size="22" font-weight="600" fill="#323139">Transition</text>
+<rect x="260" y="814" width="800" height="52" rx="8" fill="#FFFFFF"/>
+<rect x="404" y="814" width="595" height="52" rx="8" fill="#2A446F"/>
+<text x="416" y="848" font-size="20" font-weight="600" fill="#FFFFFF">wk 8-36</text>
+<text x="60" y="928" font-size="22" font-weight="600" fill="#323139">Network build</text>
+<rect x="260" y="892" width="800" height="52" rx="8" fill="#FFFFFF"/>
+<rect x="629" y="892" width="70" height="52" rx="8" fill="#D13F55"/>
+<text x="641" y="926" font-size="20" font-weight="600" fill="#FFFFFF">wk 19-21</text>
+<text x="60" y="1006" font-size="22" font-weight="600" fill="#323139">Security readiness</text>
+<rect x="260" y="970" width="800" height="52" rx="8" fill="#FFFFFF"/>
+<rect x="650" y="970" width="70" height="52" rx="8" fill="#0067B8"/>
+<text x="662" y="1004" font-size="20" font-weight="600" fill="#FFFFFF">wk 20-21</text>
+<text x="60" y="1084" font-size="22" font-weight="600" fill="#323139">Testing</text>
+<rect x="260" y="1048" width="800" height="52" rx="8" fill="#FFFFFF"/>
+<rect x="650" y="1048" width="349" height="52" rx="8" fill="#3E5C86"/>
+<text x="662" y="1082" font-size="20" font-weight="600" fill="#FFFFFF">wk 20-36</text>
+<text x="60" y="1166" font-size="28" font-weight="700" fill="#1F3353">Decision gates</text>
+<rect x="60" y="1196" width="340" height="130" rx="12" fill="#FFFFFF"/>
+<circle cx="100" cy="1236" r="24" fill="#0078D4"/>
+<text x="100" y="1244" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">G1</text>
+<text x="140" y="1234" font-size="20" font-weight="600" fill="#323139">Requirements baseline</text>
+<text x="140" y="1260" font-size="20" font-weight="600" fill="#323139">accepted</text>
+<text x="84" y="1308" font-size="17" fill="#505050">customer sponsor</text>
+<rect x="430" y="1196" width="340" height="130" rx="12" fill="#FFFFFF"/>
+<circle cx="470" cy="1236" r="24" fill="#0078D4"/>
+<text x="470" y="1244" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">G2</text>
+<text x="510" y="1234" font-size="20" font-weight="600" fill="#323139">Architecture approved</text>
+<text x="454" y="1308" font-size="17" fill="#505050">customer technical owner</text>
+<rect x="800" y="1196" width="340" height="130" rx="12" fill="#FFFFFF"/>
+<circle cx="840" cy="1236" r="24" fill="#0078D4"/>
+<text x="840" y="1244" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">G3</text>
+<text x="880" y="1234" font-size="20" font-weight="600" fill="#323139">Landing zone readiness</text>
+<text x="824" y="1308" font-size="17" fill="#505050">customer technical owner</text>
+<rect x="60" y="1346" width="340" height="130" rx="12" fill="#FFFFFF"/>
+<circle cx="100" cy="1386" r="24" fill="#0078D4"/>
+<text x="100" y="1394" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">G4</text>
+<text x="140" y="1384" font-size="20" font-weight="600" fill="#323139">Pilot wave exit</text>
+<text x="84" y="1458" font-size="17" fill="#505050">delivery director</text>
+<rect x="430" y="1346" width="340" height="130" rx="12" fill="#FFFFFF"/>
+<circle cx="470" cy="1386" r="24" fill="#0078D4"/>
+<text x="470" y="1394" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">G5</text>
+<text x="510" y="1384" font-size="20" font-weight="600" fill="#323139">Cutover go or no-go</text>
+<text x="454" y="1458" font-size="17" fill="#505050">customer sponsor</text>
+<rect x="800" y="1346" width="340" height="130" rx="12" fill="#FFFFFF"/>
+<circle cx="840" cy="1386" r="24" fill="#0078D4"/>
+<text x="840" y="1394" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">G6</text>
+<text x="880" y="1384" font-size="20" font-weight="600" fill="#323139">Handover accepted</text>
+<text x="824" y="1458" font-size="17" fill="#505050">customer technical owner</text>
+<rect x="60" y="1526" width="1080" height="110" rx="12" fill="#1F3353"/>
+<text x="90" y="1572" font-size="24" font-weight="700" fill="#FFFFFF">Microsoft statements checked: 2 confirmed, 2 corrected</text>
+<text x="90" y="1610" font-size="19" fill="#C9D8EA">Sources: learn.microsoft.com (8 pages, retrieval dates in the proposal appendix)</text>
+<text x="60" y="1686" font-size="18" fill="#505050">DRAFT: not approved for issue | snapshot SNAP-002 | version 3 | 4 Dec 2026 | synthetic data</text>
+</svg>

@@ -1,0 +1,689 @@
+{
+ "version": 1,
+ "note": "Shared test cases for the staffing rules. Expected results are hand-calculated. Python (engines/staffing) and the browser rules (site/tools/staffing-core.js) must both agree with them. Synthetic data only.",
+ "roles": {
+  "azure-architect": "Azure Architect",
+  "terraform-engineer": "Terraform Engineer",
+  "project-manager": "Project Manager"
+ },
+ "cases": [
+  {
+   "id": "valid-practice",
+   "title": "Practice example: a valid contiguous plan",
+   "weeks": 5,
+   "positions": [
+    {
+     "id": "A-01",
+     "role": "azure-architect",
+     "allocation": [
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "id": "T-01",
+     "role": "terraform-engineer",
+     "allocation": [
+      0,
+      0,
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "expected": {
+    "violations": [],
+    "weekly": [
+     0,
+     1,
+     2,
+     2,
+     1
+    ],
+    "peak": 2,
+    "peak_weeks": [
+     3,
+     4
+    ],
+    "assigned": 2,
+    "by_role": {
+     "azure-architect": [
+      0,
+      1,
+      1,
+      1,
+      0
+     ],
+     "terraform-engineer": [
+      0,
+      0,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "gap-in-w3",
+   "title": "A01 has a gap in W3",
+   "weeks": 5,
+   "positions": [
+    {
+     "id": "A-01",
+     "role": "azure-architect",
+     "allocation": [
+      0,
+      1,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "id": "T-01",
+     "role": "terraform-engineer",
+     "allocation": [
+      0,
+      0,
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "expected": {
+    "violations": [
+     {
+      "code": "INTERMITTENT",
+      "positions": [
+       "A-01"
+      ],
+      "week": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "fraction",
+   "title": "A fractional value",
+   "weeks": 5,
+   "positions": [
+    {
+     "id": "A-01",
+     "role": "azure-architect",
+     "allocation": [
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "id": "T-01",
+     "role": "terraform-engineer",
+     "allocation": [
+      0,
+      0,
+      0.5,
+      1,
+      1
+     ]
+    }
+   ],
+   "expected": {
+    "violations": [
+     {
+      "code": "NOT_INTEGER",
+      "positions": [
+       "T-01"
+      ],
+      "week": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "negative",
+   "title": "A negative value",
+   "weeks": 5,
+   "positions": [
+    {
+     "id": "A-01",
+     "role": "azure-architect",
+     "allocation": [
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "id": "T-01",
+     "role": "terraform-engineer",
+     "allocation": [
+      0,
+      0,
+      -1,
+      1,
+      1
+     ]
+    }
+   ],
+   "expected": {
+    "violations": [
+     {
+      "code": "NOT_BINARY",
+      "positions": [
+       "T-01"
+      ],
+      "week": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "text-value",
+   "title": "A value written as text",
+   "weeks": 5,
+   "positions": [
+    {
+     "id": "A-01",
+     "role": "azure-architect",
+     "allocation": [
+      0,
+      1,
+      "1",
+      1,
+      0
+     ]
+    }
+   ],
+   "expected": {
+    "violations": [
+     {
+      "code": "NOT_INTEGER",
+      "positions": [
+       "A-01"
+      ],
+      "week": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "missing-value",
+   "title": "A missing value",
+   "weeks": 5,
+   "positions": [
+    {
+     "id": "A-01",
+     "role": "azure-architect",
+     "allocation": [
+      0,
+      null,
+      1,
+      1,
+      0
+     ]
+    }
+   ],
+   "expected": {
+    "violations": [
+     {
+      "code": "MISSING_VALUE",
+      "positions": [
+       "A-01"
+      ],
+      "week": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "wrong-length",
+   "title": "Too few weeks",
+   "weeks": 5,
+   "positions": [
+    {
+     "id": "A-01",
+     "role": "azure-architect",
+     "allocation": [
+      0,
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "expected": {
+    "violations": [
+     {
+      "code": "WRONG_LENGTH",
+      "positions": [
+       "A-01"
+      ],
+      "week": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "duplicate-id",
+   "title": "Two rows with the same position ID",
+   "weeks": 5,
+   "positions": [
+    {
+     "id": "A-01",
+     "role": "azure-architect",
+     "allocation": [
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "id": "A-01",
+     "role": "azure-architect",
+     "allocation": [
+      0,
+      0,
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "expected": {
+    "violations": [
+     {
+      "code": "DUPLICATE_ID",
+      "positions": [
+       "A-01"
+      ],
+      "week": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "bad-id",
+   "title": "A position ID in the wrong form",
+   "weeks": 5,
+   "positions": [
+    {
+     "id": "A01",
+     "role": "azure-architect",
+     "allocation": [
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    }
+   ],
+   "expected": {
+    "violations": [
+     {
+      "code": "BAD_ID",
+      "positions": [
+       "A01"
+      ],
+      "week": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "split-role",
+   "title": "One role split across two positions that never overlap",
+   "weeks": 5,
+   "positions": [
+    {
+     "id": "AZUR-ARCH-01",
+     "role": "azure-architect",
+     "allocation": [
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "AZUR-ARCH-02",
+     "role": "azure-architect",
+     "allocation": [
+      0,
+      0,
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "expected": {
+    "violations": [
+     {
+      "code": "SPLIT_ACROSS_POSITIONS",
+      "positions": [
+       "AZUR-ARCH-01",
+       "AZUR-ARCH-02"
+      ],
+      "week": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "ramp-overlap",
+   "title": "A ramp where two blocks of one role overlap is accepted",
+   "weeks": 5,
+   "positions": [
+    {
+     "id": "AZUR-ARCH-01",
+     "role": "azure-architect",
+     "allocation": [
+      1,
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "AZUR-ARCH-02",
+     "role": "azure-architect",
+     "allocation": [
+      0,
+      0,
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "expected": {
+    "violations": [],
+    "weekly": [
+     1,
+     1,
+     2,
+     1,
+     1
+    ],
+    "peak": 2,
+    "peak_weeks": [
+     3
+    ],
+    "assigned": 2,
+    "by_role": {
+     "azure-architect": [
+      1,
+      1,
+      2,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "tied-peaks",
+   "title": "Tied peak weeks that are not next to each other, with two roles",
+   "weeks": 6,
+   "positions": [
+    {
+     "id": "PROJ-01",
+     "role": "project-manager",
+     "allocation": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "id": "ARCH-01",
+     "role": "azure-architect",
+     "allocation": [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "ENGI-01",
+     "role": "terraform-engineer",
+     "allocation": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "id": "ENGI-02",
+     "role": "terraform-engineer",
+     "allocation": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+     ]
+    }
+   ],
+   "expected": {
+    "violations": [],
+    "weekly": [
+     1,
+     2,
+     3,
+     2,
+     3,
+     2
+    ],
+    "peak": 3,
+    "peak_weeks": [
+     3,
+     5
+    ],
+    "assigned": 4,
+    "by_role": {
+     "project-manager": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "azure-architect": [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "terraform-engineer": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "all-unassigned",
+   "title": "Nobody assigned",
+   "weeks": 3,
+   "positions": [
+    {
+     "id": "A-01",
+     "role": "azure-architect",
+     "allocation": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "expected": {
+    "violations": [],
+    "weekly": [
+     0,
+     0,
+     0
+    ],
+    "peak": 0,
+    "peak_weeks": [],
+    "assigned": 0,
+    "by_role": {
+     "azure-architect": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ ],
+ "text_cases": [
+  {
+   "text": "A-01,azure-architect,0,1,1,1,0",
+   "weeks": 5,
+   "expected": {
+    "unreadable": [],
+    "violations": []
+   }
+  },
+  {
+   "text": "A-01,azure-architect,0,1,0.5,1,0",
+   "weeks": 5,
+   "expected": {
+    "unreadable": [],
+    "violations": [
+     {
+      "code": "NOT_INTEGER",
+      "positions": [
+       "A-01"
+      ],
+      "week": 3
+     }
+    ]
+   }
+  },
+  {
+   "text": "A-01,azure-architect,0,1,1.0,1,0",
+   "weeks": 5,
+   "expected": {
+    "unreadable": [],
+    "violations": [
+     {
+      "code": "NOT_INTEGER",
+      "positions": [
+       "A-01"
+      ],
+      "week": 3
+     }
+    ]
+   }
+  },
+  {
+   "text": "A-01,azure-architect,0,1,-1,1,0",
+   "weeks": 5,
+   "expected": {
+    "unreadable": [],
+    "violations": [
+     {
+      "code": "NOT_BINARY",
+      "positions": [
+       "A-01"
+      ],
+      "week": 3
+     }
+    ]
+   }
+  },
+  {
+   "text": "A-01,azure-architect,0,1,,1,0",
+   "weeks": 5,
+   "expected": {
+    "unreadable": [],
+    "violations": [
+     {
+      "code": "MISSING_VALUE",
+      "positions": [
+       "A-01"
+      ],
+      "week": 3
+     }
+    ]
+   }
+  },
+  {
+   "text": "A-01,azure-architect,0,1,x,1,0",
+   "weeks": 5,
+   "expected": {
+    "unreadable": [],
+    "violations": [
+     {
+      "code": "NOT_INTEGER",
+      "positions": [
+       "A-01"
+      ],
+      "week": 3
+     }
+    ]
+   }
+  },
+  {
+   "text": "A-01,azure-architect,0,1",
+   "weeks": 5,
+   "expected": {
+    "unreadable": [],
+    "violations": [
+     {
+      "code": "WRONG_LENGTH",
+      "positions": [
+       "A-01"
+      ],
+      "week": null
+     }
+    ]
+   }
+  },
+  {
+   "text": "nonsense",
+   "weeks": 5,
+   "expected": {
+    "unreadable": [
+     1
+    ],
+    "violations": []
+   }
+  }
+ ]
+}
