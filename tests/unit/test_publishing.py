@@ -15,12 +15,12 @@ PAGE = (SITE / "index.html").read_text(encoding="utf-8")
 
 def test_site_contains_only_publishable_files():
     names = sorted(p.name for p in SITE.iterdir())
-    assert names == ["index.html", "staffing.svg", "styles.css", "system-overview.svg"]
+    assert names == ["favicon.svg", "index.html", "staffing.svg", "styles.css", "system-overview.svg"]
 
 
 def test_site_loads_nothing_external_and_runs_no_script():
     assert "<script" not in PAGE
-    assert re.findall(r'<link[^>]*href="(?!styles\.css)[^"]*"', PAGE) == []
+    assert re.findall(r'<link[^>]*href="(?!styles\.css|favicon\.svg")[^"]*"', PAGE) == []
     sources = re.findall(r'\bsrc="([^"]*)"', PAGE)
     assert sources and all((SITE / source).is_file() for source in sources)
     assert "url(" not in (SITE / "styles.css").read_text(encoding="utf-8")

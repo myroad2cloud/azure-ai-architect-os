@@ -16,8 +16,8 @@ Cloud architects, pre-sales leads and delivery managers.
 
 ## Today
 
-Working for the synthetic demo: typed records, versioned storage, staffing rules, scheduling, costing, an Excel workbook and controlled import.
-Planned: RFP reading, approvals, presentations, documents and chat commands. See [Roadmap](Roadmap).
+Working for the synthetic demo: typed records, versioned storage, staffing rules, scheduling, costing, an Excel workbook, controlled import, a resource-loading workbook, a solution deck, and a local Azure Pre-Sales Workbench (intake, design, estimate, read-only Microsoft Learn research, bid-pack export and a human review path). Built and self-tested; awaiting owner review.
+Not built: model-based extraction, OCR, live price ingestion, an in-app approval workflow and multi-user use. See [Roadmap](Roadmap).
 
 ## Pages
 

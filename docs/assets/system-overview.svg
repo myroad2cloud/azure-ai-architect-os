@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1210" width="1200" height="1210" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1306" width="1200" height="1306" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, Arial, sans-serif">
 <title id="t">Azure AI Architect OS: the problem it solves and how to use it</title>
 <desc id="d">Four problems in pre-sales estimating, the flow from inputs to a reconciled workbook, five steps to run it today, and what is not built yet.</desc>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b5f66"/></marker></defs>
-<rect width="1200" height="1210" fill="#f7f6f2"/>
+<rect width="1200" height="1306" fill="#f7f6f2"/>
 <text x="30" y="50" font-size="32" fill="#1c2230" text-anchor="start" font-weight="700">Azure AI Architect OS</text>
 <text x="30" y="78" font-size="17" fill="#4d566b" text-anchor="start">From a scope to a staffed, costed plan that can be checked</text>
 <rect x="880" y="28" width="290" height="44" rx="10" fill="#ffffff" stroke="#0b5f66"/>
@@ -90,8 +90,12 @@
 <text x="100" y="1007" font-size="17" fill="#1c2230" text-anchor="start" font-weight="700">Change and repeat</text>
 <text x="100" y="1030" font-size="14" fill="#4d566b" text-anchor="start">Edit only the yellow cells, import, then estimate again.</text>
 <text x="100" y="1053" font-size="14" fill="#0b5f66" text-anchor="start" font-family="Consolas, monospace">.venv\Scripts\python.exe -m engines.pipeline import synthetic-demo &lt;edited.xlsx&gt;</text>
-<rect x="30" y="1082" width="1140" height="74" rx="10" fill="#ffffff" stroke="#4d566b" stroke-dasharray="7 5"/>
-<text x="50" y="1112" font-size="16" fill="#1c2230" text-anchor="start" font-weight="700">Not built yet</text>
-<text x="50" y="1138" font-size="15" fill="#4d566b" text-anchor="start">Model extraction, OCR, live price ingestion, in-app approval workflow, multi-user use, Azure consumption pricing.</text>
-<text x="30" y="1184" font-size="14" fill="#4d566b" text-anchor="start">People approve; the system does not. Results are made-up demonstrations, not quotations.</text>
+<rect x="30" y="1082" width="1140" height="84" rx="10" fill="#ffffff" stroke="#0b5f66" stroke-width="2"/>
+<text x="50" y="1112" font-size="17" fill="#1c2230" text-anchor="start" font-weight="700">Or use the workbench</text>
+<text x="50" y="1135" font-size="14" fill="#4d566b" text-anchor="start">A local web page for intake, design, estimate and review. Open http://127.0.0.1:8780/ after the second command.</text>
+<text x="50" y="1157" font-size="14" fill="#0b5f66" text-anchor="start" font-family="Consolas, monospace">.venv\Scripts\python.exe -m engines.workbench demo   then   .venv\Scripts\python.exe -m engines.workbench serve</text>
+<rect x="30" y="1178" width="1140" height="74" rx="10" fill="#ffffff" stroke="#4d566b" stroke-dasharray="7 5"/>
+<text x="50" y="1208" font-size="16" fill="#1c2230" text-anchor="start" font-weight="700">Not built yet</text>
+<text x="50" y="1234" font-size="15" fill="#4d566b" text-anchor="start">Model extraction, OCR, live price ingestion, in-app approval workflow, multi-user use, Azure consumption pricing.</text>
+<text x="30" y="1280" font-size="14" fill="#4d566b" text-anchor="start">People approve; the system does not. Results are made-up demonstrations, not quotations.</text>
 </svg>
