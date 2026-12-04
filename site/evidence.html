@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Scenario results and a line-by-line cost trace for the synthetic demo of Azure AI Architect OS. All values are made up.">
+  <title>Evidence: Azure AI Architect OS</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="top" aria-label="Main">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Azure AI Architect OS</a>
+    <div class="links">
+      <a href="index.html">Back to overview</a>
+      <a href="#plan">Plan</a>
+      <a href="#demo">Scenarios</a>
+      <a href="#trace">Cost trace</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <p class="pill">Synthetic data only.</p>
+    <h1>Evidence: the numbers behind the demo</h1>
+    <p class="lead">For reviewers who want to check the figures. Every value here is made up.</p>
+  </header>
+
+  <main id="main" class="evidence">
+    <section id="plan">
+      <p class="kicker">The plan</p>
+      <h2>Fifty-one positions, each one unbroken bar</h2>
+    <figure class="window">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>synthetic-demo / staffing plan</span></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Staffing chart, scrolls sideways on narrow screens"><img src="staffing.svg" width="1030" height="750"
+        alt="Staffing chart: 51 positions across 13 roles over 39 weeks, each with one unbroken bar."></div>
+      <figcaption>Generated from the demo estimate. All quantities and rates are made up.</figcaption>
+    </figure>
+    </section>
+
+    <section id="demo">
+      <p class="kicker">Demo result</p>
+      <h2>It also says when a plan will not fit</h2>
+      <p>The same synthetic programme with a nine-month deadline. Six months did not fit. In the landing-zone case,
+        work that depends on the landing zone cannot start before week 24. The migration waves, held to their weekly
+        limits, then cannot finish before week 39, so the 600-hour hypercare task cannot start inside the 39 weeks.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Scenario results, scrolls sideways on narrow screens">
+        <table>
+          <caption class="sr">Five scenarios on the same synthetic programme, with method, solver status and cost.</caption>
+          <thead><tr><th scope="col">Scenario</th><th scope="col">Method</th><th scope="col">Solver status</th><th scope="col">Gap</th><th scope="col">Cost with contingency (USD, made up)</th></tr></thead>
+          <tbody>
+            <tr><td>Baseline</td><td>Reoptimized</td><td><span class="tag warn">Feasible, not proven optimal</span></td><td>13.0%</td><td>1,585,298</td></tr>
+            <tr><td>Cost rates up 5%</td><td>Same plan repriced</td><td><span class="tag info">Repriced, staffing unchanged</span></td><td>13.0%, as baseline</td><td>1,664,563</td></tr>
+            <tr><td>Productivity 70% instead of 80%</td><td>Reoptimized</td><td><span class="tag warn">Feasible, not proven optimal</span></td><td>9.6%</td><td>1,716,968</td></tr>
+            <tr><td>Landing zone four weeks later than in the baseline plan (dependent work starts in week 24)</td><td>Capacity pre-check, no solver run</td><td><span class="tag bad">Proven infeasible under the weekly migration limits</span></td><td>not applicable</td><td>none</td></tr>
+            <tr><td>Scope up 10%</td><td>Reoptimized</td><td><span class="tag warn">Feasible, not proven optimal</span></td><td>10.7%</td><td>1,638,912</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Each reoptimized row is a separate time-limited search. Its plan is the best that search found,
+        not the cheapest possible. A longer search on the same inputs found a baseline 1.5% cheaper (1,610,103 at 300
+        seconds, 1,585,298 at 900), so differences between reoptimized rows mix the effect of the change with search
+        luck and are not the cost of a change. Only the repriced row compares like with like, because it keeps the
+        baseline plan. Gap is the solver's own measure of how much cheaper a plan could still be; it is not a
+        forecast.</p>
+      <p class="note">What is recorded: the baseline run used 900 seconds of solver time per stage (1,350 seconds
+        wall limit), 8 workers and a fixed seed. The other searches were started with the same settings in the
+        code, but their settings were not stored, so that is not independently checked. The landing-zone result
+        belongs to that start week, not to delay in general: the baseline plan ends the landing zone in week 19, and a
+        shorter earlier run on the same inputs ended it in week 13, where the same case did have a plan. The capacity
+        check already fails when dependent work cannot start before week 22. The scope and all values are made up.</p>
+
+    </section>
+
+    <section id="trace">
+      <p class="kicker">Cost trace</p>
+      <h2>How one figure is built</h2>
+      <p>Two traces, both from the engine's own code and made-up inputs. First a small worked example that you can
+        check by hand, then the demo baseline.</p>
+      <h3>Worked example: one position, three weeks</h3>
+      <p class="note">40 paid hours a week, one eight-hour public holiday in week 2, USD 100 an hour, 10% contingency,
+        20% gross margin. Planned work is 40, 24 and 40 hours. The engine's policy is that a public holiday is not a
+        committed day and is not paid: that is the middle column. The right-hand column is an illustration of what the
+        figures would be if the holiday were paid. The engine library can price a paid day with no capacity (leave),
+        but the demo does not take leave as an input, so the demo itself never produces the right-hand column.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Worked example, scrolls sideways on narrow screens">
+        <table>
+          <caption class="sr">Worked example: the engine policy with the holiday unpaid, and an illustration with the holiday paid.</caption>
+          <thead><tr><th scope="col">Step</th><th scope="col">Rule</th><th scope="col">Engine policy: holiday unpaid</th><th scope="col">Illustration only: holiday paid</th></tr></thead>
+          <tbody>
+            <tr><td>Paid hours</td><td>committed days x 8</td><td>112</td><td>120</td></tr>
+            <tr><td>Planned work</td><td>40 + 24 + 40</td><td>104</td><td>104</td></tr>
+            <tr><td>Paid idle hours</td><td>capacity minus work</td><td>8</td><td>8</td></tr>
+            <tr><td>Cost</td><td>paid hours x 100</td><td>11,200</td><td>12,000</td></tr>
+            <tr><td>Cost with contingency</td><td>cost x 1.10</td><td>12,320</td><td>13,200</td></tr>
+            <tr><td>Price</td><td>cost with contingency / (1 - 0.20)</td><td>15,400</td><td>16,500</td></tr>
+            <tr><td>Price at USD 110, same plan</td><td>staffing unchanged</td><td>16,940</td><td>18,150</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Demo baseline</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Demo baseline trace, scrolls sideways on narrow screens">
+        <table>
+          <caption class="sr">Demo baseline from work hours to price.</caption>
+          <thead><tr><th scope="col">Step</th><th scope="col">Rule</th><th scope="col">Value (made up)</th></tr></thead>
+          <tbody>
+            <tr><td>Planned work</td><td>sum of task effort</td><td>14,755 hours</td></tr>
+            <tr><td>Paid hours</td><td>2,931 committed days x 8</td><td>23,448 hours</td></tr>
+            <tr><td>Productive capacity</td><td>paid hours x 0.80</td><td>18,758.4 hours</td></tr>
+            <tr><td>Unused capacity</td><td>capacity minus work</td><td>4,003.4 hours</td></tr>
+            <tr><td>Delivery cost</td><td>committed days x day rate, per position</td><td>1,441,180.00</td></tr>
+            <tr><td>Contingency</td><td>10% of delivery cost, once</td><td>144,118.00</td></tr>
+            <tr><td>Cost with contingency</td><td>sum</td><td>1,585,298.00</td></tr>
+            <tr><td>Target price</td><td>cost / (1 - 0.30)</td><td>2,264,711.43</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Margin is gross profit over price, not a markup on cost. The Excel workbook that carries these
+        figures is not published: it holds the full rate table, so it stays local. Run the demo to produce it.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="index.html">Back to overview</a> · <a href="https://github.com/myroad2cloud/azure-ai-architect-os/wiki">Wiki</a> · <a href="https://github.com/myroad2cloud/azure-ai-architect-os">GitHub</a></p>
+    <p>Personal project. Not affiliated with or endorsed by Microsoft or any employer. Azure is a Microsoft trademark. No open-source licence has been chosen yet, so reuse is not permitted until one is added.</p>
+  </footer>
+</body>
+</html>
