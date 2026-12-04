@@ -79,7 +79,7 @@ def test_repricing_keeps_staffing():
     assert _run(True, 100).weekly_headcount == _run(True, 110).weekly_headcount == (1, 1, 1)
 
 
-SITE_PAGE = Path(__file__).resolve().parents[2] / "site" / "index.html"
+SITE_PAGE = Path(__file__).resolve().parents[2] / "site" / "evidence.html"
 
 
 def _worked_example_rows() -> dict[str, tuple[str, str]]:
