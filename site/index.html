@@ -23,10 +23,12 @@
     </div>
   </nav>
 
-  <header class="hero" id="what">
-    <div class="hero-text">
+  <header class="hero split" id="what">
+    <div class="hero-head">
       <p class="pill">In development. Not production ready. Synthetic data only.</p>
-      <h1>From a client brief to a costed Azure plan, <em>checked and traceable.</em></h1>
+      <h1>From a client brief to a costed Azure plan, <span class="accent">checked</span> and traceable.</h1>
+    </div>
+    <div class="hero-text">
       <p class="lead">A local tool for Azure pre-sales teams. The demo data is made up.</p>
       <ol class="flow" aria-label="What goes in and what comes out">
         <li>
@@ -53,7 +55,13 @@
   </header>
 
   <main id="main">
-    <section id="see">
+    <ul class="strip" aria-label="What to know first">
+      <li>Synthetic data only</li>
+      <li>Runs on your own PC</li>
+      <li>Drafts. A person approves.</li>
+    </ul>
+
+    <section id="see" class="band-light">
       <p class="kicker">See it</p>
       <h2>Four steps, one screen each</h2>
       <ol class="screens">
@@ -77,7 +85,7 @@
       <p class="note">Screens are from a separate made-up run, so their totals differ from the Evidence page.</p>
     </section>
 
-    <section id="why">
+    <section id="why" class="band-dark">
       <p class="kicker">Why it is different</p>
       <h2>What the plan checks that a spreadsheet will not</h2>
       <p class="sub">A spreadsheet accepts a split role and can hide idle days. This tool rejects the first and shows the second.</p>
@@ -123,7 +131,7 @@
       </ul>
     </section>
 
-    <section id="answer">
+    <section id="answer" class="band-light">
       <p class="kicker">What it tells you</p>
       <h2>It tells you when a plan will not fit</h2>
       <p class="sub">Same made-up programme. Push the landing zone back four weeks and the plan breaks.</p>
@@ -150,7 +158,52 @@
       <p><a class="more" href="evidence.html">See the five scenarios and the cost trace, line by line</a></p>
     </section>
 
-    <section id="try">
+    <section id="who" class="band-dark">
+      <p class="kicker">Who it is for</p>
+      <h2>Pick your job, see your screen</h2>
+      <fieldset class="tabs">
+        <legend class="sr">Choose a role</legend>
+        <input class="sr" type="radio" name="who" id="w1" checked>
+        <input class="sr" type="radio" name="who" id="w2">
+        <input class="sr" type="radio" name="who" id="w3">
+        <div class="tabbar">
+          <label for="w1">Pre-sales lead</label>
+          <label for="w2">Delivery architect</label>
+          <label for="w3">Solution architect</label>
+        </div>
+        <div class="tabpanels">
+          <div class="tabpanel p1">
+            <div>
+              <h3>Turn a client brief into a draft bid pack</h3>
+              <p class="outcome">You see the scope, the plan and the price, with open gaps still showing.</p>
+              <p>Word, Excel and slide files are built from one saved snapshot, and every one is a draft.</p>
+              <p><a class="more" href="#see">See the four steps</a></p>
+            </div>
+            <figure class="window"><img src="step-export.webp" width="745" height="570" alt="Workbench Export screen: choose a saved snapshot, an audience, and Word, Excel, slide and picture outputs." loading="lazy"></figure>
+          </div>
+          <div class="tabpanel p2">
+            <div>
+              <h3>Check that every role is a whole person in one block</h3>
+              <p class="outcome">The solver staffs whole positions and reports its own status. A split role is rejected.</p>
+              <p>Idle paid days between tasks stay visible and costed.</p>
+              <p><a class="more" href="#answer">See when a plan will not fit</a></p>
+            </div>
+            <figure class="window"><img src="step-estimate.webp" width="745" height="975" alt="Workbench Estimate screen: solver status and staffing totals for whole positions, one continuous block each." loading="lazy"></figure>
+          </div>
+          <div class="tabpanel p3">
+            <div>
+              <h3>Confirm the sizes and the design choices</h3>
+              <p class="outcome">Open gaps stay visible. Azure statements are checked against Microsoft Learn, and a person decides every verdict.</p>
+              <p>Nothing counts as approved until a person writes the approval by hand.</p>
+              <p><a class="more" href="#status">See what a person must do</a></p>
+            </div>
+            <figure class="window"><img src="step-design.webp" width="745" height="1130" alt="Workbench Design screen: effort drivers such as application, database and VM counts, and unpriced design choices." loading="lazy"></figure>
+          </div>
+        </div>
+      </fieldset>
+    </section>
+
+    <section id="try" class="band-light">
       <p class="kicker">Try it</p>
       <h2>Run it on your Windows PC</h2>
       <p class="sub">You need Git, Python 3.13, <a href="https://docs.astral.sh/uv/">uv</a> and PowerShell. Use made-up data only.</p>
@@ -185,7 +238,7 @@ uv pip sync requirements.lock --require-hashes --python .venv\Scripts\python.exe
       </details>
     </section>
 
-    <section id="status">
+    <section id="status" class="band-dark">
       <p class="kicker">Status</p>
       <h2>What is built, and what is not</h2>
       <div class="status">
@@ -232,6 +285,45 @@ uv pip sync requirements.lock --require-hashes --python .venv\Scripts\python.exe
           <dt>Version</dt><dd>Each change is saved as a new version. Old versions never change.</dd>
         </dl>
       </details>
+    </section>
+    <section id="faq" class="band-light">
+      <p class="kicker">Questions</p>
+      <h2>Straight answers</h2>
+      <div class="faq">
+        <details>
+          <summary><span>Is it production ready?</span></summary>
+          <p>No. It is in development. Releases 0.2 and 0.3 are built and self-tested and wait for owner review. Release 0.4 and later are not started and not approved.</p>
+        </details>
+        <details>
+          <summary><span>Where does my data go?</span></summary>
+          <p>This site uploads nothing. The tool runs on your own PC. Research sends read-only queries to Microsoft Learn with product names and public terms only. Use made-up data only.</p>
+        </details>
+        <details>
+          <summary><span>Can the AI approve an estimate?</span></summary>
+          <p>No. An AI review is never an approval. A person writes any approval by hand.</p>
+        </details>
+        <details>
+          <summary><span>What does a person still have to do?</span></summary>
+          <p>Write any approval, decide every claim verdict, and check every draft.</p>
+        </details>
+        <details>
+          <summary><span>Why whole people and one block each?</span></summary>
+          <p>The project's staffing rules reject a split role or a re-hire under a new ID, and they keep idle paid days visible and costed.</p>
+        </details>
+        <details>
+          <summary><span>Do the files open in Word and PowerPoint?</span></summary>
+          <p>They were checked structurally and rendered with LibreOffice. The Word and PowerPoint files were never opened in Office itself.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="cta" class="band-dark cta">
+      <h2>Try it on made-up data</h2>
+      <p class="sub">Run it on your own Windows PC. Nothing here is a real quote or an approved estimate.</p>
+      <p class="actions">
+        <a class="button" href="#try">Run it on your PC</a>
+        <a class="button ghost" href="evidence.html">See the evidence</a>
+      </p>
     </section>
   </main>
 
