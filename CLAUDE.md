@@ -25,7 +25,7 @@ Everything through release 0.3 and the APR-015 slice is **merged into `main` and
 - PR #17 `claude-md-pr16-status`, merge `24e517a` (2026-12-05): documentation only (this file after PR #15 and PR #16). CI passed all three jobs.
 - PR #18 `claude-md-pr16-gate-rerun`, merge `5ba1501` (2026-12-05): documentation only (records that the full gate was re-run on `main` after PR #16 and passed). CI passed all three jobs.
 - PR #19 `readme-repo-map`, merge `6f78002` (2026-12-05): documentation only (the README layout table for the `config/` layout). CI passed all three jobs. For PRs #17 to #19 the owner approved the push and draft PR and the merge, each in the chat. No Pages deploy for any of them.
-- Feature branches are left on the remote. CI (from PR #11) runs the guards, lint, secrets and non-solver unit tests only, so the local gates remain the release evidence. Pages deploys `site/` only, on merges to `main` under `site/**` (`.github/workflows/pages.yml`); each deploy was checked live.
+- Merged branches are deleted, locally and on the remote, after the merge (the owner asked for this on 2026-12-05; before that they were left on the remote). A PR page keeps a "Restore branch" button. CI (from PR #11) runs the guards, lint, secrets and non-solver unit tests only, so the local gates remain the release evidence. Pages deploys `site/` only, on merges to `main` under `site/**` (`.github/workflows/pages.yml`); each deploy was checked live.
 
 **Releases**
 | Release | State |
