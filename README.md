@@ -77,17 +77,22 @@ After changing a model: `.venv\Scripts\python.exe -m engines.validation --export
 
 | Path | Content |
 |---|---|
-| `engines/` | Model, storage and validation code |
+| `engines/` ([README](engines/README.md)) | Deterministic code: model, storage, staffing, scheduling, estimation, commercial, Excel, deck, validation, workbench |
+| `config/` ([README](config/README.md)) | Data the code reads |
 | `config/schemas/` | Generated JSON Schemas |
-| `config/registry/` | Candidates, sources, approved versions |
+| `config/registry/` | Sources, approved versions, role bands, assumptions, synthetic WBS and RL profile |
 | `config/workflows/` | Routing definition |
 | `config/packs/` | Versioned solution packs |
-| `.claude/commands/` | The eight slash commands |
+| `fixtures/` ([README](fixtures/README.md)) | Synthetic inputs for tests and demos |
+| `tests/` ([README](tests/README.md)) | Unit, integration and eval tests |
+| `scripts/` ([README](scripts/README.md)) | Gates, guards and hooks |
+| `specifications/` ([README](specifications/README.md)) | Rules, loaded on demand |
+| `docs/` ([README](docs/README.md)) | Approvals, validation, backlog, limitations, wiki source, archive, proposals |
+| `site/` | Public website and Tools Hub, published by `.github/workflows/pages.yml` |
+| `.claude/` | The eight slash commands (`commands/`), skills (`skills/`) and permissions (`settings.json`) |
+| `.github/` | CI, Pages deploy and the pull request template |
 | `inputs/` | Your local drop folder (ignored by Git) |
-| `scripts/` | Gates, guards and hooks |
-| `specifications/` | Rules, loaded on demand |
-| `docs/` | Index in `docs/README.md`: approvals, validation, backlog, limitations, wiki source, archive |
-| `site/` | Public website, published by `.github/workflows/pages.yml` |
-| `tests/` | Automated tests |
+| `engagements/` | Local engagements; only the synthetic demo is tracked |
+| Root files | `CLAUDE.md` and `AGENTS.md` (assistant rules), `CONTRIBUTING.md`, `SETUP.md`, `SECURITY.md`, `CHANGELOG.md`, `requirements.in` and `requirements.lock` |
 
 Update dependencies only after review: edit `requirements.in` and `config/registry/approved-versions.yaml`, regenerate the lock with `uv pip compile requirements.in --generate-hashes -o requirements.lock`, then validate. Roll back by restoring those files and syncing again. To uninstall, delete `.venv`.
