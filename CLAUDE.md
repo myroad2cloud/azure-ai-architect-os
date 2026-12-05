@@ -2,7 +2,7 @@
 
 Local-first platform for Azure pre-sales, architecture and delivery work. AI interprets and proposes; deterministic code calculates, schedules and validates; humans approve.
 
-## Project scope and current state (updated 2026-12-05, PR #16 merged)
+## Project scope and current state (updated 2026-12-05, PR #19 merged)
 
 Everything through release 0.3 and the APR-015 slice is **merged into `main` and published**. `main` is the published branch; its latest commit is not named here because every merge changes it (run `git log -1 origin/main`). The last feature merge is PR #11 (remote `origin` = https://github.com/myroad2cloud/azure-ai-architect-os, owner account `myroad2cloud`). The only untracked item is `Prompt/` (the owner's private prompt folder; it stays out of Git unless the owner decides otherwise). Read `docs/workbench/OWNER-REVIEW-0.3.md` and `docs/validation/release-0.3.md` first in a new session. `docs/archive/HANDOFF.md` and `docs/archive/COMMIT-PLAN.md` are history: they were written before the merge and still say "nothing is committed", which is out of date. Synthetic data only; the repo holds no customer data.
 
@@ -22,6 +22,9 @@ Everything through release 0.3 and the APR-015 slice is **merged into `main` and
 - PR #14 `start-command`, merge `0e8e106` (2026-12-05): the `/start` guided first run (Stage 3 of the command-workflow prompt; see Command workflow). Local gates PASS (475 passed, 2 skipped); CI passed all three jobs, and was waited for before the merge. The owner approved Stage 3, the commit, the push and draft PR and the merge, each in the chat. No Pages deploy, because `site/` did not change.
 - PR #15 `claude-md-pr14-status`, merge `83601af` (2026-12-05): documentation only (this file after PR #14). CI passed.
 - PR #16 `repo-restructure`, merge `193f22b` (2026-12-05): `registry/`, `schemas/`, `workflows/` and `packs/` moved under `config/` with every reference updated, `.secrets.baseline` path keys renamed (72 reviewed, none added), `docs/README.md` index, `docs/archive/` and `docs/proposals/`, and a README in `config/`, `engines/`, `scripts/`, `tests/`, `fixtures/` and `specifications/`. Local gates: lint, tests (475 passed, 2 skipped), workspace and dependency-audit PASS; secrets failed first on the moved baseline keys, was fixed and re-scanned (0 unreviewed) but the full gate was not re-run before the merge. It was re-run on `main` at `24e517a` afterwards (2026-12-05): all five gates PASS, 475 passed and 2 skipped, secrets 0 unreviewed and 72 reviewed. CI passed all three jobs. The owner approved the push and draft PR and the merge, each in the chat. No Pages deploy, because `site/` did not change. Old paths remain in APR-*.yaml, archived docs and one label in `site/system-overview.svg`.
+- PR #17 `claude-md-pr16-status`, merge `24e517a` (2026-12-05): documentation only (this file after PR #15 and PR #16). CI passed all three jobs.
+- PR #18 `claude-md-pr16-gate-rerun`, merge `5ba1501` (2026-12-05): documentation only (records that the full gate was re-run on `main` after PR #16 and passed). CI passed all three jobs.
+- PR #19 `readme-repo-map`, merge `6f78002` (2026-12-05): documentation only (the README layout table for the `config/` layout). CI passed all three jobs. For PRs #17 to #19 the owner approved the push and draft PR and the merge, each in the chat. No Pages deploy for any of them.
 - Feature branches are left on the remote. CI (from PR #11) runs the guards, lint, secrets and non-solver unit tests only, so the local gates remain the release evidence. Pages deploys `site/` only, on merges to `main` under `site/**` (`.github/workflows/pages.yml`); each deploy was checked live.
 
 **Releases**
