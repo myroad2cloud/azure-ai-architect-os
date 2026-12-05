@@ -37,7 +37,7 @@ Use the trailer `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` on e
 5. **Workbench slices 3 to 5 (research, bid pack, evaluations)** - `engines/workbench/{research,fakes,bidpack_data,bidpack_build,
    export,journey}.py`, `tests/evals/`, `tests/unit/test_workbench_research.py`, `scripts/run_workbench_evals.py`,
    `docs/approvals/APR-014.yaml`, `docs/validation/release-0.3-workbench-evals.md`, `docs/validation/release-0.3.md`,
-   `docs/workbench/{HANDOFF,COMMIT-PLAN}.md`, `pyproject.toml` (E501 ignore for `bidpack_*.py`).
+   `docs/archive/{HANDOFF,COMMIT-PLAN}.md`, `pyproject.toml` (E501 ignore for `bidpack_*.py`).
    Limitation: `server.py`, `static/app.js`, `service.py`, `hooks.py`, `suggest.py`, `design.py` and `estimate.py` contain
    changes from both groups and cannot be separated by file; they go with commit 4 unless the owner wants `git add -p`.
 6. **Docs, backlog and skills** - `docs/backlog.md`, `docs/limitations.md`, `CHANGELOG.md` (remaining lines), `README.md`,

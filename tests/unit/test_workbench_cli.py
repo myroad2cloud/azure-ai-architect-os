@@ -265,7 +265,7 @@ def test_review_without_a_snapshot_says_to_export_first(repo, capsys):
 # ----- start (guided first run) -----
 @pytest.fixture
 def start_repo(repo):
-    shutil.copytree(ROOT / "packs", repo / "packs")
+    shutil.copytree(ROOT / "config" / "packs", repo / "config" / "packs")
     return repo
 
 

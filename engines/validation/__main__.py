@@ -30,7 +30,7 @@ def schema_bytes(name: str) -> bytes:
 
 def check_schemas(repo_root: Path) -> None:
     for name in SCHEMAS:
-        path = repo_root / "schemas" / f"{name}.schema.json"
+        path = repo_root / "config" / "schemas" / f"{name}.schema.json"
         if not path.exists() or path.read_bytes() != schema_bytes(name):
             raise ValueError(f"{path.name} is missing or out of date; run with --export-schemas")
         Draft202012Validator.check_schema(parse_strict(path.read_bytes()))
@@ -44,7 +44,7 @@ def check_engagement(repo_root: Path, engagement_id: str) -> str:
         ("manifest", "manifest.json"),
         ("canonical-version", f"canonical/v{snapshot.version:04d}.json"),
     ):
-        schema = parse_strict((repo_root / "schemas" / f"{name}.schema.json").read_bytes())
+        schema = parse_strict((repo_root / "config" / "schemas" / f"{name}.schema.json").read_bytes())
         Draft202012Validator(schema).validate(parse_strict(store.resolve(relative).read_bytes()))
     current = 0
     for path in sorted(store.resolve("approvals").glob("*.json")):
@@ -59,9 +59,9 @@ def main() -> int:
     args = parser.parse_args()
 
     if args.export_schemas:
-        (REPO_ROOT / "schemas").mkdir(exist_ok=True)
+        (REPO_ROOT / "config" / "schemas").mkdir(parents=True, exist_ok=True)
         for name in SCHEMAS:
-            (REPO_ROOT / "schemas" / f"{name}.schema.json").write_bytes(schema_bytes(name))
+            (REPO_ROOT / "config" / "schemas" / f"{name}.schema.json").write_bytes(schema_bytes(name))
         print(f"exported {len(SCHEMAS)} schemas")
 
     checks = [("schemas", lambda: check_schemas(REPO_ROOT) or f"{len(SCHEMAS)} current")]

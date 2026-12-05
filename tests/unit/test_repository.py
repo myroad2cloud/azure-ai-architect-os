@@ -14,14 +14,14 @@ def test_registry_valid(relative):
 
 
 def test_all_candidates_retained_and_none_approved():
-    registry = load_registry(REPO_ROOT, "registry/github-repositories.yaml")
+    registry = load_registry(REPO_ROOT, "config/registry/github-repositories.yaml")
     assert [r.id for r in registry.repositories] == [f"{n:02d}" for n in range(1, 30)]
     assert {r.approval_status for r in registry.repositories} == {"not-approved"}
 
 
 def test_source_registries_complete():
-    assert len(load_registry(REPO_ROOT, "registry/presentation-sources.yaml").sources) == 10
-    assert len(load_registry(REPO_ROOT, "registry/estimation-sources.yaml").sources) == 3
+    assert len(load_registry(REPO_ROOT, "config/registry/presentation-sources.yaml").sources) == 10
+    assert len(load_registry(REPO_ROOT, "config/registry/estimation-sources.yaml").sources) == 3
 
 
 IMPLEMENTED = {"/start", "/setup", "/intake", "/estimate", "/review", "/export", "/outcome", "/reset"}
@@ -29,14 +29,14 @@ STILL_PROPOSED = {"/presales", "/architect", "/create-ppt", "/create-doc", "/bui
 
 
 def test_only_the_eight_workflow_commands_are_implemented_and_the_rest_stay_proposed():
-    routes = load_registry(REPO_ROOT, "workflows/routing.yaml").routes
+    routes = load_registry(REPO_ROOT, "config/workflows/routing.yaml").routes
     assert len(routes) == len(IMPLEMENTED) + len(STILL_PROPOSED)
     assert {r.command for r in routes if r.status == "implemented"} == IMPLEMENTED
     assert {r.command for r in routes if r.status == "proposed"} == STILL_PROPOSED
 
 
 def test_illustrative_assumptions_name_their_confirmation():
-    assumptions = load_registry(REPO_ROOT, "registry/illustrative-assumptions.yaml")
+    assumptions = load_registry(REPO_ROOT, "config/registry/illustrative-assumptions.yaml")
     assert (assumptions.status, assumptions.confirmed_by_approval) == ("confirmed", "APR-009")
 
 
@@ -52,14 +52,14 @@ def test_illustrative_assumptions_name_their_confirmation():
     ],
 )
 def test_invalid_assumptions_rejected(mutate, message):
-    data = load_yaml(REPO_ROOT / "registry/illustrative-assumptions.yaml")
+    data = load_yaml(REPO_ROOT / "config/registry/illustrative-assumptions.yaml")
     mutate(data)
     with pytest.raises(ValidationError, match=message):
         Assumptions.model_validate(data)
 
 
 def test_installed_without_approval_rejected():
-    row = load_yaml(REPO_ROOT / "registry/github-repositories.yaml")["repositories"][0]
+    row = load_yaml(REPO_ROOT / "config/registry/github-repositories.yaml")["repositories"][0]
     with pytest.raises(ValidationError, match="without approval"):
         Repository.model_validate({**row, "installation_status": "installed"})
 
@@ -73,7 +73,7 @@ def test_duplicate_yaml_key_rejected(tmp_path):
 
 def test_lock_matches_approved_versions():
     lock = (REPO_ROOT / "requirements.lock").read_text(encoding="utf-8").lower()
-    for package in load_registry(REPO_ROOT, "registry/approved-versions.yaml").packages:
+    for package in load_registry(REPO_ROOT, "config/registry/approved-versions.yaml").packages:
         if package.status == "approved":
             assert f"{package.name.lower()}=={package.version}" in lock
 
@@ -87,8 +87,8 @@ def test_synthetic_workspace_valid():
 
 
 def test_demo_cutovers_wait_for_network_and_security_checks():
-    spec = WorkBreakdownSpec.model_validate(load_yaml(REPO_ROOT / "registry/synthetic-wbs.yaml"))
-    assumptions = load_registry(REPO_ROOT, "registry/illustrative-assumptions.yaml")
+    spec = WorkBreakdownSpec.model_validate(load_yaml(REPO_ROOT / "config/registry/synthetic-wbs.yaml"))
+    assumptions = load_registry(REPO_ROOT, "config/registry/illustrative-assumptions.yaml")
     work = build_work_breakdown(spec, assumptions)
     cutovers = [t.spec for t in work.tasks if t.spec.cutover]
     assert cutovers and all({"WBS-011", "WBS-013"} <= set(t.depends_on) for t in cutovers)
@@ -96,8 +96,8 @@ def test_demo_cutovers_wait_for_network_and_security_checks():
 
 
 def test_rl_profile_covers_every_demo_role_and_phase():
-    profile = load_registry(REPO_ROOT, "registry/synthetic-rl-profile.yaml")
-    spec = WorkBreakdownSpec.model_validate(load_yaml(REPO_ROOT / "registry/synthetic-wbs.yaml"))
+    profile = load_registry(REPO_ROOT, "config/registry/synthetic-rl-profile.yaml")
+    spec = WorkBreakdownSpec.model_validate(load_yaml(REPO_ROOT / "config/registry/synthetic-wbs.yaml"))
     assert set(spec.position_pool) <= set(profile.roles)
     assert {t.phase for t in spec.tasks} <= {p.id for p in profile.phases}
     assert {t.id for t in spec.tasks} <= set(profile.labels)

@@ -30,9 +30,9 @@ from engines.storage.jsonio import canonical_bytes, parse_strict, sha256_bytes, 
 from engines.validation.registry import Assumptions, RlProfile, load_yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-ASSUMPTIONS = "registry/illustrative-assumptions.yaml"
-WBS = "registry/synthetic-wbs.yaml"
-RL_PROFILE = "registry/synthetic-rl-profile.yaml"
+ASSUMPTIONS = "config/registry/illustrative-assumptions.yaml"
+WBS = "config/registry/synthetic-wbs.yaml"
+RL_PROFILE = "config/registry/synthetic-rl-profile.yaml"
 OUTPUT = "outputs/internal"
 
 

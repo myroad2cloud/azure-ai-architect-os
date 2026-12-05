@@ -299,13 +299,13 @@ class RlProfile(_Model):
 
 
 REGISTRIES: dict[str, type[BaseModel]] = {
-    "registry/github-repositories.yaml": RepositoryRegistry,
-    "registry/presentation-sources.yaml": SourceRegistry,
-    "registry/estimation-sources.yaml": SourceRegistry,
-    "registry/approved-versions.yaml": VersionRegistry,
-    "registry/illustrative-assumptions.yaml": Assumptions,
-    "registry/synthetic-rl-profile.yaml": RlProfile,
-    "workflows/routing.yaml": RoutingTable,
+    "config/registry/github-repositories.yaml": RepositoryRegistry,
+    "config/registry/presentation-sources.yaml": SourceRegistry,
+    "config/registry/estimation-sources.yaml": SourceRegistry,
+    "config/registry/approved-versions.yaml": VersionRegistry,
+    "config/registry/illustrative-assumptions.yaml": Assumptions,
+    "config/registry/synthetic-rl-profile.yaml": RlProfile,
+    "config/workflows/routing.yaml": RoutingTable,
 }
 
 

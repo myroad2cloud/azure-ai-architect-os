@@ -11,8 +11,8 @@ from pathlib import Path
 
 import yaml
 
-REGISTRY = Path(__file__).resolve().parents[2] / "registry" / "role-bands.yaml"
-RL_PROFILE = Path(__file__).resolve().parents[2] / "registry" / "synthetic-rl-profile.yaml"
+REGISTRY = Path(__file__).resolve().parents[2] / "config" / "registry" / "role-bands.yaml"
+RL_PROFILE = Path(__file__).resolve().parents[2] / "config" / "registry" / "synthetic-rl-profile.yaml"
 
 
 @dataclass(frozen=True)

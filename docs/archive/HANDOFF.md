@@ -67,7 +67,7 @@ regression test in `tests/unit/test_workbench_guards.py`. Solver-based tests use
 - Not built: OCR, model extraction, in-app approval workflow, multi-user hosting.
 - Docs refreshed 2026-12-03: `specifications/09-presentation-engine.md`, `docs/limitations.md`, `docs/validation/release-0.2.md`.
   Release 0.3 report written (`docs/validation/release-0.3.md`), SBOM regenerated (`docs/validation/sbom.cdx.json`, 61 components),
-  commit proposal written (`docs/workbench/COMMIT-PLAN.md`). Final gates 2026-12-03: all five PASS, 287 passed and 1 skipped; evals E01-E12 and live check PASS.
+  commit proposal written (`docs/archive/COMMIT-PLAN.md`). Final gates 2026-12-03: all five PASS, 287 passed and 1 skipped; evals E01-E12 and live check PASS.
 - The sample customer deck cover and phase ordering were inspected by render; PowerPoint and Word themselves were not opened.
 
 ## Owner decisions still open

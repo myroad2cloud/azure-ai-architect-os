@@ -15,7 +15,7 @@ from engines.storage.jsonio import sha256_bytes
 from engines.validation.registry import Assumptions, load_yaml
 from engines.workbench.workspace import REPO_ROOT, Workspace, now
 
-PACKS_ROOT = REPO_ROOT / "packs"
+PACKS_ROOT = REPO_ROOT / "config" / "packs"
 SNAPSHOT_FILES = ("pack.yaml", "wbs.yaml", "assumptions.yaml")
 EDITABLE_CALENDAR = {"mobilisation_date", "target_end_date"}
 EDITABLE_POLICY = {"contingency_rate", "target_gross_margin", "minimum_gross_margin"}
