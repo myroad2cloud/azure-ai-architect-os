@@ -1,4 +1,6 @@
-# Routing definition. Every command is PROPOSED: no skill is implemented in release 0.1.
+# Routing definition. A command marked `implemented` has a file in .claude/commands and a Python entry point in
+# engines/workbench/cli.py that was run end to end on the synthetic bundle (2026-12-04, scripted run, not a user test).
+# The reviewer-agent step of /review was not run by anyone. Every other command is still PROPOSED.
 # manual_only maps to the skill setting disable-model-invocation when implemented.
 routes:
   - command: /presales
@@ -19,7 +21,7 @@ routes:
     scope: WBS, migration, staffing, schedule, commercial model
     specialists: [delivery-estimator, commercial-finops, quality-reviewer]
     target_release: "0.2"
-    status: proposed
+    status: implemented
     manual_only: false
     approval_gates: [delivery, commercial]
   - command: /create-ppt
@@ -62,3 +64,41 @@ routes:
     status: proposed
     manual_only: true
     approval_gates: [release]
+  - command: /setup
+    scope: Local engagement and the inputs folder
+    specialists: [workbench]
+    target_release: "0.3"
+    status: implemented
+    manual_only: true
+  - command: /intake
+    scope: Read inputs, suggest requirements, record accept and reject choices
+    specialists: [workbench]
+    target_release: "0.3"
+    status: implemented
+    manual_only: true
+    approval_gates: [requirements]
+  - command: /review
+    scope: Readiness facts plus a fresh-context AI reviewer (advice only)
+    specialists: [workbench, quality-reviewer]
+    target_release: "0.3"
+    status: implemented
+    manual_only: true
+  - command: /export
+    scope: Snapshot and draft pack with release checks
+    specialists: [workbench]
+    target_release: "0.3"
+    status: implemented
+    manual_only: true
+    approval_gates: [release]
+  - command: /outcome
+    scope: Record a bid result against a snapshot
+    specialists: [workbench]
+    target_release: "0.3"
+    status: implemented
+    manual_only: true
+  - command: /reset
+    scope: Clear inputs or one local engagement after a typed confirmation
+    specialists: [workbench]
+    target_release: "0.3"
+    status: implemented
+    manual_only: true

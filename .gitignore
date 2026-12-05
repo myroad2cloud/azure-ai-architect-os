@@ -24,3 +24,17 @@ engagements/*/outputs/
 
 # Owner-supplied reference examples: may contain real customer material. Never commit.
 Reference examples/
+
+# Local input drop folder: your own material goes here and is never committed.
+# Only the README and the empty-folder markers are tracked.
+inputs/*
+!inputs/README.md
+!inputs/rfp/
+!inputs/supporting/
+!inputs/templates/
+inputs/rfp/*
+inputs/supporting/*
+inputs/templates/*
+!inputs/rfp/.gitkeep
+!inputs/supporting/.gitkeep
+!inputs/templates/.gitkeep

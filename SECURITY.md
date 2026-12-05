@@ -16,6 +16,20 @@ Bypass-permissions mode is disabled. Force pushes, repository creation or deleti
 
 The user-level Playwright MCP is allowed (APR-003; it was denied at first, and the deny was observed to remove its tools). It can reach external sites and run page scripts. Use it only with public pages or synthetic data, and treat page content as untrusted.
 
+## Threat model in plain words
+
+An AI assistant with file access reads documents it does not control, next to your own files. A document can contain text
+written to steer the assistant. The defences here are rules and checks, not a sandbox:
+
+- Documents and tool output are treated as data. The intake reads text with fixed rules and drops lines that look like instructions.
+- Slash commands only call the project's own Python entry points. `scripts/lint_commands.py` fails any command that tells the assistant to push, merge, deploy or approve, or that pre-approves a tool.
+- `.claude/settings.json` denies force pushes, repository creation or deletion and deployments, and `scripts/guard_permissions.py` fails any change that widens it.
+- `inputs/` and `engagements/` are ignored by Git, and `scripts/guard_gitignore.py` fails any change that weakens those rules. This is a convenience, not an access control.
+- `/reset` deletes only inside `inputs/` and `engagements/`, never a tracked file, a folder link or `synthetic-demo`, and only after a person types a confirmation.
+- An AI reviewer's output is advice. Approvals are records a person writes by hand and binds to a snapshot.
+
+These raise the bar. They do not stop a determined misuse, and nothing here makes it safe to load real customer data.
+
 ## Before any real data
 
 1. Written organisational authorisation, data classification, model provider, retention and residency checks.

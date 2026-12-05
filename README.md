@@ -27,9 +27,30 @@ Website: https://myroad2cloud.github.io/azure-ai-architect-os/
 
 Takes several minutes. Recalculation and import: [specification 08](specifications/08-excel-engine.md).
 
+## Work with slash commands
+
+Open the folder in Claude Code and run the commands in order. Each is a short wrapper around a Python entry point; the code
+calculates, the assistant reports, and a person decides. Details: [SETUP.md](SETUP.md).
+
+```
+ /setup        /intake          /estimate        /export          /review          /outcome
+   |              |                |                |                |                |
+   v              v                v                v                v                v
+ folders and   read inputs/;    run the solver   snapshot and     blockers, claim   record the
+ engagement    suggest          and pricing;     draft pack with  verdicts and an   result against
+               requirements     report status    release checks   AI second view    the snapshot
+               (you accept)     honestly                          (advice only)     (a memory aid)
+```
+
+Put your **synthetic** files in `inputs/` (Git ignores them). `/reset` clears them after you type a confirmation. The same
+steps run without Claude Code: `python -m engines.workbench setup|intake|estimate|review|export|outcome|reset`.
+
+CI checks every pull request (the command lint, the permission and `.gitignore` guards, lint, format, the secrets scan and
+the unit tests that do not need the solver). It is not the release gate: `pwsh scripts/validate.ps1` still is.
+
 ## What does not exist yet
 
-No workflow commands or subagents, no model extraction or OCR (extraction uses fixed rules), no in-app approval workflow, no multi-user or hosted use, no live price ingestion. Bid-pack files are drafts and were not opened in Word, Excel or PowerPoint. See [docs/backlog.md](docs/backlog.md) and [docs/limitations.md](docs/limitations.md).
+Only seven workflow commands exist (the others in `workflows/routing.yaml` are proposed), no model extraction or OCR (extraction uses fixed rules), no in-app approval workflow, no multi-user or hosted use, no live price ingestion. Bid-pack files are drafts and were not opened in Word, Excel or PowerPoint. See [docs/backlog.md](docs/backlog.md) and [docs/limitations.md](docs/limitations.md).
 
 ## Set up (Windows, PowerShell 7)
 
@@ -57,6 +78,9 @@ After changing a model: `.venv\Scripts\python.exe -m engines.validation --export
 | `schemas/` | Generated JSON Schemas |
 | `registry/` | Candidates, sources, approved versions |
 | `workflows/` | Routing definition |
+| `.claude/commands/` | The seven slash commands |
+| `inputs/` | Your local drop folder (ignored by Git) |
+| `scripts/` | Gates, guards and hooks |
 | `specifications/` | Rules, loaded on demand |
 | `docs/` | Phase 0 evidence, approvals, backlog, limitations, wiki source |
 | `site/` | Public website, published by `.github/workflows/pages.yml` |
