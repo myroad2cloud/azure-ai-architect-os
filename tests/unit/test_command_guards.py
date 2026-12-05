@@ -172,7 +172,7 @@ def test_a_negated_mention_is_allowed():
 def test_routing_and_command_files_agree():
     import yaml
 
-    routes = yaml.safe_load((ROOT / "workflows" / "routing.yaml").read_text(encoding="utf-8"))["routes"]
+    routes = yaml.safe_load((ROOT / "config" / "workflows" / "routing.yaml").read_text(encoding="utf-8"))["routes"]
     implemented = {r["command"].lstrip("/") for r in routes if r["status"] == "implemented"}
     files = {p.stem for p in (ROOT / ".claude" / "commands").glob("*.md")}
     assert implemented == files

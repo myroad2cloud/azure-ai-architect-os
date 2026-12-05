@@ -22,7 +22,7 @@ This skill is advice. In this repository the rules in `CLAUDE.md` and the specif
   skill discusses FTE percentages, use them only to explain or flag a risk, never as the staffing plan.
 - The deterministic engines calculate (`engines/scheduling`, `engines/commercial`, the estimate workbook). This skill shapes
   the WBS, assumptions and explanation; it does not replace the engine's numbers.
-- Contingency, margin and rounding follow `registry/` assumptions and the engine (contingency is applied once, to delivery
+- Contingency, margin and rounding follow `config/registry/` assumptions and the engine (contingency is applied once, to delivery
   cost; margin is on price). The formulas below are generic consulting formulas: show them as a cross-check, state which
   basis is used, and never present them as the engine's result.
 - Rates, benchmarks and day counts come only from confirmed assumptions. Never invent them. Illustrative values stay labelled

@@ -385,7 +385,7 @@ def _start_checks(root: Path) -> bool:
     results = [
         _check_line(sys.version_info >= (3, 13), f"Python {version} (3.13 or newer is expected)"),
         _check_line(solver_ok, "scheduler library (OR-Tools); if missing, install from requirements.lock"),
-        _check_line((root / "packs" / "azure-landing-zone-migration").is_dir(), "solution pack present"),
+        _check_line((root / "config" / "packs" / "azure-landing-zone-migration").is_dir(), "solution pack present"),
     ]
     return all(results)
 

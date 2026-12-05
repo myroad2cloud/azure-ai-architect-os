@@ -8,7 +8,7 @@ Website: https://myroad2cloud.github.io/azure-ai-architect-os/
 
 ## What works
 
-- Typed canonical records and exported JSON Schemas (`schemas/`).
+- Typed canonical records and exported JSON Schemas (`config/schemas/`).
 - Versioned, atomic, engagement-scoped storage with hash checks.
 - Validated registries for repositories, sources, dependency versions and routing.
 - A synthetic engagement at `engagements/synthetic-demo/`.
@@ -53,7 +53,7 @@ the unit tests that do not need the solver). It is not the release gate: `pwsh s
 
 ## What does not exist yet
 
-Only eight workflow commands exist (the others in `workflows/routing.yaml` are proposed), no model extraction or OCR (extraction uses fixed rules), no in-app approval workflow, no multi-user or hosted use, no live price ingestion. Bid-pack files are drafts and were not opened in Word, Excel or PowerPoint. See [docs/backlog.md](docs/backlog.md) and [docs/limitations.md](docs/limitations.md).
+Only eight workflow commands exist (the others in `config/workflows/routing.yaml` are proposed), no model extraction or OCR (extraction uses fixed rules), no in-app approval workflow, no multi-user or hosted use, no live price ingestion. Bid-pack files are drafts and were not opened in Word, Excel or PowerPoint. See [docs/backlog.md](docs/backlog.md) and [docs/limitations.md](docs/limitations.md).
 
 ## Set up (Windows, PowerShell 7)
 
@@ -78,15 +78,16 @@ After changing a model: `.venv\Scripts\python.exe -m engines.validation --export
 | Path | Content |
 |---|---|
 | `engines/` | Model, storage and validation code |
-| `schemas/` | Generated JSON Schemas |
-| `registry/` | Candidates, sources, approved versions |
-| `workflows/` | Routing definition |
+| `config/schemas/` | Generated JSON Schemas |
+| `config/registry/` | Candidates, sources, approved versions |
+| `config/workflows/` | Routing definition |
+| `config/packs/` | Versioned solution packs |
 | `.claude/commands/` | The eight slash commands |
 | `inputs/` | Your local drop folder (ignored by Git) |
 | `scripts/` | Gates, guards and hooks |
 | `specifications/` | Rules, loaded on demand |
-| `docs/` | Phase 0 evidence, approvals, backlog, limitations, wiki source |
+| `docs/` | Index in `docs/README.md`: approvals, validation, backlog, limitations, wiki source, archive |
 | `site/` | Public website, published by `.github/workflows/pages.yml` |
 | `tests/` | Automated tests |
 
-Update dependencies only after review: edit `requirements.in` and `registry/approved-versions.yaml`, regenerate the lock with `uv pip compile requirements.in --generate-hashes -o requirements.lock`, then validate. Roll back by restoring those files and syncing again. To uninstall, delete `.venv`.
+Update dependencies only after review: edit `requirements.in` and `config/registry/approved-versions.yaml`, regenerate the lock with `uv pip compile requirements.in --generate-hashes -o requirements.lock`, then validate. Roll back by restoring those files and syncing again. To uninstall, delete `.venv`.

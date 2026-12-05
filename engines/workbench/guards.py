@@ -35,7 +35,7 @@ def schema_drift(repo_root: Path = REPO_ROOT) -> list[str]:
         check_schemas(repo_root)
     except ValueError as error:
         findings.append(str(error))
-    packs_root = repo_root / "packs"
+    packs_root = repo_root / "config" / "packs"
     for pack_json in sorted(packs_root.glob("*/*/pack.yaml")) if packs_root.is_dir() else []:
         pack_id, version = pack_json.parent.parent.name, pack_json.parent.name
         try:

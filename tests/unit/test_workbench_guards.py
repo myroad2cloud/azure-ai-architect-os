@@ -33,21 +33,21 @@ def test_fixture_hidden_content_is_the_marker_the_guard_looks_for():
 
 
 def test_schema_drift_is_reported(tmp_path):
-    shutil.copytree(REPO / "schemas", tmp_path / "schemas")
-    (tmp_path / "schemas" / "manifest.schema.json").write_text("{}", encoding="utf-8")
+    shutil.copytree(REPO / "config" / "schemas", tmp_path / "config" / "schemas")
+    (tmp_path / "config" / "schemas" / "manifest.schema.json").write_text("{}", encoding="utf-8")
     assert any("manifest.schema.json" in f for f in guards.schema_drift(tmp_path))
 
 
 def test_broken_pack_is_reported(tmp_path):
-    shutil.copytree(REPO / "schemas", tmp_path / "schemas")
-    pack_dir = tmp_path / "packs" / "azure-landing-zone-migration" / "1.0.0"
-    shutil.copytree(REPO / "packs" / "azure-landing-zone-migration" / "1.0.0", pack_dir)
+    shutil.copytree(REPO / "config" / "schemas", tmp_path / "config" / "schemas")
+    pack_dir = tmp_path / "config" / "packs" / "azure-landing-zone-migration" / "1.0.0"
+    shutil.copytree(REPO / "config" / "packs" / "azure-landing-zone-migration" / "1.0.0", pack_dir)
     (pack_dir / "wbs.yaml").write_text("engagement_id: x\ntasks: []\n", encoding="utf-8")
     # load_pack reads the shared PACKS_ROOT; a broken copy is reported through the same call by path
     from engines.workbench import pack as packs
 
     original = packs.PACKS_ROOT
-    packs.PACKS_ROOT = tmp_path / "packs"
+    packs.PACKS_ROOT = tmp_path / "config" / "packs"
     try:
         findings = guards.schema_drift(tmp_path)
     finally:

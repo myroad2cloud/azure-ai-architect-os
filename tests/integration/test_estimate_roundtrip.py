@@ -41,7 +41,7 @@ def task(number, role, benchmark, quantity, depends_on):
 
 @pytest.fixture
 def workspace(tmp_path):
-    (tmp_path / "registry").mkdir()
+    (tmp_path / "config" / "registry").mkdir(parents=True)
     shutil.copy(REPO / pipeline.ASSUMPTIONS, tmp_path / pipeline.ASSUMPTIONS)
     spec = {
         "engagement_id": ID,

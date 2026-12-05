@@ -5,7 +5,7 @@ This file is a thin pointer. The rules live in one place so that nothing drifts.
 1. [`CLAUDE.md`](CLAUDE.md): the project rules, the staffing hard constraints, the authority rules, the code map and how to work. If another file disagrees with it, `CLAUDE.md` wins.
 2. [`.claude/commands/`](.claude/commands/): the slash commands (`/start`, `/setup`, `/intake`, `/estimate`, `/review`, `/export`, `/outcome`, `/reset`). Each one is a short wrapper around a Python entry point in `engines/workbench/cli.py`.
 3. [`.claude/skills/`](.claude/skills/): the two skills (`azure-presales-resource-loading`, `consulting-slide-architect`).
-4. [`workflows/routing.yaml`](workflows/routing.yaml): which commands are implemented and which are still proposed.
+4. [`config/workflows/routing.yaml`](config/workflows/routing.yaml): which commands are implemented and which are still proposed.
 5. [`SECURITY.md`](SECURITY.md): what is and is not protected.
 
 ## What every agent must do

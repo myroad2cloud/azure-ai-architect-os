@@ -28,7 +28,7 @@ from engines.workbench.workspace import REPO_ROOT
 FIXTURE_VERSION = 1
 TRACE_MAP = REPO_ROOT / "fixtures" / "hub" / "trace-map.yaml"
 OUT_DIR = REPO_ROOT / "site" / "tools" / "data"
-RL_PROFILE = REPO_ROOT / "registry" / "synthetic-rl-profile.yaml"
+RL_PROFILE = REPO_ROOT / "config" / "registry" / "synthetic-rl-profile.yaml"
 STAFFING_CASES = REPO_ROOT / "fixtures" / "hub" / "staffing-cases.json"
 STAFFING_CASES_FILE = "staffing-cases.json"
 PRACTICE_CSV, PUBLISHED_CSV = "practice-example.csv", "published-staffing.csv"
