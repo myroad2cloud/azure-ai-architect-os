@@ -9,6 +9,7 @@
     python -m engines.workbench outcome  [--id my-bid] --snapshot SNAP-001 --result won|lost|no-decision|withdrawn
                                          [--note "..."] [--list]
     python -m engines.workbench reset    [--id my-bid] --what engagement|inputs [--confirm "<phrase>"]
+    python -m engines.workbench start    [--id first-run] [--time-limit 15]
 
 Each verb calls the existing workbench engine and prints what happened. A verb never calculates, approves, pushes or
 publishes anything. A person accepts suggestions, reviews results and signs any approval by hand. Synthetic data only.
@@ -19,6 +20,7 @@ import hashlib
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from engines.storage.store import ENGAGEMENT_ID, RESERVED
@@ -28,7 +30,7 @@ from engines.workbench.extract import ALLOWED_TYPES
 from engines.workbench.service import Workbench, create_engagement
 from engines.workbench.workspace import REPO_ROOT, now
 
-VERBS = ("status", "setup", "intake", "estimate", "review", "export", "outcome", "reset")
+VERBS = ("status", "setup", "intake", "estimate", "review", "export", "outcome", "reset", "start")
 INPUT_FOLDERS = ("rfp", "supporting", "templates")
 KEEP = {".gitkeep", "README.md"}
 RESULTS = ("won", "lost", "no-decision", "withdrawn")
@@ -366,18 +368,87 @@ def reset(root: Path, args: argparse.Namespace) -> int:
     return 0
 
 
+def _check_line(passed: bool, text: str) -> bool:
+    print(f"  {'ok  ' if passed else 'FAIL'} {text}")
+    return passed
+
+
+def _start_checks(root: Path) -> bool:
+    """The setup checks for a first run. True when the run can go ahead."""
+    try:
+        import ortools  # noqa: F401  (only checking that the scheduler library is installed)
+
+        solver_ok = True
+    except ImportError:
+        solver_ok = False
+    version = f"{sys.version_info.major}.{sys.version_info.minor}"
+    results = [
+        _check_line(sys.version_info >= (3, 13), f"Python {version} (3.13 or newer is expected)"),
+        _check_line(solver_ok, "scheduler library (OR-Tools); if missing, install from requirements.lock"),
+        _check_line((root / "packs" / "azure-landing-zone-migration").is_dir(), "solution pack present"),
+    ]
+    return all(results)
+
+
+def start(root: Path, args: argparse.Namespace) -> int:
+    """A guided first run: the made-up bundle goes through intake, estimate and export in a throwaway engagement."""
+    from engines.workbench import fixtures
+
+    print(f"Guided first run on a made-up bundle. {NOTICE}")
+    if args.id == "synthetic-demo":
+        print("Refused: synthetic-demo is the tracked demo engagement. Pick another id, or leave --id out.")
+        return 2
+    print("Checking the setup:")
+    if not _start_checks(root):
+        print("Fix the failed checks first. Nothing was created.")
+        return 2
+    if _exists(root, args.id) or _engagement_dir(root, args.id).exists():
+        print(f"Engagement '{args.id}' already exists, so nothing was changed.")
+        print(f"To run again, clear it first (a person types the phrase): reset --what engagement --id {args.id}")
+        return 2
+    for folder in INPUT_FOLDERS:
+        (root / "inputs" / folder).mkdir(parents=True, exist_ok=True)
+    bench = create_engagement(args.id, "First run on made-up files (synthetic)", repo_root=root)
+    print(f"Created the throwaway engagement '{args.id}'. Your own files in inputs/ were not read or changed.")
+    with tempfile.TemporaryDirectory() as temp:
+        bundle = fixtures.build(Path(temp))
+        for path in sorted(bundle.values()):
+            result = bench.intake.add_upload(path.name, path.read_bytes(), "customer")
+            source = result.get("source", {})
+            print(f"  read {path.name}: {source.get('status', result.get('reason'))}")
+    view = bench.intake.view()
+    open_items = [c for c in view["candidates"] if c["type"] != "claim" and c["status"] not in ("accepted", "rejected")]
+    for candidate in open_items:
+        bench.intake.review(candidate["id"], "accept")
+    print(
+        f"Suggestions: {len(open_items)}. For this demo only, all were marked accepted by the script. "
+        "On a real bid a person accepts or rejects each one."
+    )
+    commit = bench.intake.commit_accepted()
+    print(f"Commit: {commit.get('message') or 'canonical version ' + str(commit.get('version'))}")
+    print(f"Running the estimate, {args.time_limit:g} s per stage, scenarios off.")
+    code = estimate(root, argparse.Namespace(id=args.id, time_limit=args.time_limit, no_scenarios=True))
+    if code != 0:
+        return code
+    code = export(root, argparse.Namespace(id=args.id, audience="internal"))
+    print(f"Everything is under engagements/{args.id}/ (git ignores it).")
+    print("What next: read the blockers above, open the web app (python -m engines.workbench serve) or run /review.")
+    print(f"When you are done, clear it with reset --what engagement --id {args.id}; that asks you to type a phrase.")
+    return code
+
+
 # ----- entry point -----
 def main(argv: list[str] | None = None, repo_root: Path = REPO_ROOT) -> int:
     parser = argparse.ArgumentParser(prog="python -m engines.workbench", description=__doc__)
     parser.add_argument("verb", choices=VERBS)
-    parser.add_argument("--id", default="my-bid", help="engagement id (letters, digits and hyphens)")
+    parser.add_argument("--id", default=None, help="engagement id (letters, digits and hyphens)")
     parser.add_argument("--title", default="My bid (synthetic)")
     parser.add_argument("--origin", choices=("customer", "architect"), default="customer")
     parser.add_argument("--accept")
     parser.add_argument("--reject")
     parser.add_argument("--commit", action="store_true")
     parser.add_argument("--show", type=int, default=15)
-    parser.add_argument("--time-limit", type=float, default=60.0)
+    parser.add_argument("--time-limit", type=float, default=None)
     parser.add_argument("--no-scenarios", action="store_true")
     parser.add_argument("--audience", choices=("internal", "customer"), default="internal")
     parser.add_argument("--snapshot")
@@ -388,6 +459,9 @@ def main(argv: list[str] | None = None, repo_root: Path = REPO_ROOT) -> int:
     parser.add_argument("--what", choices=("engagement", "inputs"), default="inputs")
     parser.add_argument("--confirm")
     args = parser.parse_args(argv)
+    args.id = args.id or ("first-run" if args.verb == "start" else "my-bid")
+    if args.time_limit is None:
+        args.time_limit = 15.0 if args.verb == "start" else 60.0
     if not ENGAGEMENT_ID.fullmatch(args.id) or RESERVED.fullmatch(args.id):
         print(f"'{args.id}' is not a valid engagement id. Use 3 to 64 lowercase letters, digits and hyphens.")
         return 2
@@ -400,6 +474,7 @@ def main(argv: list[str] | None = None, repo_root: Path = REPO_ROOT) -> int:
         "export": export,
         "outcome": outcome,
         "reset": reset,
+        "start": start,
     }
     return verbs[args.verb](Path(repo_root), args)
 

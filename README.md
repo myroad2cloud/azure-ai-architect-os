@@ -32,6 +32,9 @@ Takes several minutes. Recalculation and import: [specification 08](specificatio
 Open the folder in Claude Code and run the commands in order. Each is a short wrapper around a Python entry point; the code
 calculates, the assistant reports, and a person decides. Details: [SETUP.md](SETUP.md).
 
+New here? Run `/start` first. It runs made-up files through intake, estimate and export in a throwaway engagement and
+shows you the result, so you see the whole flow before you use your own files.
+
 ```
  /setup        /intake          /estimate        /export          /review          /outcome
    |              |                |                |                |                |
@@ -50,7 +53,7 @@ the unit tests that do not need the solver). It is not the release gate: `pwsh s
 
 ## What does not exist yet
 
-Only seven workflow commands exist (the others in `workflows/routing.yaml` are proposed), no model extraction or OCR (extraction uses fixed rules), no in-app approval workflow, no multi-user or hosted use, no live price ingestion. Bid-pack files are drafts and were not opened in Word, Excel or PowerPoint. See [docs/backlog.md](docs/backlog.md) and [docs/limitations.md](docs/limitations.md).
+Only eight workflow commands exist (the others in `workflows/routing.yaml` are proposed), no model extraction or OCR (extraction uses fixed rules), no in-app approval workflow, no multi-user or hosted use, no live price ingestion. Bid-pack files are drafts and were not opened in Word, Excel or PowerPoint. See [docs/backlog.md](docs/backlog.md) and [docs/limitations.md](docs/limitations.md).
 
 ## Set up (Windows, PowerShell 7)
 
@@ -78,7 +81,7 @@ After changing a model: `.venv\Scripts\python.exe -m engines.validation --export
 | `schemas/` | Generated JSON Schemas |
 | `registry/` | Candidates, sources, approved versions |
 | `workflows/` | Routing definition |
-| `.claude/commands/` | The seven slash commands |
+| `.claude/commands/` | The eight slash commands |
 | `inputs/` | Your local drop folder (ignored by Git) |
 | `scripts/` | Gates, guards and hooks |
 | `specifications/` | Rules, loaded on demand |
