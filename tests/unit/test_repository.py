@@ -24,11 +24,11 @@ def test_source_registries_complete():
     assert len(load_registry(REPO_ROOT, "registry/estimation-sources.yaml").sources) == 3
 
 
-IMPLEMENTED = {"/setup", "/intake", "/estimate", "/review", "/export", "/outcome", "/reset"}
+IMPLEMENTED = {"/start", "/setup", "/intake", "/estimate", "/review", "/export", "/outcome", "/reset"}
 STILL_PROPOSED = {"/presales", "/architect", "/create-ppt", "/create-doc", "/build", "/research", "/audit", "/content"}
 
 
-def test_only_the_seven_workflow_commands_are_implemented_and_the_rest_stay_proposed():
+def test_only_the_eight_workflow_commands_are_implemented_and_the_rest_stay_proposed():
     routes = load_registry(REPO_ROOT, "workflows/routing.yaml").routes
     assert len(routes) == len(IMPLEMENTED) + len(STILL_PROPOSED)
     assert {r.command for r in routes if r.status == "implemented"} == IMPLEMENTED

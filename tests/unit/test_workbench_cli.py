@@ -260,3 +260,58 @@ def test_review_without_a_snapshot_says_to_export_first(repo, capsys):
     assert run(repo, "review", "--id", "bid-one") == 2
     assert "Run export first" in capsys.readouterr().out
     assert run(repo, "review", "--id", "bid-one", "--snapshot", "SNAP-001") == 2
+
+
+# ----- start (guided first run) -----
+@pytest.fixture
+def start_repo(repo):
+    shutil.copytree(ROOT / "packs", repo / "packs")
+    return repo
+
+
+@pytest.fixture
+def stubbed_stages(monkeypatch):
+    """Record the estimate and export calls so the solver does not run."""
+    calls = []
+    monkeypatch.setattr(cli, "estimate", lambda root, args: calls.append(("estimate", args.id, args.time_limit)) or 0)
+    monkeypatch.setattr(cli, "export", lambda root, args: calls.append(("export", args.id, args.audience)) or 0)
+    return calls
+
+
+def test_start_stops_before_creating_anything_when_a_check_fails(repo, capsys):
+    assert run(repo, "start") == 2  # this repository has no packs folder
+    out = capsys.readouterr().out
+    assert "FAIL solution pack present" in out and "Nothing was created" in out
+    assert not (repo / "engagements" / "first-run").exists()
+
+
+def test_start_runs_the_made_up_bundle_through_the_stages_and_leaves_inputs_alone(start_repo, stubbed_stages, capsys):
+    mine = start_repo / "inputs" / "rfp"
+    mine.mkdir(parents=True)
+    (mine / "mine.txt").write_text("ZZ-SEED-START-1", encoding="utf-8")
+    assert run(start_repo, "start") == 0
+    out = capsys.readouterr().out
+    assert "Created the throwaway engagement 'first-run'" in out
+    assert "For this demo only, all were marked accepted by the script" in out
+    assert "needs-ocr" in out  # the scanned file is reported, not read
+    assert stubbed_stages == [("estimate", "first-run", 15.0), ("export", "first-run", "internal")]
+    assert Workbench("first-run", start_repo).intake.view()["sources"]
+    assert [p.name for p in mine.iterdir()] == ["mine.txt"]
+    assert (mine / "mine.txt").read_text(encoding="utf-8") == "ZZ-SEED-START-1"
+    assert "ZZ-SEED-START-1" not in out
+
+
+def test_start_never_changes_an_engagement_that_already_exists(start_repo, stubbed_stages, capsys):
+    assert run(start_repo, "start") == 0
+    before = sorted(p.name for p in (start_repo / "engagements" / "first-run").rglob("*"))
+    stubbed_stages.clear()
+    capsys.readouterr()
+    assert run(start_repo, "start") == 2
+    assert "already exists, so nothing was changed" in capsys.readouterr().out
+    assert stubbed_stages == []
+    assert sorted(p.name for p in (start_repo / "engagements" / "first-run").rglob("*")) == before
+
+
+def test_start_refuses_the_tracked_demo_id(start_repo, stubbed_stages):
+    assert run(start_repo, "start", "--id", "synthetic-demo") == 2
+    assert stubbed_stages == []

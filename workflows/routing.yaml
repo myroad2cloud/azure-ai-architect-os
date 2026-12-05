@@ -64,6 +64,12 @@ routes:
     status: proposed
     manual_only: true
     approval_gates: [release]
+  - command: /start
+    scope: Guided first run on made-up files in a throwaway engagement
+    specialists: [workbench]
+    target_release: "0.3"
+    status: implemented
+    manual_only: true
   - command: /setup
     scope: Local engagement and the inputs folder
     specialists: [workbench]

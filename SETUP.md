@@ -33,6 +33,7 @@ In Claude Code, open the repository folder and run the commands in order:
 
 | Command | What it does |
 |---|---|
+| `/start` | Optional first run: made-up files through intake, estimate and export in a throwaway engagement `first-run` (about a minute) |
 | `/setup` | Creates the folders and a local engagement; lists your files |
 | `/intake` | Reads the files; lists suggested requirements, conflicts and open questions; you accept or reject each |
 | `/estimate` | Runs the scheduler and pricing; reports the solver status honestly. Can take many minutes |
@@ -65,6 +66,7 @@ About 10 to 13 minutes. Run nothing else at the same time.
 ## 6. If something goes wrong
 
 - "No engagement": run `/setup` first.
+- `/start` says the engagement already exists: clear it with `/reset` (you type a phrase), then run `/start` again.
 - "type .xyz is not supported": convert the file to one of the allowed types.
 - The estimate says "no solution found within the limits": give it more time (`--time-limit 300`). Earlier results are kept.
 - A scanned PDF is reported as needing OCR: there is no OCR. Use a text version.
