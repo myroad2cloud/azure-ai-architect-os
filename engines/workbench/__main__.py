@@ -3,6 +3,8 @@
     python -m engines.workbench serve [--port 8780]     start the local web application
     python -m engines.workbench demo [--id lz-migration-demo]   create a synthetic engagement and write the input bundle
     python -m engines.workbench hooks                   list the lifecycle hooks and whether they are built
+    python -m engines.workbench status|setup|intake|estimate|export|outcome|reset   the verbs behind the slash commands
+                                                        (see engines/workbench/cli.py and .claude/commands)
 
 The existing estimate commands stay in `python -m engines.pipeline`.
 """
@@ -13,7 +15,7 @@ import sys
 import webbrowser
 from pathlib import Path
 
-from engines.workbench import fixtures
+from engines.workbench import cli, fixtures
 from engines.workbench.server import App, make_server
 from engines.workbench.service import Workbench, create_engagement
 from engines.workbench.workspace import REPO_ROOT
@@ -22,6 +24,9 @@ BUNDLE = REPO_ROOT / "fixtures" / "workbench"
 
 
 def main(argv: list[str] | None = None) -> int:
+    first = (sys.argv[1:] if argv is None else argv)[:1]
+    if first and first[0] in cli.VERBS:
+        return cli.main(sys.argv[1:] if argv is None else argv)
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("serve", "demo", "hooks"))
     parser.add_argument("--port", type=int, default=8780)
